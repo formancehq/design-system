@@ -31,7 +31,7 @@ const MarkdownSourceContext = createContext('');
 
 function isFenceClosed(block: string) {
   const lines = block.split('\n');
-  const opening = block.match(/^[^\n]*?(`{3,}|~{3,})/)?.[1];
+  const opening = block.match(/^`{3,}|^~{3,}/)?.[0];
 
   if (!opening) {
     return true;
