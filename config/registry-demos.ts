@@ -3054,6 +3054,13 @@ const registryDemos: Record<string, TRegistryDemo> = {
         ),
         sourceFile: 'registry/default/examples/code-snippet-header.tsx',
       },
+      {
+        title: 'Header title',
+        component: lazy(
+          () => import('@/registry/default/examples/code-snippet-title')
+        ),
+        sourceFile: 'registry/default/examples/code-snippet-title.tsx',
+      },
     ],
   },
   'code-preview-edit': {

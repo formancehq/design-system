@@ -170,7 +170,6 @@ export default function FilterBuilderDataTable() {
                 2
               )}
               language="json"
-              size="sm"
             />
           </PopoverContent>
         </Popover>

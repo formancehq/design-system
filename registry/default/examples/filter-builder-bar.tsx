@@ -80,7 +80,6 @@ export default function FilterBuilderBar() {
       <CodeSnippet
         code={JSON.stringify(queryOfFilter(filter, fields) ?? {}, null, 2)}
         language="json"
-        size="sm"
       />
     </div>
   );

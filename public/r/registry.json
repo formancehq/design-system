@@ -1825,7 +1825,6 @@
       "type": "registry:ui",
       "title": "Code Snippet",
       "description": "A read-only, syntax-highlighted code viewer in one line of JSX, built on Code Block.",
-      "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://ds.formance.com/r/code-block.json",
         "https://ds.formance.com/r/use-highlighted-code.json",

@@ -1,7 +1,6 @@
 'use client';
 
-import { cva, type VariantProps } from 'class-variance-authority';
-import { type ReactNode } from 'react';
+import { type ComponentProps, type ReactNode } from 'react';
 
 import { cn } from '@/lib/utils';
 import { useHighlightedCode } from '@/registry/default/hooks/use-highlighted-code';
@@ -19,19 +18,6 @@ import { type TCodeLanguage } from '@/registry/default/ui/code/code-themes';
 // A one-line CodeBlock: highlights `code` with the same highlighter as
 // CodeBlock, and keeps the Shiki background of the Formance code theme.
 
-const codeSnippetContentVariants = cva('', {
-  variants: {
-    size: {
-      sm: '',
-      md: 'px-4 py-4 text-base',
-      lg: 'px-6 py-6 text-lg',
-    },
-  },
-  defaultVariants: {
-    size: 'sm',
-  },
-});
-
 type TCodeSnippetProps = {
   code: string;
   language?: TCodeLanguage;
@@ -42,15 +28,16 @@ type TCodeSnippetProps = {
    * right, instead of actions that show on hover.
    */
   showHeader?: boolean;
+  /** A filename or a caption, shown in the header instead of the language. */
+  title?: string;
   /** Rendered next to the copy button, in the header or in the hover actions. */
   headerActions?: ReactNode;
   /** Force a theme instead of inheriting it from the document. */
   isDark?: boolean;
   bordered?: boolean;
-  /** @deprecated Code never wraps: a long line scrolls. Kept so existing calls compile. */
-  isSingleLine?: boolean;
+  size?: ComponentProps<typeof CodeBlock>['size'];
   className?: string;
-} & VariantProps<typeof codeSnippetContentVariants>;
+};
 
 function CodeSnippet({
   code,
@@ -58,6 +45,7 @@ function CodeSnippet({
   showLineNumbers = false,
   canCopy = true,
   showHeader = false,
+  title,
   headerActions,
   size,
   bordered = true,
@@ -76,6 +64,7 @@ function CodeSnippet({
 
   return (
     <CodeBlock
+      size={size}
       data-shiki-theme={
         isDark === undefined ? undefined : isDark ? 'dark' : 'light'
       }
@@ -87,16 +76,15 @@ function CodeSnippet({
     >
       {showHeader ? (
         <CodeBlockHeader>
-          <CodeBlockTitle className="uppercase">{language}</CodeBlockTitle>
+          <CodeBlockTitle className={cn(!title && 'uppercase')}>
+            {title ?? language}
+          </CodeBlockTitle>
           {actions}
         </CodeBlockHeader>
       ) : (
         actions
       )}
-      <CodeBlockContent
-        lineNumbers={showLineNumbers}
-        className={codeSnippetContentVariants({ size })}
-      >
+      <CodeBlockContent lineNumbers={showLineNumbers}>
         {lines.map((line, index) => (
           <CodeBlockLine key={index}>{line}</CodeBlockLine>
         ))}
