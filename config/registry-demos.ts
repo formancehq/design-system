@@ -2253,26 +2253,6 @@ const registryDemos: Record<string, TRegistryDemo> = {
       },
     ],
   },
-  'badge-status': {
-    component: lazy(() => import('@/registry/default/demos/badge-status-demo')),
-    sourceFile: 'registry/default/demos/badge-status-demo.tsx',
-    examples: [
-      {
-        title: 'Variants',
-        component: lazy(
-          () => import('@/registry/default/examples/badge-status-variants')
-        ),
-        sourceFile: 'registry/default/examples/badge-status-variants.tsx',
-      },
-      {
-        title: 'Sizes',
-        component: lazy(
-          () => import('@/registry/default/examples/badge-status-sizes')
-        ),
-        sourceFile: 'registry/default/examples/badge-status-sizes.tsx',
-      },
-    ],
-  },
   endpoint: {
     component: lazy(() => import('@/registry/default/demos/endpoint-demo')),
     sourceFile: 'registry/default/demos/endpoint-demo.tsx',
