@@ -44,21 +44,11 @@ export async function ComponentPreview({
       {hasCode &&
         (peekCode ? (
           <CollapsibleCode>
-            <CodeSnippet
-              code={source}
-              language="tsx"
-              size="sm"
-              bordered={false}
-            />
+            <CodeSnippet code={source} language="tsx" bordered={false} />
           </CollapsibleCode>
         ) : (
           <div className="border-t">
-            <CodeSnippet
-              code={source}
-              language="tsx"
-              size="sm"
-              bordered={false}
-            />
+            <CodeSnippet code={source} language="tsx" bordered={false} />
           </div>
         ))}
     </div>

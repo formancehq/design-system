@@ -135,7 +135,7 @@ const BRAND_PALETTES = `:root {
 export function LightVariables() {
   return (
     <CollapsibleCode>
-      <CodeSnippet code={LIGHT_VARIABLES} language="css" size="sm" />
+      <CodeSnippet code={LIGHT_VARIABLES} language="css" />
     </CollapsibleCode>
   );
 }
@@ -143,7 +143,7 @@ export function LightVariables() {
 export function DarkVariables() {
   return (
     <CollapsibleCode>
-      <CodeSnippet code={DARK_VARIABLES} language="css" size="sm" />
+      <CodeSnippet code={DARK_VARIABLES} language="css" />
     </CollapsibleCode>
   );
 }
@@ -151,7 +151,7 @@ export function DarkVariables() {
 export function BrandPaletteVariables() {
   return (
     <CollapsibleCode>
-      <CodeSnippet code={BRAND_PALETTES} language="css" size="sm" />
+      <CodeSnippet code={BRAND_PALETTES} language="css" />
     </CollapsibleCode>
   );
 }

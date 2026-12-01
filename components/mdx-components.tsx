@@ -186,12 +186,7 @@ export const mdxComponents: MDXComponents = {
       const code = String(children.props.children ?? '').replace(/\n$/, '');
 
       return (
-        <CodeSnippet
-          code={code}
-          language={lang || 'plaintext'}
-          size="sm"
-          bordered
-        />
+        <CodeSnippet code={code} language={lang || 'plaintext'} bordered />
       );
     }
 

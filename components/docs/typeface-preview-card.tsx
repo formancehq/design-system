@@ -116,7 +116,7 @@ export async function TypefacePreviewCard({
       <div className="bg-background p-6">{children}</div>
       {code && (
         <CollapsibleCode>
-          <CodeSnippet code={code} language="tsx" size="sm" />
+          <CodeSnippet code={code} language="tsx" />
         </CollapsibleCode>
       )}
     </div>

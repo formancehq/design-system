@@ -26,7 +26,7 @@ npx shadcn@latest add https://ds.formance.com/r/code-snippet.json
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install shiki class-variance-authority
+npm install shiki
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -87,6 +87,19 @@ import { CodeSnippet } from '@/components/code/code-snippet';
 <CodeSnippet code={`const x = 42;`} language="typescript" />
 ```
 
+## Code Snippet or Code Block
+
+Code Snippet is [Code Block](/docs/components/code-block) with the Formance defaults: syntax highlighting, a copy button, the Shiki background, and an optional header. Use it to show code that the reader reads and copies.
+
+Its props cover only that case: `language`, `canCopy`, `showHeader`, `title`, `headerActions`, `showLineNumbers`, `isDark`, `bordered` and `size`. `size` is the Code Block `size`: `default` or `sm`.
+
+Use Code Block directly when you need more than that:
+
+- highlighted lines, or a diff with `+` and `−` lines
+- wrapped lines, a maximum height, or "show more"
+- a footer, or a header with more than a title and actions
+- output that streams, such as a log or a chat answer
+
 ## Examples
 
 ### Header bar
@@ -94,6 +107,12 @@ import { CodeSnippet } from '@/components/code/code-snippet';
 Set `showHeader` to render a top bar with the language label on the left and the copy button on the right, instead of the floating hover copy button.
 
 <ComponentPreview name="code-snippet-header" />
+
+### Header title
+
+Set `title` to show a filename or a caption in the header instead of the language. The title keeps its case; the language label is uppercase. `title` needs `showHeader`.
+
+<ComponentPreview name="code-snippet-title" />
 
 ### Numscript
 

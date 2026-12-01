@@ -106,7 +106,6 @@ export default function FilterBuilderFixedField() {
       <CodeSnippet
         code={JSON.stringify(query ?? {}, null, 2)}
         language="json"
-        size="sm"
       />
     </div>
   );
