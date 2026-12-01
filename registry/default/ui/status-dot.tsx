@@ -11,7 +11,7 @@ const statusDotVariants = cva('inline-block size-2.5 shrink-0 rounded-full', {
       info: 'bg-sky-500',
       warning: 'bg-amber-500',
       zinc: 'bg-zinc-300 dark:bg-zinc-700',
-      outline: 'bg-foreground',
+      outline: 'border border-foreground',
     },
   },
   defaultVariants: {

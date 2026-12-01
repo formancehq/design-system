@@ -614,16 +614,9 @@ export const componentMeta: Record<string, TComponentMeta> = {
     sourceFile: 'registry/default/ui/badge-eyebrow.tsx',
     source: 'custom',
   },
-  'components/badge-status': {
-    registryName: 'badge-status',
-    description: 'A status badge with animated ping indicator.',
-    sourceFile: 'registry/default/ui/badge-status.tsx',
-    source: 'custom',
-  },
   'components/status-dot': {
     registryName: 'status-dot',
-    description:
-      'A static dot indicator of status, with the Badge Status variants.',
+    description: 'A static dot indicator of status.',
     sourceFile: 'registry/default/ui/status-dot.tsx',
     source: 'custom',
   },
@@ -1252,7 +1245,6 @@ export const docsConfig: TDocsConfig = {
         { title: 'Avatar', href: '/docs/components/avatar' },
         { title: 'Badge', href: '/docs/components/badge' },
         { title: 'Badge Eyebrow', href: '/docs/components/badge-eyebrow' },
-        { title: 'Badge Status', href: '/docs/components/badge-status' },
         { title: 'Breadcrumb', href: '/docs/components/breadcrumb' },
         { title: 'Bubble', href: '/docs/components/bubble' },
         { title: 'Button', href: '/docs/components/button' },

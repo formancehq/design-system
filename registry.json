@@ -1254,24 +1254,10 @@
       ]
     },
     {
-      "name": "badge-status",
-      "type": "registry:ui",
-      "title": "Badge Status",
-      "description": "A status badge with animated ping indicator.",
-      "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["https://ds.formance.com/r/badge.json"],
-      "files": [
-        {
-          "path": "registry/default/ui/badge-status.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "status-dot",
       "type": "registry:ui",
       "title": "Status Dot",
-      "description": "A static dot indicator of status, with the Badge Status variants.",
+      "description": "A static dot indicator of status.",
       "dependencies": ["class-variance-authority"],
       "files": [
         {
