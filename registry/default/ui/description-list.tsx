@@ -21,7 +21,7 @@ export function DescriptionTerm({
     <dt
       {...props}
       className={cn(
-        'col-start-1 text-sm font-medium sm:pr-8 border-t border-border pt-4 first:border-none sm:border-t sm:py-2',
+        'col-start-1 text-sm font-medium sm:pr-8 border-t border-border pt-4 first:border-none sm:border-t sm:py-4',
         className
       )}
     />

@@ -81,14 +81,16 @@ import {
 
 ## Label hierarchy
 
-The nav reads top-down in three type recipes, so a scan goes area → group →
-destination without the three levels competing:
+The nav reads top-down: area → group → destination.
 
 1. **`SidebarSectionLabel`** — a product area (an organization, a stack) that
-   spans several groups. A gold `Eyebrow` in mono, `text-sm`. It is a direct
-   child of `SidebarContent`, not of a group, and hides on the icon rail.
-2. **`SidebarGroupLabel`** — a group of items inside a section. Mono uppercase,
-   `text-xs`, muted. Collapses its own height on the icon rail.
+   spans several groups. An `Eyebrow`: mono uppercase, `text-sm`, in the text
+   color. Set `variant="gold"` for the brand color, as in this site's nav. It
+   is a direct child of `SidebarContent`, not of a group, and hides on the icon
+   rail.
+2. **`SidebarGroupLabel`** — a group of items inside a section. A
+   `SectionLabel` (`sectionLabelVariants`): sans uppercase, `text-xs`, muted.
+   Collapses its own height on the icon rail.
 3. **`SidebarMenuButton`** — the destination itself. Sans, `text-sm`, with an
    icon and a tooltip for the collapsed rail.
 

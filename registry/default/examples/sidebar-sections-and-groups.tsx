@@ -23,9 +23,9 @@ import {
   SidebarSeparator,
 } from '@/registry/default/ui/sidebar';
 
-// Three levels, three type recipes: the section is a gold `Eyebrow`, the group
-// label is mono uppercase, the item is sans — so a scan reads area → group →
-// destination without any of the three competing.
+// Three levels, three type recipes: the section is a mono `Eyebrow` in
+// `text-sm`, the group is a `SectionLabel`, the item is sans — so a scan reads
+// area → group → destination.
 export default function SidebarSectionsAndGroups() {
   return (
     <SidebarProvider className="min-h-[420px]">

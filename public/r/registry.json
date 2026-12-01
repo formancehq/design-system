@@ -1510,6 +1510,7 @@
       "registryDependencies": [
         "https://ds.formance.com/r/button.json",
         "https://ds.formance.com/r/eyebrow.json",
+        "https://ds.formance.com/r/section-label.json",
         "https://ds.formance.com/r/input.json",
         "https://ds.formance.com/r/separator.json",
         "https://ds.formance.com/r/sheet.json",

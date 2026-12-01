@@ -8,6 +8,7 @@ import * as React from 'react';
 import { Button } from '@/registry/default/ui/button';
 import { Eyebrow } from '@/registry/default/ui/eyebrow';
 import { Input } from '@/registry/default/ui/input';
+import { sectionLabelVariants } from '@/registry/default/ui/section-label';
 import { Separator } from '@/registry/default/ui/separator';
 import {
   Sheet,
@@ -385,7 +386,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
-// Top of the sidebar label hierarchy: section eyebrow → group label → menu
+// Top of the sidebar label hierarchy: section label → group label → menu
 // item. A section spans several groups, so it sits directly in
 // `SidebarContent` rather than inside one — `px-4` puts its text on the same
 // vertical line as the menu buttons two levels below it. `-mb-2` cancels
@@ -393,16 +394,16 @@ function SidebarContent({ className, ...props }: React.ComponentProps<'div'>) {
 // floating between two sections.
 function SidebarSectionLabel({
   className,
+  size = 'sm',
   ...props
 }: React.ComponentProps<typeof Eyebrow>) {
   return (
     <Eyebrow
       data-slot="sidebar-section-label"
       data-sidebar="section-label"
-      variant="gold"
-      size="sm"
+      size={size}
       className={cn(
-        'px-4 pt-2 -mb-2 group-data-[collapsible=icon]:hidden',
+        'px-4 pt-2 -mb-2 tracking-wider group-data-[collapsible=icon]:hidden',
         className
       )}
       {...props}
@@ -440,9 +441,8 @@ function SidebarGroupLabel({
       data-slot="sidebar-group-label"
       data-sidebar="group-label"
       className={cn(
-        // Mono + uppercase + tracking: a group label is a micro-label over
-        // data, the same recipe as `Eyebrow` and table heads — not prose.
-        'text-sidebar-foreground/70 ring-sidebar-ring flex h-8 shrink-0 items-center rounded-md px-2 font-mono text-xs font-medium tracking-wider uppercase outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0',
+        sectionLabelVariants(),
+        'ring-sidebar-ring flex h-8 shrink-0 items-center rounded-md px-2 outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0',
         'group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0',
         className
       )}

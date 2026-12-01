@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Fragment } from 'react';
 
 import { docsConfig } from '@/config/docs';
 import {
@@ -59,9 +60,11 @@ export function SideNavigation() {
                 : section.items;
 
             return (
-              <div key={section.title}>
-                {i > 0 && <SidebarSeparator className="mb-2" />}
-                <SidebarSectionLabel>{section.title}</SidebarSectionLabel>
+              <Fragment key={section.title}>
+                {i > 0 && <SidebarSeparator />}
+                <SidebarSectionLabel variant="gold">
+                  {section.title}
+                </SidebarSectionLabel>
                 <SidebarGroup>
                   <SidebarGroupContent>
                     <SidebarMenu>
@@ -76,7 +79,7 @@ export function SideNavigation() {
                     </SidebarMenu>
                   </SidebarGroupContent>
                 </SidebarGroup>
-              </div>
+              </Fragment>
             );
           })}
         </SidebarContent>

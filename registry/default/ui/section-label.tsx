@@ -5,9 +5,9 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 // The heading over a group of items: a command group, a select group, a menu
-// group, a filter panel section. Sans, not mono: `Eyebrow` is the mono label
-// that names a product area, this one names a list of items. It carries no
-// padding: the container aligns it with its items.
+// group, a sidebar group, a filter panel section. Sans, not mono: `Eyebrow` is
+// the mono label that names a product area, this one names a list of items. It
+// carries no padding: the container aligns it with its items.
 const sectionLabelVariants = cva(
   'text-muted-foreground font-sans text-xs font-medium tracking-widest uppercase'
 );

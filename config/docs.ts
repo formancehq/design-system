@@ -904,12 +904,12 @@ export const componentMeta: Record<string, TComponentMeta> = {
       {
         name: 'SidebarSectionLabel',
         description:
-          'Gold eyebrow naming a product area that spans several groups. Sits directly in SidebarContent and hides when the sidebar collapses to icons.',
+          'Mono Eyebrow naming a product area that spans several groups. Text color by default, `variant="gold"` for the brand color. Sits directly in SidebarContent and hides when the sidebar collapses to icons.',
       },
       {
         name: 'SidebarGroupLabel',
         description:
-          'Mono uppercase label for a group of items inside a section. Collapses its own height on the icon rail.',
+          'Section label for a group of items inside a section. Collapses its own height on the icon rail.',
       },
       {
         name: 'SidebarMenuButton',
