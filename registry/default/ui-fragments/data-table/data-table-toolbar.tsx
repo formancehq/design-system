@@ -104,6 +104,7 @@ export function DataTableToolbar<TData extends RowData>({
 
         {isFiltered && (
           <Button
+            type="button"
             variant="ghost"
             onClick={() => table.setColumnFilters([])}
             size="md"

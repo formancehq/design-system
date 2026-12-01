@@ -141,6 +141,7 @@ export function createExpandColumn<TData extends RowData>(): ColumnDef<TData> {
     cell: ({ row }) =>
       row.getCanExpand() ? (
         <Button
+          type="button"
           variant="ghost"
           size="icon-sm"
           onClick={() => row.toggleExpanded()}
