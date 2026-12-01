@@ -874,9 +874,10 @@ function FilterDayInput({
   timeZone: string;
   className?: string;
 }) {
-  const instant = /^-?\d+$/.test(micros.trim())
+  const date = /^-?\d+$/.test(micros.trim())
     ? new Date(Math.floor(Number(micros) / 1000))
     : undefined;
+  const instant = date && !Number.isNaN(date.getTime()) ? date : undefined;
   const days = React.useMemo(
     () => new Intl.DateTimeFormat('en-US', { ...DAY_OPTIONS, timeZone }),
     [timeZone]

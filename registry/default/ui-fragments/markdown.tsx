@@ -25,19 +25,44 @@ import {
 // shows an unknown language as plain text
 // ---------------------------------------------------------------------------
 
-// True while the source has a fence that is not closed: an odd number of
-// ``` markers, as when a reply streams. Copy waits for the complete code.
-const UnclosedFenceContext = createContext(false);
+// The Markdown source, so that a code block can tell whether its own fence is
+// closed, as it is not while a reply streams. Copy waits for the complete code.
+const MarkdownSourceContext = createContext('');
+
+function isFenceClosed(block: string) {
+  const lines = block.split('\n');
+  const opening = block.match(/^[^\n]*?(`{3,}|~{3,})/)?.[1];
+
+  if (!opening) {
+    return true;
+  }
+
+  const closing = (lines.at(-1) ?? '').replace(/^[\s>]*/, '').trimEnd();
+
+  return (
+    lines.length > 1 &&
+    closing.length >= opening.length &&
+    closing === opening.charAt(0).repeat(closing.length)
+  );
+}
 
 function MarkdownCodeBlock({
   code,
   language,
+  sourceStart,
+  sourceEnd,
 }: {
   code: string;
   language: string;
+  sourceStart?: number;
+  sourceEnd?: number;
 }) {
   const lines = useHighlightedCode(code, language);
-  const unclosedFence = useContext(UnclosedFenceContext);
+  const source = useContext(MarkdownSourceContext);
+  const isComplete =
+    sourceStart === undefined ||
+    sourceEnd === undefined ||
+    isFenceClosed(source.slice(sourceStart, sourceEnd));
 
   return (
     <CodeBlock>
@@ -46,7 +71,7 @@ function MarkdownCodeBlock({
           {language || 'text'}
         </CodeBlockTitle>
         <CodeBlockActions>
-          <CodeBlockCopyButton value={code} disabled={unclosedFence} />
+          <CodeBlockCopyButton value={code} disabled={!isComplete} />
         </CodeBlockActions>
       </CodeBlockHeader>
       <CodeBlockContent>
@@ -221,7 +246,12 @@ const markdownComponents: Partial<Components> = {
 
     return (
       <div className="not-typeset my-4">
-        <MarkdownCodeBlock code={code} language={lang} />
+        <MarkdownCodeBlock
+          code={code}
+          language={lang}
+          sourceStart={node?.position?.start.offset}
+          sourceEnd={node?.position?.end.offset}
+        />
       </div>
     );
   },
@@ -244,11 +274,9 @@ export type TMarkdownProps = {
 };
 
 function Markdown({ children, className, components }: TMarkdownProps) {
-  const hasUnclosedFence = (children.match(/```/g)?.length ?? 0) % 2 === 1;
-
   return (
     <div className={cn('typeset typeset-docs max-w-[37em]', className)}>
-      <UnclosedFenceContext value={hasUnclosedFence}>
+      <MarkdownSourceContext value={children}>
         <ReactMarkdown
           remarkPlugins={[remarkGfm, remarkMath]}
           rehypePlugins={[rehypeKatex]}
@@ -256,7 +284,7 @@ function Markdown({ children, className, components }: TMarkdownProps) {
         >
           {children}
         </ReactMarkdown>
-      </UnclosedFenceContext>
+      </MarkdownSourceContext>
     </div>
   );
 }
