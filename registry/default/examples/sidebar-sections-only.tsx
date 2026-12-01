@@ -64,7 +64,9 @@ export default function SidebarSectionsOnly() {
         <SidebarContent>
           {sections.map((section) => (
             <Fragment key={section.label}>
-              <SidebarSectionLabel>{section.label}</SidebarSectionLabel>
+              <SidebarSectionLabel variant="gold">
+                {section.label}
+              </SidebarSectionLabel>
               <SidebarGroup>
                 <SidebarGroupContent>
                   <SidebarMenu>
