@@ -127,7 +127,7 @@ export default function FormPatternsWithValidation() {
             </FieldContent>
           </Field>
         </CardContent>
-        <CardFooter className="justify-end gap-2">
+        <CardFooter align="end">
           <Button variant="outline" type="button">
             Cancel
           </Button>

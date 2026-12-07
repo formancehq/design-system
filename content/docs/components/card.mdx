@@ -49,7 +49,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from '@/components/ui/card'
+} from '@/components/ui/card';
 ```
 
 ```tsx
@@ -91,7 +91,15 @@ The title keeps its classes and its `data-slot`. Typeset heading styles do not a
 
 ### CardTitle
 
-| Prop        | Type      | Default | Description                                     |
-| ----------- | --------- | ------- | ----------------------------------------------- |
+| Prop        | Type      | Default | Description                                    |
+| ----------- | --------- | ------- | ---------------------------------------------- |
 | `asChild`   | `boolean` | `false` | Render the child, for example an `h2` or `h4`. |
-| `className` | `string`  | -       | More classes for the title.                     |
+| `className` | `string`  | -       | More classes for the title.                    |
+
+### CardFooter
+
+| Prop        | Type                                 | Default | Description                                                                     |
+| ----------- | ------------------------------------ | ------- | ------------------------------------------------------------------------------- |
+| `variant`   | `"isInformative" \| "isDestructive"` | -       | The visual treatment. Both spread the content to the two ends.                  |
+| `align`     | `"end"`                              | -       | Puts the content at the end, for example the Cancel and Save buttons of a form. |
+| `className` | `string`                             | -       | More classes for the footer.                                                    |

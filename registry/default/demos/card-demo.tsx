@@ -24,7 +24,7 @@ export default function CardDemo() {
           Configure your ledger settings and start recording transactions.
         </p>
       </CardContent>
-      <CardFooter className="justify-end">
+      <CardFooter align="end">
         <Button variant="primary">Create</Button>
       </CardFooter>
     </Card>
