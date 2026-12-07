@@ -18,7 +18,7 @@ export function InsideCard() {
           Ledgers are created instantly and cannot be renamed.
         </p>
       </CardContent>
-      <CardFooter className="justify-end gap-2">
+      <CardFooter align="end">
         <Button variant="outline" size="sm">
           Cancel
         </Button>
