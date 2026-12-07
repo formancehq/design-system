@@ -35,7 +35,10 @@ export type TDataTableProps<TData extends RowData> = {
   getRowId?: (row: TData, index: number) => string;
   autoResetPageIndex?: boolean;
   autoResetExpanded?: boolean;
-  /** Whether the pager is drawn under the table. Default `true`. */
+  /**
+   * Whether the pager is drawn under the table. Without it, the table shows
+   * every row. Default `true`.
+   */
   displayPagination?: boolean;
   /** Hides the toolbar whatever its other props say. Default `false`. */
   hideToolbar?: boolean;
@@ -85,6 +88,7 @@ export function DataTable<TData extends RowData>({
     enableRowSelection: true,
     enableCellSelection: false,
     columnResizeMode: 'onChange',
+    manualPagination: !displayPagination,
     ...tableOptions,
     features: dataTableFeatures,
     data: rows,

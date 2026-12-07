@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "portless design-system next dev",
+    "dev": "portless ds.formance next dev",
     "build": "pnpm registry:build && next build",
     "start": "next start",
     "lint": "eslint --cache",

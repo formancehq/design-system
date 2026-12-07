@@ -102,7 +102,7 @@ function CardContent({ className, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
-const cardFooterVariant = cva('flex border-t p-4 px-6 justify-start', {
+const cardFooterVariant = cva('flex gap-2 border-t p-4 px-6 justify-start', {
   variants: {
     variant: {
       isInformative:
@@ -110,17 +110,20 @@ const cardFooterVariant = cva('flex border-t p-4 px-6 justify-start', {
       isDestructive:
         'items-center justify-between bg-destructive/50 text-destructive-foreground overflow-hidden pb-3 pt-3',
     },
+    align: {
+      end: 'justify-end',
+    },
   },
 });
 
 type CardFooterProps = React.HTMLAttributes<HTMLDivElement> &
   VariantProps<typeof cardFooterVariant>;
 
-function CardFooter({ className, variant, ...props }: CardFooterProps) {
+function CardFooter({ className, variant, align, ...props }: CardFooterProps) {
   return (
     <div
       data-slot="card-footer"
-      className={cn(cardFooterVariant({ variant }), className)}
+      className={cn(cardFooterVariant({ variant, align }), className)}
       {...props}
     />
   );

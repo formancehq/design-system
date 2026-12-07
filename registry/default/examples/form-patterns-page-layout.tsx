@@ -199,7 +199,7 @@ export default function FormPatternsPageLayout() {
                 </FieldContent>
               </Field>
             </CardContent>
-            <CardFooter className="justify-end gap-2">
+            <CardFooter align="end">
               <Button
                 variant="outline"
                 type="button"
@@ -279,7 +279,7 @@ export default function FormPatternsPageLayout() {
                 />
               </Field>
             </CardContent>
-            <CardFooter className="justify-end gap-2">
+            <CardFooter align="end">
               <Button
                 variant="outline"
                 type="button"
@@ -460,7 +460,7 @@ export default function FormPatternsPageLayout() {
                 </FieldContent>
               </Field>
             </CardContent>
-            <CardFooter className="justify-end gap-2">
+            <CardFooter align="end">
               <Button
                 variant="outline"
                 type="button"

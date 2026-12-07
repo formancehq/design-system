@@ -590,7 +590,7 @@ export default function FormPatternsDemo() {
           </Field>
         </CardContent>
 
-        <CardFooter className="justify-end gap-2">
+        <CardFooter align="end">
           {form.formState.isDirty && (
             <Button
               type="button"
