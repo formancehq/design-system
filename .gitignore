@@ -26,10 +26,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# eslint
-.eslintcache
-.gstack/
-
 # design-sync
 # `.ds-sync/` is the sync tool's own checkout, `ds-bundle/` its per-run output and
 # `/dist/` the tsc-emitted type tree the converter reads: all three are recreated by

@@ -2,9 +2,18 @@ allowBuilds:
   esbuild: true
   msw: true
   sharp: true
-  unrs-resolver: true
 onlyBuiltDependencies:
   - esbuild
   - msw
   - sharp
-  - unrs-resolver
+
+# oxlint runs the stylistic plugin as a JS plugin, so ESLint is never needed.
+packageExtensions:
+  '@stylistic/eslint-plugin':
+    peerDependenciesMeta:
+      eslint:
+        optional: true
+  '@eslint-community/eslint-utils':
+    peerDependenciesMeta:
+      eslint:
+        optional: true
