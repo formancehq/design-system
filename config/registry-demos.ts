@@ -1496,6 +1496,13 @@ const registryDemos: Record<string, TRegistryDemo> = {
         sourceFile: 'registry/default/examples/input-disabled.tsx',
       },
       {
+        title: 'Read-only',
+        component: lazy(
+          () => import('@/registry/default/examples/input-read-only')
+        ),
+        sourceFile: 'registry/default/examples/input-read-only.tsx',
+      },
+      {
         title: 'With Label',
         component: lazy(
           () => import('@/registry/default/examples/input-with-label')
