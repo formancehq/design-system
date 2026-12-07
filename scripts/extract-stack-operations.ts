@@ -14,7 +14,13 @@ const SDK_DIR = process.env.STACK_SDK_DIR
   : null;
 
 type THttpMethod =
-  'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'HEAD' | 'OPTIONS';
+  | 'GET'
+  | 'POST'
+  | 'PUT'
+  | 'PATCH'
+  | 'DELETE'
+  | 'HEAD'
+  | 'OPTIONS';
 
 type TStackOperation = {
   method: THttpMethod;

@@ -69,7 +69,11 @@ export type TFilterFields = Record<string, TFilterField>;
  * string, or a number of signed Unix microseconds (a day, picked as a date).
  */
 export type TFilterKeyFormat =
-  'string' | 'bool' | 'number' | 'decimalString' | 'unixMicros';
+  | 'string'
+  | 'bool'
+  | 'number'
+  | 'decimalString'
+  | 'unixMicros';
 
 /** One key of a keyed field: the operators it takes, the format of its value. */
 export type TFilterKeyType = {
