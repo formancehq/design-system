@@ -2,9 +2,17 @@ allowBuilds:
   esbuild: true
   msw: true
   sharp: true
-  unrs-resolver: true
 onlyBuiltDependencies:
   - esbuild
   - msw
   - sharp
-  - unrs-resolver
+
+packageExtensions:
+  '@stylistic/eslint-plugin':
+    peerDependenciesMeta:
+      eslint:
+        optional: true
+  '@eslint-community/eslint-utils':
+    peerDependenciesMeta:
+      eslint:
+        optional: true

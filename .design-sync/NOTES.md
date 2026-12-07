@@ -141,6 +141,6 @@ here. Expect ~5 cards per component whatever the scope.
   review sheets. Batch config changes before a grading pass, not after.
 - **This repo syncs to project `420583fb-cb36-4270-8a4b-4856e71a7239`** ("Formance DS —
   registry pilot"), pinned in `config.json`. A separate, hand-authored **`Formance Design
-System`** project exists with brand assets and its own `fonts/`; the delete globs in the
+  System`** project exists with brand assets and its own `fonts/`; the delete globs in the
   upload plan cover `fonts/**`, so **never retarget this sync at it** without reviewing what
   reconciliation would remove.
