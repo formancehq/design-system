@@ -7,7 +7,6 @@ onlyBuiltDependencies:
   - msw
   - sharp
 
-# oxlint runs the stylistic plugin as a JS plugin, so ESLint is never needed.
 packageExtensions:
   '@stylistic/eslint-plugin':
     peerDependenciesMeta:
