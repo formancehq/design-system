@@ -111,14 +111,33 @@ Set `wrap` to let a long label go on more than one line. The button grows in hei
 
 <ComponentPreview name="button-wrap" />
 
+### Inline
+
+Set `size="inline"` with `variant="link"` for a link inside a sentence. The button has no height and no padding, so it sits on the line of text.
+
+<ComponentPreview name="button-inline" />
+
+### Font
+
+Set `font="sans"` for the sans face in a normal weight. The default, `mono`, is the Formance mono face in a medium weight.
+
+<ComponentPreview name="button-font" />
+
+### Field
+
+Set `variant="field"` for the trigger of a combobox or a picker. It has the outline look, the sans face, a normal weight and the case of the value. The value is on the left and the trailing icon is on the right.
+
+<ComponentPreview name="button-field" />
+
 ## API reference
 
 ### Button
 
 | Prop            | Type                                                                                 | Default     | Description                                                                                    |
 | --------------- | ------------------------------------------------------------------------------------ | ----------- | ---------------------------------------------------------------------------------------------- |
-| `variant`       | `"primary" \| "secondary" \| "outline" \| "ghost" \| "link" \| "destructive" \| ...` | `"primary"` | The visual treatment. See the examples for all the values.                                     |
-| `size`          | `"sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon-md" \| "icon-lg" \| "icon-xl"` | `"md"`      | The height and the padding.                                                                    |
+| `variant`       | `"primary" \| "secondary" \| "outline" \| "field" \| "ghost" \| "link" \| "destructive" \| ...` | `"primary"` | The visual treatment. See the examples for all the values.                                     |
+| `size`          | `"sm" \| "md" \| "lg" \| "inline" \| "icon-xs" \| "icon-sm" \| "icon-md" \| "icon-lg" \| "icon-xl"` | `"md"`      | The height and the padding.                                                                    |
+| `font`          | `"mono" \| "sans"` | `"mono"` | The face of the label. `sans` also sets a normal weight. |
 | `caseSensitive` | `boolean`                                                                            | `false`     | Keep the case of the label. By default, the label is in uppercase.                             |
 | `wrap`          | `boolean`                                                                            | `false`     | Let the label go on more than one line. The height grows. The minimum height is the size's height. |
 | `notClickable`  | `boolean`                                                                            | `false`     | Remove the pointer events and the focus ring.                                                  |

@@ -469,6 +469,7 @@
       "type": "registry:ui",
       "title": "Textarea",
       "description": "A textarea component with consistent styling.",
+      "dependencies": ["class-variance-authority"],
       "files": [
         {
           "path": "registry/default/ui/textarea.tsx",
@@ -1308,6 +1309,7 @@
       "type": "registry:ui",
       "title": "Description List",
       "description": "A description list and row layout for key-value pairs.",
+      "dependencies": ["class-variance-authority"],
       "registryDependencies": ["https://ds.formance.com/r/separator.json"],
       "files": [
         {

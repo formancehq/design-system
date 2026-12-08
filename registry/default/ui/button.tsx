@@ -41,6 +41,8 @@ const buttonVariants = cva(
           'bg-destructive text-destructive-foreground hover:bg-destructive/90',
         info: 'bg-info text-info-foreground hover:bg-info/90',
         warning: 'bg-warning text-warning-foreground hover:bg-warning/90',
+        field:
+          'justify-between border border-border bg-background hover:bg-muted hover:text-foreground dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground [&_svg]:shrink-0',
       },
       size: {
         sm: 'px-3 h-7',
@@ -51,6 +53,7 @@ const buttonVariants = cva(
         'icon-md': 'h-8 w-8 p-1.5 [&>svg]:size-4',
         'icon-lg': 'h-9 w-9 p-2 [&>svg]:size-4',
         'icon-xl': 'h-16 w-16 p-2 [&>svg]:size-10',
+        inline: 'h-auto p-0',
       },
       notClickable: {
         true: 'pointer-events-none focus-visible:ring-0',
@@ -61,6 +64,10 @@ const buttonVariants = cva(
       },
       wrap: {
         true: 'whitespace-normal [&_svg]:shrink-0',
+      },
+      font: {
+        mono: '',
+        sans: 'font-sans font-normal',
       },
     },
     compoundVariants: [
@@ -84,6 +91,10 @@ const buttonVariants = cva(
         size: 'lg',
         className: 'min-h-9 py-[calc((--spacing(9)-1lh)/2-1px)]',
       },
+      {
+        variant: 'field',
+        className: 'font-sans font-normal normal-case',
+      },
     ],
     defaultVariants: {
       variant: 'primary',
@@ -91,6 +102,7 @@ const buttonVariants = cva(
       caseSensitive: false,
       wrap: false,
       size: 'md',
+      font: 'mono',
     },
   }
 );
@@ -108,6 +120,7 @@ function Button({
   notClickable,
   caseSensitive,
   wrap,
+  font,
   asChild = false,
   loading = false,
   ...props
@@ -118,7 +131,14 @@ function Button({
     <Comp
       data-slot="button"
       className={cn(
-        buttonVariants({ variant, size, notClickable, caseSensitive, wrap }),
+        buttonVariants({
+          variant,
+          size,
+          notClickable,
+          caseSensitive,
+          wrap,
+          font,
+        }),
         className
       )}
       {...props}
