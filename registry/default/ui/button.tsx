@@ -67,7 +67,7 @@ const buttonVariants = cva(
       },
       font: {
         mono: '',
-        sans: 'font-sans font-normal',
+        sans: 'font-sans',
       },
     },
     compoundVariants: [
@@ -94,6 +94,10 @@ const buttonVariants = cva(
       {
         variant: 'field',
         className: 'font-sans font-normal normal-case',
+      },
+      {
+        font: 'sans',
+        className: 'normal-case',
       },
     ],
     defaultVariants: {

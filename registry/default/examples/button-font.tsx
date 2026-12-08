@@ -7,9 +7,6 @@ export default function ButtonFont() {
       <Button variant="outline" font="sans">
         Sans
       </Button>
-      <Button variant="outline" font="sans" caseSensitive>
-        Sans, case sensitive
-      </Button>
     </div>
   );
 }

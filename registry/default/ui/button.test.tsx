@@ -17,14 +17,21 @@ describe('Button font', () => {
     );
   });
 
-  it('sets the sans face in a normal weight with font="sans"', () => {
+  it('sets the sans face in a medium weight and the case of the label with font="sans"', () => {
     const classes = classesOf({ font: 'sans' });
 
     expect(classes).toEqual(
-      expect.arrayContaining(['font-sans', 'font-normal'])
+      expect.arrayContaining(['font-sans', 'font-medium', 'normal-case'])
     );
     expect(classes).not.toContain('font-mono');
-    expect(classes).not.toContain('font-medium');
+    expect(classes).not.toContain('uppercase');
+  });
+
+  it('keeps the case of the label with font="sans" and caseSensitive={false}', () => {
+    const classes = classesOf({ font: 'sans', caseSensitive: false });
+
+    expect(classes).toContain('normal-case');
+    expect(classes).not.toContain('uppercase');
   });
 });
 
