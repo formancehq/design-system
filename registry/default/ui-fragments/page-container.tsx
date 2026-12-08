@@ -11,21 +11,33 @@ const pageContainerVariants = cva(['mx-auto w-full @container px-6 xl:px-10'], {
       large: 'max-w-[1600px]',
       full: 'max-w-none',
     },
+    spacing: {
+      none: '',
+      md: 'py-6',
+      lg: 'py-8',
+      xl: 'py-10',
+    },
   },
   defaultVariants: {
     size: 'default',
+    spacing: 'none',
   },
 });
 
 type TPageContainerProps = React.ComponentProps<'div'> &
   VariantProps<typeof pageContainerVariants>;
 
-function PageContainer({ className, size, ...props }: TPageContainerProps) {
+function PageContainer({
+  className,
+  size,
+  spacing,
+  ...props
+}: TPageContainerProps) {
   return (
     <div
       data-slot="page-container"
       {...props}
-      className={cn(pageContainerVariants({ size }), className)}
+      className={cn(pageContainerVariants({ size, spacing }), className)}
     />
   );
 }

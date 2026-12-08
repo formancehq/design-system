@@ -17,6 +17,9 @@ const alertVariants = cva(
         success:
           'text-success-foreground bg-card [&>svg]:text-current *:data-[slot=alert-description]:text-success-foreground/90',
       },
+      banner: {
+        true: 'rounded-none border-x-0 border-t-0',
+      },
     },
     defaultVariants: {
       variant: 'default',
@@ -27,13 +30,14 @@ const alertVariants = cva(
 function Alert({
   className,
   variant,
+  banner,
   ...props
 }: React.ComponentProps<'div'> & VariantProps<typeof alertVariants>) {
   return (
     <div
       data-slot="alert"
       role="alert"
-      className={cn(alertVariants({ variant }), className)}
+      className={cn(alertVariants({ variant, banner }), className)}
       {...props}
     />
   );

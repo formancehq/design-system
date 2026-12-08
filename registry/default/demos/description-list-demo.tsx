@@ -11,11 +11,9 @@ export default function DescriptionListDemo() {
       <DescriptionList>
         {/* The term is a label and the status is a word, so both stay sans.
             The ledger name is an identifier and the date is data, so both take
-            font-mono — the list itself is font-agnostic on purpose. */}
+            the mono font. Without `font`, the details keep the parent's font. */}
         <DescriptionTerm>Ledger</DescriptionTerm>
-        <DescriptionDetails className="font-mono">
-          main-ledger
-        </DescriptionDetails>
+        <DescriptionDetails font="mono">main-ledger</DescriptionDetails>
         <DescriptionTerm>
           Status
           <DescriptionTermDescription>
@@ -24,7 +22,7 @@ export default function DescriptionListDemo() {
         </DescriptionTerm>
         <DescriptionDetails>Active</DescriptionDetails>
         <DescriptionTerm>Created</DescriptionTerm>
-        <DescriptionDetails className="font-mono">
+        <DescriptionDetails font="mono">
           Mar 12, 2026 - 09:41 AM
         </DescriptionDetails>
       </DescriptionList>

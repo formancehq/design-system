@@ -1,3 +1,5 @@
+import { cva, type VariantProps } from 'class-variance-authority';
+
 import { cn } from '@/lib/utils';
 import { Separator } from '@/registry/default/ui/separator';
 
@@ -43,17 +45,28 @@ export function DescriptionTermDescription({
   );
 }
 
+const descriptionDetailsVariants = cva(
+  'col-span-2 pb-3 pt-1 sm:border-t sm:border-border sm:py-4 sm:nth-2:border-none text-sm',
+  {
+    variants: {
+      font: {
+        sans: 'font-sans',
+        mono: 'font-mono',
+      },
+    },
+  }
+);
+
 export function DescriptionDetails({
   className,
+  font,
   ...props
-}: React.ComponentPropsWithoutRef<'dd'>) {
+}: React.ComponentPropsWithoutRef<'dd'> &
+  VariantProps<typeof descriptionDetailsVariants>) {
   return (
     <dd
       {...props}
-      className={cn(
-        'col-span-2 pb-3 pt-1 sm:border-t sm:border-border sm:py-4 sm:nth-2:border-none text-sm',
-        className
-      )}
+      className={cn(descriptionDetailsVariants({ font }), className)}
     />
   );
 }

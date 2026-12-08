@@ -35,6 +35,10 @@ const selectTriggerVariants = cva(
         md: 'h-8',
         lg: 'h-9',
       },
+      font: {
+        sans: 'font-sans',
+        mono: 'font-mono',
+      },
     },
     defaultVariants: {
       size: 'md',
@@ -57,6 +61,7 @@ type SelectTriggerProps = React.ComponentProps<typeof SelectPrimitive.Trigger> &
 function SelectTrigger({
   className,
   size = 'md',
+  font,
   children,
   icon,
   ...props
@@ -65,7 +70,7 @@ function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
-      className={cn(selectTriggerVariants({ size, className }))}
+      className={cn(selectTriggerVariants({ size, font, className }))}
       {...props}
     >
       {children}
@@ -124,18 +129,29 @@ function SelectLabel({
   );
 }
 
+const selectItemVariants = cva(
+  "focus:bg-accent focus:text-accent-foreground [&_svg:not([class*='text-'])]:text-muted-foreground relative flex w-full cursor-pointer items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+  {
+    variants: {
+      font: {
+        sans: 'font-sans',
+        mono: 'font-mono',
+      },
+    },
+  }
+);
+
 function SelectItem({
   className,
+  font,
   children,
   ...props
-}: React.ComponentProps<typeof SelectPrimitive.Item>) {
+}: React.ComponentProps<typeof SelectPrimitive.Item> &
+  VariantProps<typeof selectItemVariants>) {
   return (
     <SelectPrimitive.Item
       data-slot="select-item"
-      className={cn(
-        "focus:bg-accent focus:text-accent-foreground [&_svg:not([class*='text-'])]:text-muted-foreground relative flex w-full cursor-pointer items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
-        className
-      )}
+      className={cn(selectItemVariants({ font }), className)}
       {...props}
     >
       <span className="absolute right-2 flex size-3.5 items-center justify-center">

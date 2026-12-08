@@ -10,7 +10,7 @@ import {
 
 export default function EmptyDemo() {
   return (
-    <Empty className="border">
+    <Empty variant="outline">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <InboxIcon />

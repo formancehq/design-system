@@ -60,6 +60,13 @@ const registryDemos: Record<string, TRegistryDemo> = {
         ),
         sourceFile: 'registry/default/examples/alert-with-content.tsx',
       },
+      {
+        title: 'Banner',
+        component: lazy(
+          () => import('@/registry/default/examples/alert-banner')
+        ),
+        sourceFile: 'registry/default/examples/alert-banner.tsx',
+      },
     ],
   },
   'alert-dialog': {
@@ -1193,6 +1200,27 @@ const registryDemos: Record<string, TRegistryDemo> = {
         ),
         sourceFile: 'registry/default/examples/button-wrap.tsx',
       },
+      {
+        title: 'Inline',
+        component: lazy(
+          () => import('@/registry/default/examples/button-inline')
+        ),
+        sourceFile: 'registry/default/examples/button-inline.tsx',
+      },
+      {
+        title: 'Font',
+        component: lazy(
+          () => import('@/registry/default/examples/button-font')
+        ),
+        sourceFile: 'registry/default/examples/button-font.tsx',
+      },
+      {
+        title: 'Field',
+        component: lazy(
+          () => import('@/registry/default/examples/button-field')
+        ),
+        sourceFile: 'registry/default/examples/button-field.tsx',
+      },
     ],
   },
   calendar: {
@@ -1566,6 +1594,15 @@ const registryDemos: Record<string, TRegistryDemo> = {
   popover: {
     component: lazy(() => import('@/registry/default/demos/popover-demo')),
     sourceFile: 'registry/default/demos/popover-demo.tsx',
+    examples: [
+      {
+        title: 'No padding',
+        component: lazy(
+          () => import('@/registry/default/examples/popover-padding-none')
+        ),
+        sourceFile: 'registry/default/examples/popover-padding-none.tsx',
+      },
+    ],
   },
   progress: {
     component: lazy(() => import('@/registry/default/demos/progress-demo')),
@@ -1765,6 +1802,13 @@ const registryDemos: Record<string, TRegistryDemo> = {
         ),
         sourceFile: 'registry/default/examples/select-scrollable.tsx',
       },
+      {
+        title: 'Font',
+        component: lazy(
+          () => import('@/registry/default/examples/select-font')
+        ),
+        sourceFile: 'registry/default/examples/select-font.tsx',
+      },
     ],
   },
   separator: {
@@ -1902,6 +1946,13 @@ const registryDemos: Record<string, TRegistryDemo> = {
           () => import('@/registry/default/examples/textarea-with-button')
         ),
         sourceFile: 'registry/default/examples/textarea-with-button.tsx',
+      },
+      {
+        title: 'Font',
+        component: lazy(
+          () => import('@/registry/default/examples/textarea-font')
+        ),
+        sourceFile: 'registry/default/examples/textarea-font.tsx',
       },
     ],
   },
@@ -2179,6 +2230,15 @@ const registryDemos: Record<string, TRegistryDemo> = {
       () => import('@/registry/default/demos/page-container-demo')
     ),
     sourceFile: 'registry/default/demos/page-container-demo.tsx',
+    examples: [
+      {
+        title: 'Spacing',
+        component: lazy(
+          () => import('@/registry/default/examples/page-container-spacing')
+        ),
+        sourceFile: 'registry/default/examples/page-container-spacing.tsx',
+      },
+    ],
   },
   'page-header': {
     component: lazy(() => import('@/registry/default/demos/page-header-demo')),
@@ -2237,6 +2297,15 @@ const registryDemos: Record<string, TRegistryDemo> = {
   empty: {
     component: lazy(() => import('@/registry/default/demos/empty-demo')),
     sourceFile: 'registry/default/demos/empty-demo.tsx',
+    examples: [
+      {
+        title: 'Outline',
+        component: lazy(
+          () => import('@/registry/default/examples/empty-outline')
+        ),
+        sourceFile: 'registry/default/examples/empty-outline.tsx',
+      },
+    ],
   },
   'badge-eyebrow': {
     component: lazy(
@@ -2293,6 +2362,15 @@ const registryDemos: Record<string, TRegistryDemo> = {
       () => import('@/registry/default/demos/description-list-demo')
     ),
     sourceFile: 'registry/default/demos/description-list-demo.tsx',
+    examples: [
+      {
+        title: 'Font',
+        component: lazy(
+          () => import('@/registry/default/examples/description-list-font')
+        ),
+        sourceFile: 'registry/default/examples/description-list-font.tsx',
+      },
+    ],
   },
   combobox: {
     component: lazy(() => import('@/registry/default/demos/combobox-demo')),
@@ -2513,6 +2591,14 @@ const registryDemos: Record<string, TRegistryDemo> = {
           () => import('@/registry/default/examples/sidebar-icon-rail')
         ),
         sourceFile: 'registry/default/examples/sidebar-icon-rail.tsx',
+      },
+      {
+        title: 'Badge variants',
+        component: lazy(
+          () =>
+            import('@/registry/default/examples/sidebar-menu-badge-variants')
+        ),
+        sourceFile: 'registry/default/examples/sidebar-menu-badge-variants.tsx',
       },
     ],
   },
@@ -3047,6 +3133,13 @@ const registryDemos: Record<string, TRegistryDemo> = {
           () => import('@/registry/default/examples/code-snippet-title')
         ),
         sourceFile: 'registry/default/examples/code-snippet-title.tsx',
+      },
+      {
+        title: 'Error',
+        component: lazy(
+          () => import('@/registry/default/examples/code-snippet-error')
+        ),
+        sourceFile: 'registry/default/examples/code-snippet-error.tsx',
       },
     ],
   },
