@@ -60,6 +60,13 @@ const registryDemos: Record<string, TRegistryDemo> = {
         ),
         sourceFile: 'registry/default/examples/alert-with-content.tsx',
       },
+      {
+        title: 'Banner',
+        component: lazy(
+          () => import('@/registry/default/examples/alert-banner')
+        ),
+        sourceFile: 'registry/default/examples/alert-banner.tsx',
+      },
     ],
   },
   'alert-dialog': {
@@ -2585,6 +2592,14 @@ const registryDemos: Record<string, TRegistryDemo> = {
         ),
         sourceFile: 'registry/default/examples/sidebar-icon-rail.tsx',
       },
+      {
+        title: 'Badge variants',
+        component: lazy(
+          () =>
+            import('@/registry/default/examples/sidebar-menu-badge-variants')
+        ),
+        sourceFile: 'registry/default/examples/sidebar-menu-badge-variants.tsx',
+      },
     ],
   },
   stepper: {
@@ -3118,6 +3133,13 @@ const registryDemos: Record<string, TRegistryDemo> = {
           () => import('@/registry/default/examples/code-snippet-title')
         ),
         sourceFile: 'registry/default/examples/code-snippet-title.tsx',
+      },
+      {
+        title: 'Error',
+        component: lazy(
+          () => import('@/registry/default/examples/code-snippet-error')
+        ),
+        sourceFile: 'registry/default/examples/code-snippet-error.tsx',
       },
     ],
   },

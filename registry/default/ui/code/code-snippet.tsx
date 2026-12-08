@@ -35,6 +35,8 @@ type TCodeSnippetProps = {
   /** Force a theme instead of inheriting it from the document. */
   isDark?: boolean;
   bordered?: boolean;
+  /** `error` shows a failure: red border and text, long lines wrap. */
+  variant?: 'default' | 'error';
   size?: ComponentProps<typeof CodeBlock>['size'];
   className?: string;
 };
@@ -49,10 +51,15 @@ function CodeSnippet({
   headerActions,
   size,
   bordered = true,
+  variant = 'default',
   isDark,
   className,
 }: TCodeSnippetProps) {
-  const lines = useHighlightedCode(code, language);
+  const highlightedLines = useHighlightedCode(code, language);
+  const lines =
+    variant === 'error'
+      ? code.replace(/\n$/, '').split('\n')
+      : highlightedLines;
   const hasActions = canCopy || headerActions !== undefined;
 
   const actions = hasActions && (
@@ -68,8 +75,10 @@ function CodeSnippet({
       data-shiki-theme={
         isDark === undefined ? undefined : isDark ? 'dark' : 'light'
       }
+      variant={variant === 'error' ? 'destructive' : 'default'}
       className={cn(
-        'bg-(--shiki-background) text-(--shiki-foreground) dark:bg-(--shiki-background)',
+        'bg-(--shiki-background) dark:bg-(--shiki-background)',
+        variant === 'default' && 'text-(--shiki-foreground)',
         !bordered && 'border-0',
         className
       )}
@@ -84,7 +93,11 @@ function CodeSnippet({
       ) : (
         actions
       )}
-      <CodeBlockContent lineNumbers={showLineNumbers}>
+      <CodeBlockContent
+        lineNumbers={showLineNumbers}
+        wrap={variant === 'error'}
+        className={variant === 'error' ? 'break-all' : undefined}
+      >
         {lines.map((line, index) => (
           <CodeBlockLine key={index}>{line}</CodeBlockLine>
         ))}
