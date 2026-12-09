@@ -2251,6 +2251,13 @@ const registryDemos: Record<string, TRegistryDemo> = {
         ),
         sourceFile: 'registry/default/examples/page-header-sizes.tsx',
       },
+      {
+        title: 'Density',
+        component: lazy(
+          () => import('@/registry/default/examples/page-header-density')
+        ),
+        sourceFile: 'registry/default/examples/page-header-density.tsx',
+      },
     ],
   },
   'page-section': {
