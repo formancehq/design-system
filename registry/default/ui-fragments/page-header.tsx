@@ -28,11 +28,34 @@ const pageHeaderVariants = cva(['flex flex-col gap-4 w-full'], {
       true: 'border-b',
       false: '',
     },
+    density: {
+      default: '',
+      compact: 'py-3',
+    },
   },
   defaultVariants: {
     size: 'default',
     background: false,
     border: false,
+    density: 'default',
+  },
+});
+
+const pageHeaderTitleVariants = cva('font-medium font-heading scroll-m-20', {
+  variants: {
+    density: {
+      default: 'text-4xl',
+      compact: 'text-2xl',
+    },
+  },
+});
+
+const pageHeaderDescriptionVariants = cva('text-muted-foreground', {
+  variants: {
+    density: {
+      default: '',
+      compact: 'text-sm',
+    },
   },
 });
 
@@ -42,8 +65,14 @@ const pageHeaderVariants = cva(['flex flex-col gap-4 w-full'], {
 
 type TPageHeaderSize = 'default' | 'small' | 'large' | 'full';
 
-const PageHeaderContext = createContext<{ size: TPageHeaderSize }>({
+type TPageHeaderDensity = 'default' | 'compact';
+
+const PageHeaderContext = createContext<{
+  size: TPageHeaderSize;
+  density: TPageHeaderDensity;
+}>({
   size: 'default',
+  density: 'default',
 });
 
 const usePageHeaderContext = () => useContext(PageHeaderContext);
@@ -60,18 +89,28 @@ function PageHeaderRoot({
   size,
   background,
   border,
+  density,
   children,
   ...props
 }: TPageHeaderProps) {
   const contextSize: TPageHeaderSize = size ?? 'default';
+  const contextDensity: TPageHeaderDensity = density ?? 'default';
 
   return (
-    <PageHeaderContext.Provider value={{ size: contextSize }}>
+    <PageHeaderContext.Provider
+      value={{ size: contextSize, density: contextDensity }}
+    >
       <div
         data-slot="page-header"
         data-size={contextSize}
+        data-density={contextDensity}
         className={cn(
-          pageHeaderVariants({ size: contextSize, background, border }),
+          pageHeaderVariants({
+            size: contextSize,
+            background,
+            border,
+            density: contextDensity,
+          }),
           className
         )}
         {...props}
@@ -172,10 +211,12 @@ function PageHeaderTitle({
   children,
   ...props
 }: TPageHeaderTitleProps) {
+  const { density } = usePageHeaderContext();
+
   return (
     <h1
       data-slot="page-header-title"
-      className={cn('text-4xl font-medium font-heading scroll-m-20', className)}
+      className={cn(pageHeaderTitleVariants({ density }), className)}
       {...props}
     >
       {children}
@@ -194,10 +235,12 @@ function PageHeaderDescription({
   children,
   ...props
 }: TPageHeaderDescriptionProps) {
+  const { density } = usePageHeaderContext();
+
   return (
     <p
       data-slot="page-header-description"
-      className={cn('text-muted-foreground', className)}
+      className={cn(pageHeaderDescriptionVariants({ density }), className)}
       {...props}
     >
       {children}
