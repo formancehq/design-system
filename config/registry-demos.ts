@@ -1208,13 +1208,6 @@ const registryDemos: Record<string, TRegistryDemo> = {
         sourceFile: 'registry/default/examples/button-inline.tsx',
       },
       {
-        title: 'Font',
-        component: lazy(
-          () => import('@/registry/default/examples/button-font')
-        ),
-        sourceFile: 'registry/default/examples/button-font.tsx',
-      },
-      {
         title: 'Field',
         component: lazy(
           () => import('@/registry/default/examples/button-field')
@@ -1912,13 +1905,6 @@ const registryDemos: Record<string, TRegistryDemo> = {
           () => import('@/registry/default/examples/tabs-scroll')
         ),
         sourceFile: 'registry/default/examples/tabs-scroll.tsx',
-      },
-      {
-        title: 'Case sensitive',
-        component: lazy(
-          () => import('@/registry/default/examples/tabs-case-sensitive')
-        ),
-        sourceFile: 'registry/default/examples/tabs-case-sensitive.tsx',
       },
     ],
   },

@@ -89,7 +89,6 @@ export default function SuggestionDemo() {
               key={suggestion}
               variant="outline"
               size="sm"
-              caseSensitive
               className="shrink-0"
               onClick={() => send(suggestion)}
             >

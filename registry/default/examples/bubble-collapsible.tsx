@@ -39,7 +39,6 @@ export default function BubbleCollapsible() {
               <CollapsibleTrigger asChild>
                 <Button
                   variant="link"
-                  caseSensitive
                   className="h-auto gap-1 p-0 text-muted-foreground"
                 >
                   {open ? 'Show less' : 'Show more'}

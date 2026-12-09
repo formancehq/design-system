@@ -27,7 +27,6 @@ import { Button } from '@/components/ui/button';
       key={suggestion}
       variant="outline"
       size="sm"
-      caseSensitive
       className="shrink-0"
       onClick={() => send(suggestion)}
     >
@@ -36,9 +35,6 @@ import { Button } from '@/components/ui/button';
   ))}
 </div>
 ```
-
-The Formance Button shows its label in uppercase. A suggestion is a prompt, so
-set `caseSensitive` to keep the case of the text.
 
 ## Scrolling
 

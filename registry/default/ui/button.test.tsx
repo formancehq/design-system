@@ -11,48 +11,24 @@ function classesOf(props: TButtonProps) {
 }
 
 describe('Button font', () => {
-  it('keeps the mono face in a medium weight and the uppercase by default', () => {
-    expect(classesOf({})).toEqual(
-      expect.arrayContaining(['font-mono', 'font-medium', 'uppercase'])
-    );
-  });
-
-  it('sets the sans face in a medium weight and the case of the label with font="sans"', () => {
-    const classes = classesOf({ font: 'sans' });
+  it('sets the sans face in a medium weight and keeps the case of the label', () => {
+    const classes = classesOf({});
 
     expect(classes).toEqual(
-      expect.arrayContaining(['font-sans', 'font-medium', 'normal-case'])
+      expect.arrayContaining(['font-sans', 'font-medium'])
     );
     expect(classes).not.toContain('font-mono');
-    expect(classes).not.toContain('uppercase');
-  });
-
-  it('keeps the case of the label with font="sans" and caseSensitive={false}', () => {
-    const classes = classesOf({ font: 'sans', caseSensitive: false });
-
-    expect(classes).toContain('normal-case');
     expect(classes).not.toContain('uppercase');
   });
 });
 
 describe('Button variant="field"', () => {
-  it.each([
-    ['without caseSensitive', {}],
-    ['with caseSensitive={false}', { caseSensitive: false }],
-    ['with font="mono"', { font: 'mono' as const }],
-  ])('keeps the sans face and the case of the value %s', (_, props) => {
-    const classes = classesOf({ variant: 'field', ...props });
+  it('sets a normal weight and aligns the content to the edges', () => {
+    const classes = classesOf({ variant: 'field' });
 
     expect(classes).toEqual(
-      expect.arrayContaining([
-        'font-sans',
-        'font-normal',
-        'normal-case',
-        'justify-between',
-      ])
+      expect.arrayContaining(['font-sans', 'font-normal', 'justify-between'])
     );
-    expect(classes).not.toContain('uppercase');
-    expect(classes).not.toContain('font-mono');
     expect(classes).not.toContain('font-medium');
     expect(classes).not.toContain('justify-center');
   });

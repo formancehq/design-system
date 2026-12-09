@@ -7,10 +7,10 @@ import { Button } from '@/registry/default/ui/button';
 export default function ButtonWrap() {
   return (
     <div className="flex w-full max-w-[390px] flex-col items-start gap-2">
-      <Button variant="outline" size="sm" caseSensitive wrap>
+      <Button variant="outline" size="sm" wrap>
         Add a fee account that collects 1% of each payment to the merchant
       </Button>
-      <Button variant="outline" caseSensitive wrap>
+      <Button variant="outline" wrap>
         <Sparkles className="mr-2 h-4 w-4" />
         Split each payout between the merchant and the platform wallet
       </Button>
