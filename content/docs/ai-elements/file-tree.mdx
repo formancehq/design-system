@@ -24,7 +24,6 @@ if (node.type === 'folder') {
         <Button
           variant="ghost"
           size="sm"
-          caseSensitive
           className="w-full justify-start"
         >
           <ChevronRightIcon className="transition-transform group-data-[state=open]/folder:rotate-90" />
@@ -48,7 +47,6 @@ if (node.type === 'folder') {
 <Button
   variant="ghost"
   size="sm"
-  caseSensitive
   className="w-full justify-start"
   onClick={() => onSelect(node.path)}
 >
@@ -56,5 +54,3 @@ if (node.type === 'folder') {
   {node.name}
 </Button>
 ```
-
-`caseSensitive` keeps the case of the file names. Without it, the DS Button shows its label in uppercase.

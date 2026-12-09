@@ -51,7 +51,7 @@ function Citation({ source }: { source: TSource }) {
   return (
     <HoverCard openDelay={10} closeDelay={100}>
       <HoverCardTrigger asChild>
-        <Button variant="secondary" size="sm" caseSensitive>
+        <Button variant="secondary" size="sm">
           {host}
         </Button>
       </HoverCardTrigger>

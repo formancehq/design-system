@@ -61,7 +61,6 @@ export default function BubbleReactionsExample() {
           <Button
             variant="ghost"
             size="sm"
-            caseSensitive
             onClick={() => toast.success('Reverting transaction 4021…')}
           >
             Yes, run it

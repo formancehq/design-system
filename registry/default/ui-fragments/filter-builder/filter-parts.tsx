@@ -759,9 +759,8 @@ function FilterSuggestionList({
           role="option"
           aria-selected={false}
           variant="ghost"
-          caseSensitive
           data-slot="filter-suggestion"
-          className="w-full shrink-0 justify-between gap-3 font-sans font-normal"
+          className="w-full shrink-0 justify-between gap-3 font-normal"
           // A press must not take the focus from the input before the click.
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => onPick(item.value)}
@@ -818,9 +817,8 @@ function FilterRangeInput({
         <Button
           type="button"
           variant="outline"
-          caseSensitive
           className={cn(
-            'justify-start gap-2 font-sans font-normal',
+            'justify-start gap-2 font-normal',
             !selected && 'text-muted-foreground',
             className
           )}
@@ -889,10 +887,9 @@ function FilterDayInput({
         <Button
           type="button"
           variant="outline"
-          caseSensitive
           aria-label="Value"
           className={cn(
-            'justify-start gap-2 font-sans font-normal',
+            'justify-start gap-2 font-normal',
             !instant && 'text-muted-foreground',
             className
           )}

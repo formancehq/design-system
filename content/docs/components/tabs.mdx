@@ -21,13 +21,6 @@
   <ComponentPreview name="tabs-scroll" />
 </Section>
 
-<Section
-  title="Case sensitive"
-  description="By default, the labels are in uppercase. Set caseSensitive on a trigger to keep the case of its label, for example a file name."
->
-  <ComponentPreview name="tabs-case-sensitive" />
-</Section>
-
 ## Installation
 
 <Tabs defaultValue="cli">
@@ -111,8 +104,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 ### TabsTrigger
 
-| Prop            | Type                          | Default | Description                                                        |
-| --------------- | ----------------------------- | ------- | ------------------------------------------------------------------ |
-| `value`         | `string`                      | -       | Required. The value of the tab that the trigger opens.             |
-| `caseSensitive` | `boolean`                     | `false` | Keep the case of the label. By default, the label is in uppercase. |
-| `...props`      | `TabsPrimitive.Trigger` props | -       | Props given to the Radix `Tabs.Trigger`.                           |
+| Prop       | Type                          | Default | Description                                            |
+| ---------- | ----------------------------- | ------- | ------------------------------------------------------ |
+| `value`    | `string`                      | -       | Required. The value of the tab that the trigger opens. |
+| `...props` | `TabsPrimitive.Trigger` props | -       | Props given to the Radix `Tabs.Trigger`.               |

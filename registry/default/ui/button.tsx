@@ -6,7 +6,7 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'relative inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-md text-sm ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 font-mono font-medium leading-normal',
+  'relative inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-md text-sm ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 font-sans font-medium leading-normal',
   {
     variants: {
       variant: {
@@ -58,16 +58,8 @@ const buttonVariants = cva(
       notClickable: {
         true: 'pointer-events-none focus-visible:ring-0',
       },
-      caseSensitive: {
-        true: 'normal-case',
-        false: 'uppercase',
-      },
       wrap: {
         true: 'whitespace-normal [&_svg]:shrink-0',
-      },
-      font: {
-        mono: '',
-        sans: 'font-sans',
       },
     },
     compoundVariants: [
@@ -93,20 +85,14 @@ const buttonVariants = cva(
       },
       {
         variant: 'field',
-        className: 'font-sans font-normal normal-case',
-      },
-      {
-        font: 'sans',
-        className: 'normal-case',
+        className: 'font-normal',
       },
     ],
     defaultVariants: {
       variant: 'primary',
       notClickable: false,
-      caseSensitive: false,
       wrap: false,
       size: 'md',
-      font: 'mono',
     },
   }
 );
@@ -122,9 +108,7 @@ function Button({
   variant,
   size,
   notClickable,
-  caseSensitive,
   wrap,
-  font,
   asChild = false,
   loading = false,
   ...props
@@ -139,9 +123,7 @@ function Button({
           variant,
           size,
           notClickable,
-          caseSensitive,
           wrap,
-          font,
         }),
         className
       )}

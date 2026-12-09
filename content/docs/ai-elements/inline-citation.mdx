@@ -17,7 +17,7 @@ npx shadcn@latest add @formance/hover-card @formance/button
 ```tsx
 <HoverCard openDelay={10} closeDelay={100}>
   <HoverCardTrigger asChild>
-    <Button variant="secondary" size="sm" caseSensitive>
+    <Button variant="secondary" size="sm">
       {hostname}
     </Button>
   </HoverCardTrigger>
@@ -30,8 +30,6 @@ npx shadcn@latest add @formance/hover-card @formance/button
   </HoverCardContent>
 </HoverCard>
 ```
-
-`caseSensitive` keeps the case of the hostname. Without it, the DS Button shows its label in uppercase.
 
 ## AI SDK
 

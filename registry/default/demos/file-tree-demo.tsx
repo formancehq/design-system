@@ -65,7 +65,6 @@ function FileTreeNode({
             <Button
               variant="ghost"
               size="sm"
-              caseSensitive
               className="w-full justify-start gap-1.5 font-normal aria-expanded:bg-transparent aria-expanded:hover:bg-muted dark:aria-expanded:hover:bg-muted/50"
             >
               <ChevronRightIcon className="size-4 shrink-0 transition-transform group-data-[state=open]/folder:rotate-90" />
@@ -92,7 +91,6 @@ function FileTreeNode({
         <Button
           variant="ghost"
           size="sm"
-          caseSensitive
           className={`w-full justify-start gap-1.5 font-normal ${
             selected === node.path ? 'bg-accent text-accent-foreground' : ''
           }`}

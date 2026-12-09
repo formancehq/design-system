@@ -155,7 +155,6 @@ function FilterBarNodes({
                 <Button
                   type="button"
                   variant="outline"
-                  caseSensitive
                   title={`Switch this group to ${otherJoin}`}
                   className="text-muted-foreground hover:text-foreground h-6 gap-1 rounded-full px-2 text-xs"
                   onClick={() => onChange({ ...group, join: otherJoin })}
