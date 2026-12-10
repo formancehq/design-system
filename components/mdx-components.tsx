@@ -53,7 +53,6 @@ import {
   BrandPaletteVariables,
 } from '@/components/docs/theming-code-blocks';
 import { AppCard } from '@/components/ui-fragments/app-card';
-import { AppCardEmpty } from '@/components/ui-fragments/app-card-empty';
 
 type TMdxHeadingLevel = 2 | 3 | 4 | 5;
 
@@ -237,6 +236,5 @@ export const mdxComponents: MDXComponents = {
   DarkVariables,
   BrandPaletteVariables,
   AppCard,
-  AppCardEmpty,
   Section,
 };

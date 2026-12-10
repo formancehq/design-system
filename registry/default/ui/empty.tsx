@@ -9,6 +9,7 @@ const emptyVariants = cva(
       variant: {
         default: '',
         outline: 'border',
+        muted: 'border border-solid border-border bg-muted/30',
       },
     },
     defaultVariants: {
@@ -53,7 +54,7 @@ const emptyMediaVariants = cva(
     variants: {
       variant: {
         default: 'bg-transparent',
-        icon: "bg-muted text-foreground flex size-10 shrink-0 items-center justify-center rounded-lg [&_svg:not([class*='size-'])]:size-6",
+        icon: "border border-border bg-background text-foreground dark:border-input flex size-10 shrink-0 items-center justify-center rounded-lg [&_svg:not([class*='size-'])]:size-6",
       },
     },
     defaultVariants: {

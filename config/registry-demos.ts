@@ -2298,6 +2298,13 @@ const registryDemos: Record<string, TRegistryDemo> = {
         ),
         sourceFile: 'registry/default/examples/empty-outline.tsx',
       },
+      {
+        title: 'Muted',
+        component: lazy(
+          () => import('@/registry/default/examples/empty-muted')
+        ),
+        sourceFile: 'registry/default/examples/empty-muted.tsx',
+      },
     ],
   },
   'badge-eyebrow': {
@@ -2896,36 +2903,6 @@ const registryDemos: Record<string, TRegistryDemo> = {
           () => import('@/registry/default/examples/copy-page-custom-markdown')
         ),
         sourceFile: 'registry/default/examples/copy-page-custom-markdown.tsx',
-      },
-    ],
-  },
-  'app-card-empty': {
-    component: lazy(
-      () => import('@/registry/default/demos/app-card-empty-demo')
-    ),
-    sourceFile: 'registry/default/demos/app-card-empty-demo.tsx',
-    examples: [
-      {
-        title: 'Default',
-        component: lazy(
-          () => import('@/registry/default/examples/app-card-empty-default')
-        ),
-        sourceFile: 'registry/default/examples/app-card-empty-default.tsx',
-      },
-      {
-        title: 'With Actions',
-        component: lazy(
-          () =>
-            import('@/registry/default/examples/app-card-empty-with-actions')
-        ),
-        sourceFile: 'registry/default/examples/app-card-empty-with-actions.tsx',
-      },
-      {
-        title: 'Inside an App Card',
-        component: lazy(
-          () => import('@/registry/default/examples/app-card-empty-nested')
-        ),
-        sourceFile: 'registry/default/examples/app-card-empty-nested.tsx',
       },
     ],
   },
