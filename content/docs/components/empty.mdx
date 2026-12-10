@@ -49,7 +49,7 @@ import {
   EmptyTitle,
   EmptyDescription,
   EmptyContent,
-} from '@/components/ui/empty'
+} from '@/components/ui/empty';
 ```
 
 ```tsx
@@ -70,6 +70,12 @@ import {
 
 ### Outline
 
-Set `variant="outline"` to show the dashed border. The default, `default`, has no border.
+Set `variant="outline"` to show the dashed border. The default, `default`, has no border and no background: it takes the background of the surface under it, for example a full page.
 
 <ComponentPreview name="empty-outline" />
+
+### Muted
+
+Set `variant="muted"` for an empty state that fills a card: a solid border on a muted background, for a list or a table with no rows. Put the actions in `EmptyContent`.
+
+<ComponentPreview name="empty-muted" />

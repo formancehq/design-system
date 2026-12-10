@@ -970,13 +970,6 @@ export const componentMeta: Record<string, TComponentMeta> = {
     sourceFile: 'registry/default/ui-fragments/app-card.tsx',
     source: 'custom',
   },
-  'fragments/app-card-empty': {
-    registryName: 'app-card-empty',
-    description:
-      'Muted empty-state card with centered icon, title, description, and optional actions.',
-    sourceFile: 'registry/default/ui-fragments/app-card-empty.tsx',
-    source: 'custom',
-  },
   'components/stepper': {
     registryName: 'stepper',
     description: 'A multi-step wizard component with validation.',
@@ -1349,7 +1342,6 @@ export const docsConfig: TDocsConfig = {
           title: 'Ledger Schema Editor',
           href: '/docs/fragments/ledger-schema-editor',
         },
-        { title: 'App Card Empty', href: '/docs/fragments/app-card-empty' },
         { title: 'Copy Button', href: '/docs/fragments/copy-button' },
         { title: 'Copy Page', href: '/docs/fragments/copy-page' },
         { title: 'Data Table', href: '/docs/fragments/data-table' },
