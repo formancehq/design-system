@@ -19,6 +19,8 @@ export const getCommonPinningStyles = <TData extends RowData>(
   const setsAnotherPinInset =
     (isPinned === 'start' && !isLastStartPinnedColumn) ||
     (isPinned === 'end' && !column.getIsFirstColumn('end'));
+  const fitsContent =
+    column.columnDef.meta?.fitsContent && !setsAnotherPinInset;
 
   return {
     borderInlineEnd:
@@ -36,12 +38,12 @@ export const getCommonPinningStyles = <TData extends RowData>(
     insetInlineEnd:
       isPinned === 'end' ? `${column.getAfter('end')}px` : undefined,
     position: isPinned ? 'sticky' : 'relative',
-    width: column.getSize(),
-    ...(setsAnotherPinInset && {
+    width: fitsContent ? '1%' : column.getSize(),
+    ...((fitsContent || setsAnotherPinInset) && {
       boxSizing: 'border-box',
       minWidth: column.getSize(),
-      maxWidth: column.getSize(),
     }),
+    ...(setsAnotherPinInset && { maxWidth: column.getSize() }),
     zIndex: isPinned ? 1 : 0,
   };
 };

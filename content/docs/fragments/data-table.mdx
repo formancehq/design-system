@@ -88,6 +88,13 @@ import { DataTableSkeleton } from '@/components/ui-fragments/data-table/data-tab
 
 The table keeps `features`, `data` and `columns`, and takes `initialState`, `getRowId`, `getRowCanExpand`, `autoResetPageIndex` and `autoResetExpanded` from their own props.
 
+## Column meta
+
+A column's `meta` takes two options:
+
+- `label` names the column in the "All columns" picker when a function draws its header.
+- `fitsContent` makes the column as wide as its content, for a column of row buttons: it takes none of the table's spare width, and its `size` is its least width, so it keeps its width when no row draws a button. A pinned column that sets the inset of the next pin keeps its fixed `size`. `createExpandColumn()` sets it.
+
 <Section
   title="Row selection"
   description="Control the rowSelection slice through tableOptions to read or clear the selection from the page. A function in enableRowSelection decides which rows a person can select; the select column reads it with row.getCanSelect()."

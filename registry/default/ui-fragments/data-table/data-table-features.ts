@@ -51,6 +51,7 @@ export type TDataTableColumnMeta = {
    * back to the column id.
    */
   label?: string;
+  fitsContent?: boolean;
 };
 
 export const dataTableFeatures = tableFeatures({
