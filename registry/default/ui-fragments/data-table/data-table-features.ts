@@ -51,6 +51,13 @@ export type TDataTableColumnMeta = {
    * back to the column id.
    */
   label?: string;
+  /**
+   * The column is as wide as its content and takes none of the spare width of
+   * the table: a column of row buttons. Its `size` is its least width, so it
+   * does not collapse when no row draws a button, and still sets the inset of
+   * the pins stacked beside it.
+   */
+  fitsContent?: boolean;
 };
 
 export const dataTableFeatures = tableFeatures({

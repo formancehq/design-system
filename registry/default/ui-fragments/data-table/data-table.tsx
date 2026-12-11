@@ -163,5 +163,6 @@ export function createExpandColumn<TData extends RowData>(): ColumnDef<TData> {
     enableSorting: false,
     enableHiding: false,
     enableResizing: false,
+    meta: { fitsContent: true },
   };
 }
