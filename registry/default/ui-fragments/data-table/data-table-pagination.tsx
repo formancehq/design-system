@@ -69,7 +69,7 @@ export function DataTablePagination<TData extends RowData>({
 
   return (
     <div
-      className="flex flex-wrap items-center justify-end gap-y-2 px-2"
+      className="flex flex-wrap items-center justify-end gap-y-2"
       data-testid="datatable-pagination"
     >
       <div className="flex flex-wrap items-center justify-end gap-x-6 gap-y-2 lg:gap-x-8">
