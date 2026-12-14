@@ -27,27 +27,37 @@ function SelectValue({
 }
 
 const selectTriggerVariants = cva(
-  'flex w-full items-center justify-between border border-input bg-muted-lighter dark:bg-input/30 dark:hover:bg-input/50 px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1',
+  [
+    'flex w-full items-center justify-between gap-2 rounded-md border border-input bg-background dark:bg-input/30 dark:hover:bg-input/50 px-3 text-sm transition-[color] outline-none data-[placeholder]:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1',
+    'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
+    'aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive',
+  ],
   {
     variants: {
-      size: {
-        sm: 'h-7',
-        md: 'h-8',
-        lg: 'h-9',
-      },
       font: {
         sans: 'font-sans',
         mono: 'font-mono',
       },
     },
-    defaultVariants: {
-      size: 'md',
-    },
   }
 );
 
+const selectTriggerSizeVariants = cva('py-2', {
+  variants: {
+    size: {
+      sm: 'h-7',
+      md: 'h-8',
+      lg: 'h-9',
+    },
+  },
+  defaultVariants: {
+    size: 'md',
+  },
+});
+
 type SelectTriggerProps = React.ComponentProps<typeof SelectPrimitive.Trigger> &
-  VariantProps<typeof selectTriggerVariants> & {
+  VariantProps<typeof selectTriggerVariants> &
+  VariantProps<typeof selectTriggerSizeVariants> & {
     /**
      * The indicator glyph. Defaults to a single chevron — pass one when the
      * trigger has to match a sibling control, e.g. a `ChevronsUpDown` beside a
@@ -70,7 +80,11 @@ function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
-      className={cn(selectTriggerVariants({ size, font, className }))}
+      className={cn(
+        selectTriggerVariants({ font }),
+        selectTriggerSizeVariants({ size }),
+        className
+      )}
       {...props}
     >
       {children}
@@ -223,5 +237,6 @@ export {
   SelectScrollUpButton,
   SelectSeparator,
   SelectTrigger,
+  selectTriggerVariants,
   SelectValue,
 };

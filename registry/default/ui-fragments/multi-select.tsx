@@ -2,7 +2,6 @@
 
 import { cn } from '@/lib/utils';
 import { Badge } from '@/registry/default/ui/badge';
-import { Button } from '@/registry/default/ui/button';
 import {
   Command,
   CommandEmpty,
@@ -17,9 +16,10 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/registry/default/ui/popover';
+import { selectTriggerVariants } from '@/registry/default/ui/select';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Command as CommandPrimitive } from 'cmdk';
-import { CheckIcon, ChevronsUpDownIcon, PlusIcon, XIcon } from 'lucide-react';
+import { CheckIcon, ChevronDownIcon, PlusIcon, XIcon } from 'lucide-react';
 import {
   createContext,
   useCallback,
@@ -194,13 +194,15 @@ const multiSelectTriggerVariants = cva('', {
 type MultiSelectTriggerProps = {
   className?: string;
   children?: ReactNode;
-} & VariantProps<typeof multiSelectTriggerVariants> &
-  ComponentPropsWithoutRef<typeof Button>;
+} & VariantProps<typeof selectTriggerVariants> &
+  VariantProps<typeof multiSelectTriggerVariants> &
+  ComponentPropsWithoutRef<'button'>;
 
 export function MultiSelectTrigger({
   className,
   children,
   size = 'md',
+  font,
   ...props
 }: MultiSelectTriggerProps) {
   const { mode, open, setOpen, disabled, contentId } = useMultiSelectContext();
@@ -214,8 +216,9 @@ export function MultiSelectTrigger({
         aria-disabled={disabled}
         onClick={() => !disabled && setOpen(true)}
         className={cn(
-          'flex h-auto w-fit items-center gap-1.5 rounded-md border border-input bg-background px-3 text-sm transition-[color] outline-none dark:bg-input/30 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4 [&_svg:not([class*=text-])]:text-muted-foreground',
+          selectTriggerVariants({ font }),
           multiSelectTriggerVariants({ size }),
+          'h-auto w-fit justify-start gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4 [&_svg:not([class*=text-])]:text-muted-foreground',
           open && 'ring-[3px] ring-ring/50 border-ring',
           disabled && 'cursor-not-allowed opacity-50',
           className
@@ -228,21 +231,22 @@ export function MultiSelectTrigger({
 
   return (
     <PopoverTrigger asChild>
-      <Button
+      <button
+        type="button"
         {...props}
-        variant={props.variant ?? 'outline'}
         role={props.role ?? 'combobox'}
         aria-expanded={props['aria-expanded'] ?? open}
         disabled={disabled ?? props.disabled}
         className={cn(
-          "flex h-auto w-fit items-center justify-between gap-2 overflow-hidden rounded-md border border-input bg-background dark:bg-input/30 px-3 text-sm whitespace-nowrap transition-[color] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[placeholder]:text-muted-foreground dark:hover:bg-input/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+          selectTriggerVariants({ font }),
           multiSelectTriggerVariants({ size }),
+          'h-auto w-fit cursor-pointer overflow-hidden whitespace-nowrap',
           className
         )}
       >
         {children}
-        <ChevronsUpDownIcon className="size-4 shrink-0 opacity-50" />
-      </Button>
+        <ChevronDownIcon className="size-4 shrink-0 opacity-50" />
+      </button>
     </PopoverTrigger>
   );
 }
@@ -370,7 +374,7 @@ export function MultiSelectValue({
 
   if (selectedValues.size === 0 && placeholder) {
     return (
-      <span className="min-w-0 overflow-hidden font-normal text-muted-foreground font-mono uppercase">
+      <span className="min-w-0 truncate text-muted-foreground">
         {placeholder}
       </span>
     );
@@ -393,6 +397,7 @@ export function MultiSelectValue({
         .map((value) => (
           <Badge
             variant="outline"
+            size="sm"
             data-selected-item
             className="group flex items-center gap-1"
             key={value}
@@ -417,7 +422,9 @@ export function MultiSelectValue({
           display: overflowAmount > 0 && !shouldWrap ? 'block' : 'none',
         }}
       >
-        <Badge variant="outline">+{overflowAmount}</Badge>
+        <Badge variant="outline" size="sm">
+          +{overflowAmount}
+        </Badge>
       </div>
     </div>
   );
