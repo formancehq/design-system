@@ -1,9 +1,10 @@
 import {
   createCssVariablesTheme,
-  type Highlighter,
+  createHighlighterCore,
+  type HighlighterCore,
   type LanguageRegistration,
   type ThemeRegistration,
-} from 'shiki';
+} from 'shiki/core';
 
 import numscriptGrammar from '@/registry/default/ui/code/numscript.tmLanguage.json';
 
@@ -30,6 +31,32 @@ export const CODE_LANGUAGES = [
 ] as const;
 
 export type TCodeLanguage = (typeof CODE_LANGUAGES)[number];
+
+// The Shiki grammar of each declared language, one module each: Shiki's full
+// bundle would bring in its 200+ other languages. Plain text needs no
+// grammar, and Numscript ships its own. A language outside CODE_LANGUAGES
+// gets no grammar, so it shows as plain text.
+// The imports are lazy because CodeBlock imports this file for its theme
+// only: the grammars and the regex engine load when the editor first asks
+// for the highlighter, not with every code block.
+const grammars: Record<
+  Exclude<TCodeLanguage, 'plaintext' | 'numscript'>,
+  () => Promise<{ default: LanguageRegistration[] }>
+> = {
+  typescript: () => import('shiki/langs/typescript.mjs'),
+  tsx: () => import('shiki/langs/tsx.mjs'),
+  javascript: () => import('shiki/langs/javascript.mjs'),
+  yaml: () => import('shiki/langs/yaml.mjs'),
+  json: () => import('shiki/langs/json.mjs'),
+  toml: () => import('shiki/langs/toml.mjs'),
+  bash: () => import('shiki/langs/shellscript.mjs'),
+  css: () => import('shiki/langs/css.mjs'),
+  html: () => import('shiki/langs/html.mjs'),
+  go: () => import('shiki/langs/go.mjs'),
+  python: () => import('shiki/langs/python.mjs'),
+  sql: () => import('shiki/langs/sql.mjs'),
+  markdown: () => import('shiki/langs/markdown.mjs'),
+};
 
 // ---------------------------------------------------------------------------
 // CSS-variables Shiki theme
@@ -154,22 +181,27 @@ const monacoFallbackTheme: ThemeRegistration = {
 // Highlighter singleton
 // ---------------------------------------------------------------------------
 
-let highlighter: Highlighter | null = null;
-let pending: Promise<Highlighter> | null = null;
+let highlighter: HighlighterCore | null = null;
+let pending: Promise<HighlighterCore> | null = null;
 
-export async function getHighlighter(): Promise<Highlighter> {
+export async function getHighlighter(): Promise<HighlighterCore> {
   if (highlighter) return highlighter;
   if (pending) return pending;
 
   pending = (async () => {
-    const { createHighlighter } = await import('shiki');
-
-    const instance = await createHighlighter({
+    const instance = await createHighlighterCore({
       themes: [monacoFallbackTheme, cssVarsTheme],
       langs: [
-        ...CODE_LANGUAGES.filter((l) => l !== 'numscript'),
+        ...Object.values(grammars),
         numscriptGrammar as unknown as LanguageRegistration,
       ],
+      // ES2024 makes the engine emulate Oniguruma's `(?i)` groups. With
+      // native ES2025 modifier groups, V8 can stop matching SQL function
+      // names (`SUM(`) once other languages have been highlighted.
+      engine: import('shiki/engine/javascript').then(
+        ({ createJavaScriptRegexEngine }) =>
+          createJavaScriptRegexEngine({ forgiving: true, target: 'ES2024' })
+      ),
     });
 
     highlighter = instance;
