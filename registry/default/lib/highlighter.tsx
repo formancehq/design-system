@@ -56,7 +56,8 @@ function getHighlighter() {
   highlighter ??= createHighlighterCore({
     themes: [cssVarsTheme],
     langs: [],
-    engine: createJavaScriptRegexEngine({ forgiving: true }),
+    // ES2025 modifier groups can stop SQL function names from matching in V8.
+    engine: createJavaScriptRegexEngine({ forgiving: true, target: 'ES2024' }),
   });
 
   return highlighter;
