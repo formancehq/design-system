@@ -399,12 +399,12 @@
             "height": "0"
           },
           "to": {
-            "height": "var(--radix-collapsible-content-height)"
+            "height": "var(--collapsible-panel-height)"
           }
         },
         "@keyframes collapsible-up": {
           "from": {
-            "height": "var(--radix-collapsible-content-height)"
+            "height": "var(--collapsible-panel-height)"
           },
           "to": {
             "height": "0"
@@ -459,8 +459,7 @@
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
-      "description": "A label component built on Radix UI.",
-      "dependencies": ["radix-ui"],
+      "description": "A label for a form control.",
       "files": [
         {
           "path": "registry/default/ui/label.tsx",
@@ -503,8 +502,8 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "A checkbox component built on Radix UI.",
-      "dependencies": ["lucide-react", "radix-ui"],
+      "description": "A checkbox component built on Base UI.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "files": [
         {
           "path": "registry/default/ui/checkbox.tsx",
@@ -516,8 +515,12 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "A modal dialog component built on Radix UI.",
-      "dependencies": ["class-variance-authority", "lucide-react", "radix-ui"],
+      "description": "A modal dialog component built on Base UI.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "registry/default/ui/dialog.tsx",
@@ -530,7 +533,7 @@
       "type": "registry:ui",
       "title": "Separator",
       "description": "A visual separator component.",
-      "dependencies": ["radix-ui"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/default/ui/separator.tsx",
@@ -555,7 +558,7 @@
       "type": "registry:ui",
       "title": "Card",
       "description": "A card container component with variants.",
-      "dependencies": ["class-variance-authority", "radix-ui"],
+      "dependencies": ["class-variance-authority", "@base-ui/react"],
       "files": [
         {
           "path": "registry/default/ui/card.tsx",
@@ -580,8 +583,8 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "A tabs component built on Radix UI.",
-      "dependencies": ["class-variance-authority", "radix-ui"],
+      "description": "A tabs component built on Base UI.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "files": [
         {
           "path": "registry/default/ui/tabs.tsx",
@@ -606,8 +609,8 @@
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
-      "description": "A popover component built on Radix UI.",
-      "dependencies": ["class-variance-authority", "radix-ui"],
+      "description": "A popover component built on Base UI.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "files": [
         {
           "path": "registry/default/ui/popover.tsx",
@@ -619,8 +622,8 @@
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
-      "description": "A toggle component built on Radix UI.",
-      "dependencies": ["class-variance-authority", "radix-ui"],
+      "description": "A toggle component built on Base UI.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "files": [
         {
           "path": "registry/default/ui/toggle.tsx",
@@ -632,8 +635,8 @@
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
-      "description": "A collapsible component built on Radix UI.",
-      "dependencies": ["radix-ui"],
+      "description": "A collapsible component built on Base UI.",
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/default/ui/collapsible.tsx",
@@ -645,8 +648,8 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "A switch toggle component built on Radix UI.",
-      "dependencies": ["radix-ui"],
+      "description": "A switch toggle component built on Base UI.",
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/default/ui/switch.tsx",
@@ -658,8 +661,8 @@
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio Group",
-      "description": "A radio group component built on Radix UI.",
-      "dependencies": ["lucide-react", "radix-ui"],
+      "description": "A radio group component built on Base UI.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "files": [
         {
           "path": "registry/default/ui/radio-group.tsx",
@@ -684,8 +687,8 @@
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "A slide-out sheet component built on Radix UI.",
-      "dependencies": ["lucide-react", "radix-ui"],
+      "description": "A slide-out sheet component built on Base UI.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "files": [
         {
           "path": "registry/default/ui/sheet.tsx",
@@ -697,8 +700,8 @@
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll Area",
-      "description": "A custom scroll area built on Radix UI.",
-      "dependencies": ["radix-ui"],
+      "description": "A custom scroll area built on Base UI.",
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/default/ui/scroll-area.tsx",
@@ -724,7 +727,7 @@
       "type": "registry:ui",
       "title": "Form",
       "description": "Form components with React Hook Form and Zod integration.",
-      "dependencies": ["radix-ui", "react-hook-form"],
+      "dependencies": ["@base-ui/react", "react-hook-form"],
       "registryDependencies": ["https://ds.formance.com/r/label.json"],
       "files": [
         {
@@ -790,7 +793,7 @@
       "type": "registry:ui",
       "title": "Alert Dialog",
       "description": "A modal dialog that interrupts the user for a critical action.",
-      "dependencies": ["radix-ui", "sonner"],
+      "dependencies": ["@base-ui/react", "sonner"],
       "registryDependencies": ["https://ds.formance.com/r/button.json"],
       "files": [
         {
@@ -804,7 +807,6 @@
       "type": "registry:ui",
       "title": "Aspect Ratio",
       "description": "Displays content within a desired ratio.",
-      "dependencies": ["radix-ui"],
       "files": [
         {
           "path": "registry/default/ui/aspect-ratio.tsx",
@@ -817,7 +819,7 @@
       "type": "registry:ui",
       "title": "Attachment",
       "description": "Displays a file or image attachment with media, metadata, upload state, and actions.",
-      "dependencies": ["class-variance-authority", "radix-ui"],
+      "dependencies": ["class-variance-authority", "@base-ui/react"],
       "registryDependencies": ["https://ds.formance.com/r/button.json"],
       "files": [
         {
@@ -857,7 +859,7 @@
       "type": "registry:ui",
       "title": "Bubble",
       "description": "The surface of a chat message, with variants, alignment, and reactions.",
-      "dependencies": ["class-variance-authority", "radix-ui"],
+      "dependencies": ["class-variance-authority", "@base-ui/react"],
       "files": [
         {
           "path": "registry/default/ui/bubble.tsx",
@@ -870,7 +872,7 @@
       "type": "registry:ui",
       "title": "Marker",
       "description": "An inline status row for a conversation: system notes, tool activity, and labeled separators.",
-      "dependencies": ["class-variance-authority", "radix-ui"],
+      "dependencies": ["class-variance-authority", "@base-ui/react"],
       "files": [
         {
           "path": "registry/default/ui/marker.tsx",
@@ -946,7 +948,7 @@
       "type": "registry:ui",
       "title": "Avatar",
       "description": "An image element with a fallback for user profiles.",
-      "dependencies": ["radix-ui"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/default/ui/avatar.tsx",
@@ -959,7 +961,7 @@
       "type": "registry:ui",
       "title": "Breadcrumb",
       "description": "Navigation breadcrumb showing the current page hierarchy.",
-      "dependencies": ["radix-ui", "lucide-react"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "files": [
         {
           "path": "registry/default/ui/breadcrumb.tsx",
@@ -1029,7 +1031,7 @@
       "type": "registry:ui",
       "title": "Context Menu",
       "description": "A menu triggered by right-clicking.",
-      "dependencies": ["radix-ui", "lucide-react"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": ["https://ds.formance.com/r/section-label.json"],
       "files": [
         {
@@ -1043,7 +1045,7 @@
       "type": "registry:ui",
       "title": "Dropdown Menu",
       "description": "A menu displayed on trigger click.",
-      "dependencies": ["radix-ui", "lucide-react"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": ["https://ds.formance.com/r/section-label.json"],
       "files": [
         {
@@ -1057,7 +1059,7 @@
       "type": "registry:ui",
       "title": "Hover Card",
       "description": "A card displayed on hover for previewing content.",
-      "dependencies": ["radix-ui"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/default/ui/hover-card.tsx",
@@ -1083,8 +1085,8 @@
       "type": "registry:ui",
       "title": "Menubar",
       "description": "A horizontal menu bar component.",
-      "dependencies": ["radix-ui", "lucide-react"],
-      "registryDependencies": ["https://ds.formance.com/r/section-label.json"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": ["https://ds.formance.com/r/dropdown-menu.json"],
       "files": [
         {
           "path": "registry/default/ui/menubar.tsx",
@@ -1097,7 +1099,11 @@
       "type": "registry:ui",
       "title": "Navigation Menu",
       "description": "A navigation menu with dropdown content.",
-      "dependencies": ["radix-ui", "class-variance-authority", "lucide-react"],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "registry/default/ui/navigation-menu.tsx",
@@ -1123,7 +1129,7 @@
       "type": "registry:ui",
       "title": "Progress",
       "description": "A progress bar indicator.",
-      "dependencies": ["radix-ui"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/default/ui/progress.tsx",
@@ -1164,7 +1170,7 @@
       "type": "registry:ui",
       "title": "Slider",
       "description": "A range slider input.",
-      "dependencies": ["radix-ui"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/default/ui/slider.tsx",
@@ -1202,7 +1208,7 @@
       "type": "registry:ui",
       "title": "Toggle Group",
       "description": "A group of toggle buttons.",
-      "dependencies": ["radix-ui", "class-variance-authority"],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "files": [
         {
           "path": "registry/default/ui/toggle-group.tsx",
@@ -1215,7 +1221,7 @@
       "type": "registry:ui",
       "title": "Eyebrow",
       "description": "A small label component with a colored square indicator.",
-      "dependencies": ["class-variance-authority", "radix-ui"],
+      "dependencies": ["class-variance-authority", "@base-ui/react"],
       "files": [
         {
           "path": "registry/default/ui/eyebrow.tsx",
@@ -1228,7 +1234,7 @@
       "type": "registry:ui",
       "title": "Section Label",
       "description": "The uppercase heading over a group of items in a list, menu, or panel.",
-      "dependencies": ["class-variance-authority", "radix-ui"],
+      "dependencies": ["class-variance-authority", "@base-ui/react"],
       "files": [
         {
           "path": "registry/default/ui/section-label.tsx",
@@ -1254,7 +1260,7 @@
       "type": "registry:ui",
       "title": "Badge Eyebrow",
       "description": "A badge eyebrow with brand color variants.",
-      "dependencies": ["class-variance-authority", "radix-ui"],
+      "dependencies": ["class-variance-authority", "@base-ui/react"],
       "files": [
         {
           "path": "registry/default/ui/badge-eyebrow.tsx",
@@ -1292,6 +1298,7 @@
       "type": "registry:ui",
       "title": "Button Group",
       "description": "A group of buttons with separator.",
+      "dependencies": ["class-variance-authority", "@base-ui/react"],
       "registryDependencies": ["https://ds.formance.com/r/separator.json"],
       "files": [
         {
@@ -1362,6 +1369,7 @@
       "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": [
         "https://ds.formance.com/r/button.json",
+        "https://ds.formance.com/r/input-group.json",
         "https://ds.formance.com/r/section-label.json"
       ],
       "files": [
@@ -1421,7 +1429,11 @@
       "type": "registry:ui",
       "title": "Nav Tabs",
       "description": "Navigation tabs with pending state.",
-      "dependencies": ["class-variance-authority"],
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react",
+        "@base-ui/react"
+      ],
       "registryDependencies": ["https://ds.formance.com/r/tabs.json"],
       "files": [
         {
@@ -1468,6 +1480,7 @@
       "type": "registry:ui",
       "title": "Item",
       "description": "A list item system with media, content, and actions.",
+      "dependencies": ["class-variance-authority", "@base-ui/react"],
       "registryDependencies": ["https://ds.formance.com/r/separator.json"],
       "files": [
         {
@@ -1504,7 +1517,11 @@
       "type": "registry:ui",
       "title": "Sidebar",
       "description": "A collapsible sidebar with mobile support.",
-      "dependencies": ["class-variance-authority", "lucide-react", "radix-ui"],
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react",
+        "@base-ui/react"
+      ],
       "registryDependencies": [
         "https://ds.formance.com/r/button.json",
         "https://ds.formance.com/r/eyebrow.json",
@@ -1527,17 +1544,12 @@
       "type": "registry:ui",
       "title": "Stepper",
       "description": "A multi-step wizard component with validation.",
-      "dependencies": ["lucide-react", "radix-ui"],
+      "dependencies": ["lucide-react", "@base-ui/react"],
       "registryDependencies": ["https://ds.formance.com/r/spinner.json"],
       "files": [
         {
           "path": "registry/default/ui/stepper.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "lib/compose-refs.ts",
-          "type": "registry:lib",
-          "target": "lib/compose-refs.ts"
         }
       ]
     },
@@ -1754,7 +1766,7 @@
       "type": "registry:ui",
       "title": "Radio Group Card",
       "description": "A card-style radio group for visual selection with optional children content.",
-      "dependencies": ["radix-ui", "lucide-react"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "files": [
         {
           "path": "registry/default/ui/radio-group-card.tsx",
@@ -1767,7 +1779,7 @@
       "type": "registry:ui",
       "title": "Radio Group Stacked",
       "description": "A stacked radio group with labels and descriptions for form selections.",
-      "dependencies": ["radix-ui", "lucide-react"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "files": [
         {
           "path": "registry/default/ui/radio-group-stacked.tsx",
@@ -1888,17 +1900,12 @@
         "@dnd-kit/modifiers",
         "@dnd-kit/sortable",
         "@dnd-kit/utilities",
-        "radix-ui"
+        "@base-ui/react"
       ],
       "files": [
         {
           "path": "registry/default/ui/sortable.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "lib/compose-refs.ts",
-          "type": "registry:lib",
-          "target": "lib/compose-refs.ts"
         }
       ]
     },
