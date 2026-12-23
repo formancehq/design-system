@@ -50,8 +50,8 @@ export default function QuestionnaireDialog() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button variant="outline">Open clarification</Button>
+      <DialogTrigger render={<Button variant="outline" />}>
+        Open clarification
       </DialogTrigger>
       <DialogContent>
         <Questionnaire
@@ -108,10 +108,8 @@ export default function QuestionnaireDialog() {
           </QuestionnaireItem>
 
           <DialogFooter>
-            <DialogClose asChild>
-              <Button type="button" variant="outline">
-                Cancel
-              </Button>
+            <DialogClose render={<Button type="button" variant="outline" />}>
+              Cancel
             </DialogClose>
             <QuestionnaireActions>
               <QuestionnairePrevious />

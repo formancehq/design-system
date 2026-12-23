@@ -9,7 +9,7 @@ import {
 
 export default function ToggleGroupSm() {
   return (
-    <ToggleGroup type="multiple" size="sm">
+    <ToggleGroup multiple size="sm">
       <ToggleGroupItem value="bold" aria-label="Toggle bold">
         <Bold className="size-4" />
       </ToggleGroupItem>

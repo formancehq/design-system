@@ -507,17 +507,15 @@ export default function FormPatternsDemo() {
             </FieldLabel>
             <FieldContent>
               <Popover>
-                <PopoverTrigger asChild>
-                  <Button
-                    variant="outline"
-                    className={cn(
-                      'w-full justify-start text-left font-normal',
-                      !date && 'text-muted-foreground'
-                    )}
-                  >
-                    <CalendarIcon className="mr-2 size-4" />
-                    {date ? formatDate(date) : 'Pick a date'}
-                  </Button>
+                <PopoverTrigger
+                  className={cn(
+                    'w-full justify-start text-left font-normal',
+                    !date && 'text-muted-foreground'
+                  )}
+                  render={<Button variant="outline" />}
+                >
+                  <CalendarIcon className="mr-2 size-4" />
+                  {date ? formatDate(date) : 'Pick a date'}
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0" align="start">
                   <Calendar

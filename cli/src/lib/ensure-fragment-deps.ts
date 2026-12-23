@@ -14,7 +14,6 @@ const DEFAULT_VERSION_RANGES: Record<string, string> = {
   clsx: '^2.1.1',
   'tailwind-merge': '^3.6.0',
   'lucide-react': '^1.17.0',
-  'radix-ui': '^1.4.3',
   shiki: '^4.2.0',
 };
 

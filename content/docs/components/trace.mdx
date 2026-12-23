@@ -397,7 +397,7 @@ truncate.
 ### TraceCollapsible
 
 A row that expands. It accepts the props of
-[Collapsible](/docs/components/collapsible), except `asChild`.
+[Collapsible](/docs/components/collapsible).
 
 | Prop           | Type                      | Default | Description                                                                         |
 | -------------- | ------------------------- | ------- | ----------------------------------------------------------------------------------- |
@@ -415,7 +415,7 @@ chevron after the line, which turns when the row is open.
 | Prop        | Type                                              | Default | Description                                   |
 | ----------- | ------------------------------------------------- | ------- | --------------------------------------------- |
 | `className` | `string`                                          | -       | Classes to add to the trigger.                |
-| `...props`  | `React.ComponentProps<typeof CollapsibleTrigger>` | -       | Props given to the trigger, except `asChild`. |
+| `...props`  | `React.ComponentProps<typeof CollapsibleTrigger>` | -       | Props given to the trigger.                   |
 
 ### TraceCollapsibleContent
 
@@ -424,4 +424,4 @@ The detail of a row that expands. It animates open and closed.
 | Prop         | Type      | Default | Description                                                                          |
 | ------------ | --------- | ------- | ------------------------------------------------------------------------------------ |
 | `className`  | `string`  | -       | Classes to add to the inner detail block (the indented column with the left border). |
-| `forceMount` | `boolean` | -       | Keeps the detail in the DOM when the row is closed, for example to animate it.       |
+| `keepMounted` | `boolean` | `false` | Keeps the detail in the DOM when the row is closed.                                  |

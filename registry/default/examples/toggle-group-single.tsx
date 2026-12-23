@@ -9,7 +9,7 @@ import {
 
 export default function ToggleGroupSingle() {
   return (
-    <ToggleGroup type="single" defaultValue="left">
+    <ToggleGroup defaultValue={['left']}>
       <ToggleGroupItem value="left" aria-label="Align left">
         <AlignLeft className="size-4" />
       </ToggleGroupItem>

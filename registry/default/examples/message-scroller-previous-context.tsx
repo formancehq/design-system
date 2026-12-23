@@ -171,12 +171,12 @@ export default function MessageScrollerPreviousContext() {
             <Slider
               aria-label="Peek of the previous reply"
               className="flex-1"
-              value={[peek]}
+              value={peek}
               min={64}
               max={128}
               step={1}
               disabled={isBusy}
-              onValueChange={([value]) => setPeek(value ?? DEFAULT_PEEK)}
+              onValueChange={(value) => setPeek(value)}
             />
             <Button
               size="icon-sm"

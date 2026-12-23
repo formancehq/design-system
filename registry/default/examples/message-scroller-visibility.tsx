@@ -127,21 +127,20 @@ function TranscriptOutline() {
   const { currentAnchorId } = useMessageScrollerVisibility();
 
   return (
-    <HoverCard openDelay={0}>
-      <HoverCardTrigger asChild>
-        <button
-          type="button"
-          aria-label="Open the transcript outline"
-          className="flex size-9 flex-col items-center justify-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-        >
-          {turns.map((turn) => (
-            <span
-              key={turn.id}
-              data-current={turn.id === currentAnchorId}
-              className="h-0.5 w-4 bg-muted-foreground/40 data-[current=true]:bg-foreground"
-            />
-          ))}
-        </button>
+    <HoverCard>
+      <HoverCardTrigger
+        delay={0}
+        aria-label="Open the transcript outline"
+        className="flex size-9 flex-col items-center justify-center gap-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        render={<button type="button" />}
+      >
+        {turns.map((turn) => (
+          <span
+            key={turn.id}
+            data-current={turn.id === currentAnchorId}
+            className="h-0.5 w-4 bg-muted-foreground/40 data-[current=true]:bg-foreground"
+          />
+        ))}
       </HoverCardTrigger>
       <HoverCardContent
         side="left"

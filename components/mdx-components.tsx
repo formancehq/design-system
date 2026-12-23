@@ -19,7 +19,12 @@ import {
   TypographyP,
   TypographyInlineCode,
 } from '@/registry/default/ui/typography';
-import { Tabs, TabsList, TabsTrigger } from '@/registry/default/ui/tabs';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@/registry/default/ui/tabs';
 import {
   Table,
   TableBody,
@@ -28,7 +33,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/registry/default/ui/table';
-import { Tabs as TabsPrimitive } from 'radix-ui';
 import { cn } from '@/lib/utils';
 import { Eyebrow } from '@/registry/default/ui/eyebrow';
 import {
@@ -204,18 +208,8 @@ export const mdxComponents: MDXComponents = {
   Steps,
   Step,
   Tabs,
-  TabsContent: ({
-    className,
-    ...props
-  }: React.ComponentProps<typeof TabsPrimitive.Content>) => (
-    <TabsPrimitive.Content
-      forceMount
-      className={cn(
-        'flex-1 outline-none data-[state=inactive]:hidden',
-        className
-      )}
-      {...props}
-    />
+  TabsContent: (props: React.ComponentProps<typeof TabsContent>) => (
+    <TabsContent keepMounted {...props} />
   ),
   TabsList,
   TabsTrigger,

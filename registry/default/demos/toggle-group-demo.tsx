@@ -8,7 +8,7 @@ import {
 
 export default function ToggleGroupDemo() {
   return (
-    <ToggleGroup type="multiple">
+    <ToggleGroup multiple>
       <ToggleGroupItem value="bold" aria-label="Toggle bold">
         <Bold className="size-4" />
       </ToggleGroupItem>

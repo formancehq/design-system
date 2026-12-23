@@ -155,12 +155,11 @@ export default function MessageScrollerAnchoring() {
       </CardContent>
       <CardFooter className="items-center">
         <ToggleGroup
-          type="single"
           variant="outline"
           size="sm"
           aria-label="Anchor role"
-          value={anchorRole}
-          onValueChange={(value) => {
+          value={[anchorRole]}
+          onValueChange={([value]) => {
             if (value === 'user' || value === 'assistant') {
               setAnchorRole(value);
               setMessages([]);

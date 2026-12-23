@@ -1,40 +1,92 @@
 'use client';
 
-import { Progress as ProgressPrimitive } from 'radix-ui';
-import * as React from 'react';
+import { Progress as ProgressPrimitive } from '@base-ui/react/progress';
 
 import { cn } from '@/lib/utils';
 
+type TProgressProps = Omit<ProgressPrimitive.Root.Props, 'value'> & {
+  value?: ProgressPrimitive.Root.Props['value'];
+};
+
 function Progress({
   className,
-  value,
+  children,
+  value = null,
   ...props
-}: React.ComponentProps<typeof ProgressPrimitive.Root>) {
+}: TProgressProps) {
   return (
     <ProgressPrimitive.Root
       data-slot="progress"
       value={value}
+      className={cn('flex w-full flex-wrap gap-3', className)}
+      {...props}
+    >
+      {children}
+      <ProgressTrack>
+        <ProgressIndicator />
+      </ProgressTrack>
+    </ProgressPrimitive.Root>
+  );
+}
+
+function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
+  return (
+    <ProgressPrimitive.Track
+      data-slot="progress-track"
       className={cn(
         'bg-primary/20 relative h-2 w-full overflow-hidden rounded-full',
         className
       )}
       {...props}
-    >
-      <ProgressPrimitive.Indicator
-        data-slot="progress-indicator"
-        className={cn(
-          'bg-primary h-full w-full flex-1 transition-transform',
-          'data-[state=indeterminate]:w-1/3 data-[state=indeterminate]:animate-progress-indeterminate',
-          'motion-reduce:data-[state=indeterminate]:animate-pulse motion-reduce:data-[state=indeterminate]:translate-x-full'
-        )}
-        style={
-          value == null
-            ? undefined
-            : { transform: `translateX(-${100 - value}%)` }
-        }
-      />
-    </ProgressPrimitive.Root>
+    />
   );
 }
 
-export { Progress };
+function ProgressIndicator({
+  className,
+  ...props
+}: ProgressPrimitive.Indicator.Props) {
+  return (
+    <ProgressPrimitive.Indicator
+      data-slot="progress-indicator"
+      className={cn(
+        'bg-primary h-full transition-[width]',
+        'data-indeterminate:w-1/3 data-indeterminate:animate-progress-indeterminate',
+        'motion-reduce:data-indeterminate:animate-pulse motion-reduce:data-indeterminate:translate-x-full',
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {
+  return (
+    <ProgressPrimitive.Label
+      data-slot="progress-label"
+      className={cn('text-sm font-medium', className)}
+      {...props}
+    />
+  );
+}
+
+function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
+  return (
+    <ProgressPrimitive.Value
+      data-slot="progress-value"
+      className={cn(
+        'text-muted-foreground ml-auto text-sm tabular-nums',
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+export {
+  Progress,
+  ProgressIndicator,
+  ProgressLabel,
+  ProgressTrack,
+  ProgressValue,
+};

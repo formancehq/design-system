@@ -21,10 +21,8 @@ export default function CollapsibleDemo() {
     >
       <div className="flex items-center justify-between rounded-md border px-4 py-2">
         <span className="text-sm font-medium">3 services available</span>
-        <CollapsibleTrigger asChild>
-          <Button variant="ghost" size="icon-sm">
-            <ChevronsUpDown className="h-4 w-4" />
-          </Button>
+        <CollapsibleTrigger render={<Button variant="ghost" size="icon-sm" />}>
+          <ChevronsUpDown className="h-4 w-4" />
         </CollapsibleTrigger>
       </div>
       <div className="rounded-md border px-4 py-2 text-sm">Ledger</div>

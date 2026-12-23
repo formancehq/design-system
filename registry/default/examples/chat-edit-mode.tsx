@@ -123,10 +123,9 @@ function ModeSwitch({
 }) {
   return (
     <ToggleGroup
-      type="single"
       size="sm"
-      value={mode}
-      onValueChange={(value) => {
+      value={[mode]}
+      onValueChange={([value]) => {
         if (value === 'ask' || value === 'edit') {
           onModeChange(value);
         }
