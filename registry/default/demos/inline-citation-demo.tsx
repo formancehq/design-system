@@ -49,11 +49,13 @@ function Citation({ source }: { source: TSource }) {
   const host = hostname(source.url);
 
   return (
-    <HoverCard openDelay={10} closeDelay={100}>
-      <HoverCardTrigger asChild>
-        <Button variant="secondary" size="sm">
-          {host}
-        </Button>
+    <HoverCard>
+      <HoverCardTrigger
+        delay={10}
+        closeDelay={100}
+        render={<Button variant="secondary" size="sm" />}
+      >
+        {host}
       </HoverCardTrigger>
       <HoverCardContent className="flex w-64 flex-col gap-1">
         <div className="font-medium">{source.title}</div>

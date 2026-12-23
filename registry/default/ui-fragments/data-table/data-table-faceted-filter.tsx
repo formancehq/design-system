@@ -54,42 +54,40 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
 
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          variant="outlineDashed"
-          className="gap-2"
-          data-testid={`datatable-filter-${title?.toLowerCase()}`}
-        >
-          <CirclePlus className="size-4" />
+      <PopoverTrigger
+        className="gap-2"
+        data-testid={`datatable-filter-${title?.toLowerCase()}`}
+        render={<Button variant="outlineDashed" />}
+      >
+        <CirclePlus className="size-4" />
 
-          <span>{title}</span>
+        <span>{title}</span>
 
-          {selectedValues.size > 0 && (
-            <>
-              <Separator orientation="vertical" className="mx-2 h-4" />
-              <div className="flex gap-x-1">
-                {selectionDisplay === 'count' || selectedValues.size > 2 ? (
-                  <Badge variant="secondary">
-                    {selectedValues.size} selected
-                  </Badge>
-                ) : (
-                  options.flatMap((option) =>
-                    selectedValues.has(option.value)
-                      ? [
-                          <Badge
-                            variant={option.variant ?? 'primary'}
-                            key={option.value}
-                          >
-                            {option.label}
-                          </Badge>,
-                        ]
-                      : []
-                  )
-                )}
-              </div>
-            </>
-          )}
-        </Button>
+        {selectedValues.size > 0 && (
+          <>
+            <Separator orientation="vertical" className="mx-2 h-4" />
+            <div className="flex gap-x-1">
+              {selectionDisplay === 'count' || selectedValues.size > 2 ? (
+                <Badge variant="secondary">
+                  {selectedValues.size} selected
+                </Badge>
+              ) : (
+                options.flatMap((option) =>
+                  selectedValues.has(option.value)
+                    ? [
+                        <Badge
+                          variant={option.variant ?? 'primary'}
+                          key={option.value}
+                        >
+                          {option.label}
+                        </Badge>,
+                      ]
+                    : []
+                )
+              )}
+            </div>
+          </>
+        )}
       </PopoverTrigger>
 
       <PopoverContent

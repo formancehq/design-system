@@ -1,5 +1,7 @@
 'use client';
 
+import { useState } from 'react';
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,10 +16,12 @@ import {
 import { Button } from '@/registry/default/ui/button';
 
 export default function AlertDialogDestructiveExample() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button variant="destructive">Delete Ledger</Button>
+    <AlertDialog open={open} onOpenChange={setOpen}>
+      <AlertDialogTrigger render={<Button variant="destructive" />}>
+        Delete Ledger
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -31,7 +35,10 @@ export default function AlertDialogDestructiveExample() {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+          <AlertDialogAction
+            variant="destructive"
+            onClick={() => setOpen(false)}
+          >
             Delete
           </AlertDialogAction>
         </AlertDialogFooter>

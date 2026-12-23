@@ -46,7 +46,6 @@ import {
 import { Input } from '@/registry/default/ui/input';
 import {
   Popover,
-  PopoverAnchor,
   PopoverContent,
   PopoverTrigger,
 } from '@/registry/default/ui/popover';
@@ -205,17 +204,17 @@ function FilterAddMenu({
   /** The join of the group added to. A new group takes the other one. */
   join: TFilterJoin;
   onAdd: (node: TFilterNode) => void;
-  /** The trigger. */
-  children: React.ReactNode;
+  /** The trigger: one button element. */
+  children: React.ReactElement;
 }) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
+      <DropdownMenuTrigger render={children} />
       <DropdownMenuContent align="start" className="w-48">
         {Object.entries(fields).map(([key, field]) => (
           <DropdownMenuItem
             key={key}
-            onSelect={() => onAdd(createFilterCondition(fields, key))}
+            onClick={() => onAdd(createFilterCondition(fields, key))}
           >
             {field.label}
           </DropdownMenuItem>
@@ -240,7 +239,7 @@ function FilterAddMenu({
           <>
             <DropdownMenuSeparator />
             <DropdownMenuItem
-              onSelect={() => onAdd(createFilterSubgroup(fields, join))}
+              onClick={() => onAdd(createFilterSubgroup(fields, join))}
             >
               <ListPlus />
               Group
@@ -271,20 +270,22 @@ function FilterFieldPicker({
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          role="combobox"
-          aria-label="Field"
-          aria-expanded={open}
-          className={cn('justify-between gap-2 px-3 font-normal', className)}
-        >
-          <span className="truncate">
-            {filterConditionLabel(condition, fields) ?? 'Select field'}
-          </span>
-          <ChevronsUpDown className="size-4 shrink-0 opacity-50" />
-        </Button>
+      <PopoverTrigger
+        className={cn('justify-between gap-2 px-3 font-normal', className)}
+        render={
+          <Button
+            type="button"
+            variant="outline"
+            role="combobox"
+            aria-label="Field"
+            aria-expanded={open}
+          />
+        }
+      >
+        <span className="truncate">
+          {filterConditionLabel(condition, fields) ?? 'Select field'}
+        </span>
+        <ChevronsUpDown className="size-4 shrink-0 opacity-50" />
       </PopoverTrigger>
       <PopoverContent align="start" className="p-0">
         {/* The keyboard starts on the current field. */}
@@ -658,51 +659,65 @@ function SuggestedInput({
     (target.id === inputId || contentRef.current?.contains(target));
 
   return (
-    <Popover open={isOpen} onOpenChange={setIsOpen}>
-      <PopoverAnchor asChild>
-        <Input
-          {...props}
-          id={inputId}
-          autoComplete="off"
-          value={text}
-          onChange={(event) => {
-            onText(event.target.value);
-            setIsOpen(true);
-          }}
-          onFocus={() => setIsOpen(true)}
-          onBlur={(event) => {
-            if (!isInside(event.relatedTarget)) {
-              setIsOpen(false);
-            }
-          }}
-          onKeyDown={(event) => {
-            if (event.key === 'ArrowDown') {
-              event.preventDefault();
-              setIsOpen(true);
-              contentRef.current
-                ?.querySelector<HTMLElement>('[data-slot=filter-suggestion]')
-                ?.focus();
-            }
-          }}
-        />
-      </PopoverAnchor>
-      <PopoverContent
-        ref={contentRef}
-        align="start"
-        className="w-64 p-1 empty:hidden"
-        // The input keeps the focus: the offers follow what is typed.
-        onOpenAutoFocus={(event) => event.preventDefault()}
-        onCloseAutoFocus={(event) => event.preventDefault()}
-        onInteractOutside={(event) => {
-          if (isInside(event.target)) {
-            event.preventDefault();
-          }
+    <Popover
+      open={isOpen}
+      onOpenChange={(open, eventDetails) => {
+        const { event, reason } = eventDetails;
+        const movedTo =
+          reason === 'outside-press'
+            ? event.target
+            : reason === 'focus-out' && 'relatedTarget' in event
+              ? event.relatedTarget
+              : null;
+
+        if (isInside(movedTo)) {
+          eventDetails.cancel();
+
+          return;
+        }
+
+        setIsOpen(open);
+      }}
+    >
+      <Input
+        {...props}
+        id={inputId}
+        autoComplete="off"
+        value={text}
+        onChange={(event) => {
+          onText(event.target.value);
+          setIsOpen(true);
         }}
+        onFocus={() => setIsOpen(true)}
         onBlur={(event) => {
           if (!isInside(event.relatedTarget)) {
             setIsOpen(false);
           }
         }}
+        onKeyDown={(event) => {
+          // An open popover puts focus guards after the input. Closed first,
+          // Tab goes to the next control.
+          if (event.key === 'Tab') {
+            setIsOpen(false);
+          }
+
+          if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            setIsOpen(true);
+            contentRef.current
+              ?.querySelector<HTMLElement>('[data-slot=filter-suggestion]')
+              ?.focus();
+          }
+        }}
+      />
+      <PopoverContent
+        ref={contentRef}
+        anchor={() => document.getElementById(inputId)}
+        align="start"
+        className="w-64 p-1 empty:hidden"
+        // The input keeps the focus: the offers follow what is typed.
+        initialFocus={false}
+        finalFocus={false}
       >
         {isOpen && offers(text, pick)}
       </PopoverContent>
@@ -816,23 +831,20 @@ function FilterRangeInput({
 
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          className={cn(
-            'justify-start gap-2 font-normal',
-            !selected && 'text-muted-foreground',
-            className
-          )}
-        >
-          <CalendarIcon className="size-4 shrink-0" />
-          <span className="truncate">
-            {isReadable
-              ? `${days.format(from)} – ${days.format(to)}`
-              : 'Pick a range of days'}
-          </span>
-        </Button>
+      <PopoverTrigger
+        className={cn(
+          'justify-start gap-2 font-normal',
+          !selected && 'text-muted-foreground',
+          className
+        )}
+        render={<Button type="button" variant="outline" />}
+      >
+        <CalendarIcon className="size-4 shrink-0" />
+        <span className="truncate">
+          {isReadable
+            ? `${days.format(from)} – ${days.format(to)}`
+            : 'Pick a range of days'}
+        </span>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-auto p-0">
         <Calendar
@@ -886,22 +898,19 @@ function FilterDayInput({
 
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          aria-label="Value"
-          className={cn(
-            'justify-start gap-2 font-normal',
-            !instant && 'text-muted-foreground',
-            className
-          )}
-        >
-          <CalendarIcon className="size-4 shrink-0" />
-          <span className="truncate">
-            {instant ? days.format(instant) : 'Pick a day'}
-          </span>
-        </Button>
+      <PopoverTrigger
+        aria-label="Value"
+        className={cn(
+          'justify-start gap-2 font-normal',
+          !instant && 'text-muted-foreground',
+          className
+        )}
+        render={<Button type="button" variant="outline" />}
+      >
+        <CalendarIcon className="size-4 shrink-0" />
+        <span className="truncate">
+          {instant ? days.format(instant) : 'Pick a day'}
+        </span>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-auto p-0">
         <Calendar

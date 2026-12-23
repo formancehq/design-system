@@ -14,10 +14,12 @@ import {
 export default function HoverCardDemo() {
   return (
     <HoverCard>
-      <HoverCardTrigger asChild>
-        <span className="cursor-pointer text-sm underline underline-offset-4">
-          @formance
-        </span>
+      <HoverCardTrigger
+        render={
+          <span className="cursor-pointer text-sm underline underline-offset-4" />
+        }
+      >
+        @formance
       </HoverCardTrigger>
       <HoverCardContent className="w-72">
         <div className="flex gap-4">

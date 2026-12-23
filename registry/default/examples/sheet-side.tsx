@@ -20,10 +20,10 @@ export default function SheetSideExample() {
     <div className="flex flex-wrap gap-2">
       {SIDES.map((side) => (
         <Sheet key={side}>
-          <SheetTrigger asChild>
-            <Button variant="outline" className="capitalize">
-              {side}
-            </Button>
+          <SheetTrigger
+            render={<Button variant="outline" className="capitalize" />}
+          >
+            {side}
           </SheetTrigger>
           <SheetContent side={side}>
             <SheetHeader>

@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/dialog
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install radix-ui lucide-react
+npm install @base-ui/react class-variance-authority lucide-react
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -68,6 +68,12 @@ import {
     </DialogFooter>
   </DialogContent>
 </Dialog>
+```
+
+Use `render` to show the trigger as a `Button`.
+
+```tsx
+<DialogTrigger render={<Button variant="outline" />}>Open</DialogTrigger>
 ```
 
 ## Examples

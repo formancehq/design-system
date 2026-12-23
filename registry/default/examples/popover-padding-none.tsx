@@ -11,8 +11,8 @@ import { Separator } from '@/registry/default/ui/separator';
 export default function PopoverPaddingNone() {
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button variant="outline">Open Popover</Button>
+      <PopoverTrigger render={<Button variant="outline" />}>
+        Open Popover
       </PopoverTrigger>
       <PopoverContent padding="none">
         <p className="px-4 py-3 text-sm font-medium">main-ledger</p>

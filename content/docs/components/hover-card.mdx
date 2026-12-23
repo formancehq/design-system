@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/hover-card
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install radix-ui
+npm install @base-ui/react
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -47,8 +47,8 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/h
 
 ```tsx
 <HoverCard>
-  <HoverCardTrigger asChild>
-    <a href="/accounts/merchant-042" className="underline">merchant-042</a>
+  <HoverCardTrigger href="/accounts/merchant-042" className="underline">
+    merchant-042
   </HoverCardTrigger>
   <HoverCardContent>
     <div className="space-y-1">
@@ -63,3 +63,15 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/h
   </HoverCardContent>
 </HoverCard>
 ```
+
+## API Reference
+
+### HoverCardTrigger
+
+The trigger is a link (`<a>`). To make it another element, use `render`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `delay` | `number` | `600` | Time before the card opens, in milliseconds. |
+| `closeDelay` | `number` | `300` | Time before the card closes, in milliseconds. |
+| `render` | `ReactElement` | - | The element to render as the trigger, for example `<Button variant="outline" />`. |

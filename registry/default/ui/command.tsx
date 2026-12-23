@@ -36,7 +36,8 @@ function CommandDialog({
   className,
   showCloseButton = true,
   ...props
-}: React.ComponentProps<typeof Dialog> & {
+}: Omit<React.ComponentProps<typeof Dialog>, 'children'> & {
+  children?: React.ReactNode;
   title?: string;
   description?: string;
   className?: string;
@@ -48,9 +49,9 @@ function CommandDialog({
         className={cn('overflow-hidden p-0', className)}
         showCloseButton={showCloseButton}
       >
-        {/* Radix names the dialog from the title it finds inside the content,
-            and `Dialog` renders its children in place — so the header belongs
-            in here, not beside `DialogContent`. */}
+        {/* `Dialog` renders its children in place, open or not — so the header
+            that names the dialog belongs in here, not beside
+            `DialogContent`. */}
         <DialogHeader className="sr-only">
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>

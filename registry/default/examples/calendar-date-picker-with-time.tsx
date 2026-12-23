@@ -29,17 +29,15 @@ export default function CalendarDatePickerWithTime() {
 
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          variant="outline"
-          className={cn(
-            'w-[280px] justify-start text-left font-normal',
-            !date && 'text-muted-foreground'
-          )}
-        >
-          <CalendarIcon className="mr-2 size-4" />
-          {date ? formatDateTime(date) : 'Pick a date and time'}
-        </Button>
+      <PopoverTrigger
+        className={cn(
+          'w-[280px] justify-start text-left font-normal',
+          !date && 'text-muted-foreground'
+        )}
+        render={<Button variant="outline" />}
+      >
+        <CalendarIcon className="mr-2 size-4" />
+        {date ? formatDateTime(date) : 'Pick a date and time'}
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0" align="start">
         <Calendar

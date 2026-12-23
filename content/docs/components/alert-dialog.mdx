@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/alert-dialog
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install radix-ui
+npm install @base-ui/react sonner
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -56,7 +56,9 @@ import {
 ```
 
 ```tsx
-<AlertDialog>
+const [open, setOpen] = React.useState(false)
+
+<AlertDialog open={open} onOpenChange={setOpen}>
   <AlertDialogTrigger>Open</AlertDialogTrigger>
   <AlertDialogContent>
     <AlertDialogHeader>
@@ -67,11 +69,15 @@ import {
     </AlertDialogHeader>
     <AlertDialogFooter>
       <AlertDialogCancel>Cancel</AlertDialogCancel>
-      <AlertDialogAction>Continue</AlertDialogAction>
+      <AlertDialogAction onClick={() => setOpen(false)}>
+        Continue
+      </AlertDialogAction>
     </AlertDialogFooter>
   </AlertDialogContent>
 </AlertDialog>
 ```
+
+`AlertDialogCancel` closes the dialog. `AlertDialogAction` is a `Button`: it does not close the dialog. Close it in `onClick`, for example when the action is done.
 
 <Section
   title="Behavior"
