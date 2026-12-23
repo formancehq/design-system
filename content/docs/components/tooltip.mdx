@@ -74,4 +74,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 
 ### Disabled Button
 
+A disabled button gets no hover and no focus. Put it in a `span` that takes the focus.
+
+A tooltip is visual only: Base UI gives it no `role`, and does not link it to its trigger. When it holds information that is nowhere else, for example why an action is disabled, make the link yourself. Give `TooltipContent` an `id` and `role="tooltip"`, and give the element with the focus the same id in `aria-describedby`.
+
 <ComponentPreview name="tooltip-disabled-button" />

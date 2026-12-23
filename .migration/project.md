@@ -25,6 +25,9 @@ The parts, their order, their props and their types follow the `base-nova` files
 - `sheet`, `scroll-area`, `sidebar`: the side classes are conditional, not `data-[side=...]`, so that a `className` can replace them.
 - `pagination`: a link with `buttonVariants`, not a `Button` that renders a link, because `Button` adds `role="button"`.
 - `command`: the header of `CommandDialog` is in `DialogContent`.
+- `context-menu`: no `select-none` on the trigger, as before the migration. Its text is often a value to copy.
+- `popover`: `PopoverContent` also forwards `anchor` and `collisionPadding`.
+- `toggle-group`: generic, so that `onValueChange` gives the type of `value`.
 - `sidebar`: the skeleton has a fixed `width`, not a random one, because of hydration.
 
 ## API changes that TypeScript reports
@@ -32,6 +35,7 @@ The parts, their order, their props and their types follow the `base-nova` files
 - `SonnerToaster` is now `Toaster`.
 - `ResizablePanelGroup`: `orientation` and `id` replace `direction` and `autoSaveId`.
 - `popover` does not export its variants or `PopoverTriggerProps`.
+- `lib/compose-refs.ts` left the registry. Delete your copy, and its `exports` entry in `package.json`.
 
 ## Behavior changes that TypeScript does not report
 
@@ -40,14 +44,24 @@ The parts, their order, their props and their types follow the `base-nova` files
 - `SidebarProvider` does not add a `TooltipProvider`.
 - `Button`: `type` is `"button"` by default. A submit button needs `type="submit"`.
 - `Select`: without `items`, the trigger shows the value, not the label.
+- All controls: `undefined` at the first render makes the control uncontrolled for good, so `form.reset()` does not show. Use `value={field.value ?? null}` for `Select`, `Combobox`, `RadioGroup` and `Tabs`, `?? []` for `ToggleGroup` and `Accordion`, and `checked={field.value ?? false}` for `Checkbox` and `Switch`.
 - `Select`, `Checkbox`, `Switch`, `RadioGroupItem`: a hidden input follows the control. As the last child of a `space-y-*` block, the control gets an extra margin. Use `flex flex-col gap-*`.
 - `Dialog`: a `finalFocus` that returns `document.body` moves the focus to the first focusable element of the page.
 - Menu items: `onSelect` never fires. Use `onClick`.
+- Menus: a checkbox or radio item does not close the menu (`closeOnClick`), and Escape in a submenu closes only the submenu (`closeParentOnEsc`).
 - `AlertDialogAction` does not close the dialog.
-- `FormControl`: `<FormControl render={<Input />} />`. With a child, the id goes on a `div`.
-- Menu labels outside a group throw at runtime.
-- Tooltips open after 600 ms without a `TooltipProvider` at the root.
+- `FormControl`: `<FormControl render={<Input />} />`. With a child, the id goes on a `div`. It goes around `PopoverTrigger` and `SelectTrigger`, not in them.
+- `PopoverTrigger` keeps its own height over the `size` of the rendered `Button`, as before with `asChild`. Do not copy a smaller `size` to it during a migration: the trigger shrinks.
+- Menu labels outside a group throw at runtime. They are `aria-hidden`: do not put a link or a control in them.
+- Tabs: the arrow keys do not change the tab without `activateOnFocus`. A kept-mounted inactive panel is `hidden` and `inert`. Do not set `data-active` yourself.
+- Tooltips open after 600 ms without a `TooltipProvider` at the root. A screen reader does not read them: see `tooltip.md`.
 - Classes with `data-[state=...]` and `--radix-*` do nothing.
+
+## Checks in the consumer
+
+- Typecheck with `--incremental false`. With `incremental: true`, TypeScript 7 used a stale `tsconfig.tsbuildinfo` in platform-ui, and hid most of the 776 errors.
+- Tests of tooltips: hover, or focus with the keyboard. A focus after a mouse click does not open them.
+- Tests of popups: wait for the popup to leave the DOM. It can still be there just after it closes.
 
 ## Checks
 

@@ -73,3 +73,25 @@ import {
   </form>
 </Form>
 ```
+
+### Select and popover
+
+Put `FormControl` around the trigger, not in it. In the other direction, the id of the trigger replaces the id of the form, and the label does not work.
+
+Give the control a value that is never `undefined`. Without `?? null`, the select is uncontrolled, and `form.reset()` does not change it.
+
+```tsx
+<FormItem>
+  <FormLabel>Service</FormLabel>
+  <Select
+    items={services}
+    value={field.value ?? null}
+    onValueChange={field.onChange}
+  >
+    <FormControl render={<SelectTrigger />}>
+      <SelectValue placeholder="Select a service" />
+    </FormControl>
+    <SelectContent>…</SelectContent>
+  </Select>
+</FormItem>
+```

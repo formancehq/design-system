@@ -17,7 +17,8 @@
 ## Behavior changes
 
 - `onSelect` on an item compiles, but it never fires. Use `onClick`.
-- A label outside of a group throws at runtime.
+- A label outside of a group throws at runtime. It is `aria-hidden`: do not put a link or a control in it.
+- Escape in a submenu closes only the submenu. `closeParentOnEsc` on `MenubarSub` gives the old behavior.
 - A click on a checkbox item or a radio item does not close the menu.
 - `value`, `defaultValue` and `onValueChange` on `Menubar`, and `value` on `MenubarMenu`, are gone. Use `open` and `onOpenChange` on each `MenubarMenu`.
 - The menubar is modal by default: the page does not scroll when a menu is open. Use `modal={false}` for the old behavior.

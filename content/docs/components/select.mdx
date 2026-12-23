@@ -68,7 +68,7 @@ const services = [
 
 Set `items` when a label is not the same as its value. Without `items`, `SelectValue` shows the value.
 
-For a controlled select with no selection, set `value={null}`, not `undefined`.
+For a controlled select with no selection, set `value={null}`, not `undefined`. A select whose first `value` is `undefined` is uncontrolled for good, and does not follow later changes of `value`.
 
 ## Examples
 

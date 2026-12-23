@@ -85,6 +85,20 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 </Tabs>
 ```
 
+### Tabs as links
+
+Use `render` with `nativeButton={false}`. Do not set `data-active` yourself: it replaces the one that the component sets.
+
+```tsx
+<TabsTrigger
+  value="accounts"
+  nativeButton={false}
+  render={<Link href="/accounts" />}
+>
+  Accounts
+</TabsTrigger>
+```
+
 ## API reference
 
 ### Tabs
