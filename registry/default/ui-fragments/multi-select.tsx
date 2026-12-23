@@ -55,6 +55,7 @@ type TMultiSelectContext = {
   mode: TMultiSelectMode;
   open: boolean;
   isGrouped: boolean;
+  creatableValue: string | null;
   itemsByValue: Map<string, TMultiSelectItem>;
   selectedValues: string[];
   removeValue: (value: string) => void;
@@ -62,8 +63,6 @@ type TMultiSelectContext = {
 };
 
 const MultiSelectContext = createContext<TMultiSelectContext | null>(null);
-
-const CREATE_VALUE = '__create__';
 
 function isGroups(
   items: TMultiSelectItem[] | TMultiSelectGroup[]
@@ -109,31 +108,30 @@ export function MultiSelect({
   const isKnown = [...itemsByValue.keys(), ...selectedValues].some(
     (value) => value.toLowerCase() === inputValue.toLowerCase()
   );
-  const isCreatable = creatable && inputValue.trim() !== '' && !isKnown;
+  const creatableValue =
+    creatable && inputValue.trim() !== '' && !isKnown ? inputValue : null;
 
   const collection = useMemo(() => {
-    const createItem = {
-      value: CREATE_VALUE,
-      label: `Create “${inputValue}”`,
-    };
+    const createItems =
+      creatableValue === null
+        ? []
+        : [{ value: creatableValue, label: `Create “${creatableValue}”` }];
     const options = {
       getValue: (item: TMultiSelectItem) => item.value,
       getLabel: (item: TMultiSelectItem) => item.label,
     };
 
     if (isGroups(items)) {
-      const groups: TMultiSelectGroup[] = isCreatable
-        ? [...items, { heading: '', items: [createItem] }]
-        : items;
+      const groups: TMultiSelectGroup[] =
+        createItems.length > 0
+          ? [...items, { heading: '', items: createItems }]
+          : items;
 
       return ComboboxPrimitive.createItems(groups, options);
     }
 
-    return ComboboxPrimitive.createItems(
-      isCreatable ? [...items, createItem] : items,
-      options
-    );
-  }, [items, isCreatable, inputValue]);
+    return ComboboxPrimitive.createItems([...items, ...createItems], options);
+  }, [items, creatableValue]);
 
   function changeValues(next: string[]) {
     setInternalValues(next);
@@ -144,6 +142,7 @@ export function MultiSelect({
     mode,
     open,
     isGrouped,
+    creatableValue,
     itemsByValue,
     selectedValues,
     removeValue: (value) =>
@@ -159,11 +158,7 @@ export function MultiSelect({
         modal={mode === 'popover'}
         items={collection}
         value={selectedValues}
-        onValueChange={(next: string[]) =>
-          changeValues(
-            next.map((value) => (value === CREATE_VALUE ? inputValue : value))
-          )
-        }
+        onValueChange={changeValues}
         inputValue={inputValue}
         onInputValueChange={setInputValue}
         onOpenChange={setOpen}
@@ -385,12 +380,13 @@ export function MultiSelectContent({
   children?: (item: TMultiSelectItem) => ReactNode;
   className?: string;
 } & Omit<ComboboxPrimitive.Popup.Props, 'children' | 'className'>) {
-  const { mode, anchorRef, isGrouped } = useMultiSelectContext();
+  const { mode, anchorRef, isGrouped, creatableValue } =
+    useMultiSelectContext();
   const { placeholder, emptyMessage } =
     typeof search === 'object' ? search : {};
 
   function renderItem(item: TMultiSelectItem) {
-    if (item.value === CREATE_VALUE) {
+    if (item.value === creatableValue) {
       return (
         <ComboboxItem key={item.value} value={item.value}>
           <PlusIcon />
