@@ -9,6 +9,7 @@ type TPackageJson = {
 };
 
 const DEFAULT_VERSION_RANGES: Record<string, string> = {
+  '@base-ui/react': '^1.10.0',
   'class-variance-authority': '^0.7.1',
   clsx: '^2.1.1',
   'tailwind-merge': '^3.6.0',

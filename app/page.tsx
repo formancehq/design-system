@@ -9,7 +9,8 @@ import {
 } from 'lucide-react';
 
 import { AppCard } from '@/components/ui-fragments/app-card';
-import { Button } from '@/registry/default/ui/button';
+import { cn } from '@/lib/utils';
+import { buttonVariants } from '@/registry/default/ui/button';
 import { PageContainer } from '@/components/ui-fragments/page-container';
 import {
   PageSection,
@@ -80,12 +81,15 @@ export default function Home() {
             <br className="hidden sm:inline" /> Install any component into your
             project with the shadcn CLI.
           </p>
-          <Button
-            asChild
-            className="mt-8 bg-[#7E6F4A] text-emerald-100 hover:bg-[#6f6240]"
+          <Link
+            href="/docs/installation"
+            className={cn(
+              buttonVariants(),
+              'mt-8 bg-[#7E6F4A] text-emerald-100 hover:bg-[#6f6240]'
+            )}
           >
-            <Link href="/docs/installation">Get started</Link>
-          </Button>
+            Get started
+          </Link>
         </div>
       </section>
 

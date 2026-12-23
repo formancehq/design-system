@@ -1187,11 +1187,11 @@ const registryDemos: Record<string, TRegistryDemo> = {
         sourceFile: 'registry/default/examples/button-loading.tsx',
       },
       {
-        title: 'As Child',
+        title: 'As Link',
         component: lazy(
-          () => import('@/registry/default/examples/button-as-child')
+          () => import('@/registry/default/examples/button-as-link')
         ),
-        sourceFile: 'registry/default/examples/button-as-child.tsx',
+        sourceFile: 'registry/default/examples/button-as-link.tsx',
       },
       {
         title: 'Wrap',
