@@ -434,7 +434,7 @@
       "type": "registry:ui",
       "title": "Badge",
       "description": "A badge component with semantic color variants.",
-      "dependencies": ["class-variance-authority"],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "files": [
         {
           "path": "registry/default/ui/badge.tsx",
@@ -447,7 +447,7 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "An input component with size variants.",
-      "dependencies": ["class-variance-authority"],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "files": [
         {
           "path": "registry/default/ui/input.tsx",
@@ -516,6 +516,7 @@
       "type": "registry:ui",
       "title": "Dialog",
       "description": "A modal dialog component built on Base UI.",
+      "registryDependencies": ["https://ds.formance.com/r/button.json"],
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
