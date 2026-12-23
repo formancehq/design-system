@@ -108,5 +108,6 @@ const rowRef = React.useRef<HTMLDivElement>(null)
 | `align` | `'start' \| 'center' \| 'end'` | `'center'` | Alignment on the anchor. |
 | `alignOffset` | `number` | `0` | Offset on the alignment axis, in pixels. |
 | `anchor` | `Element \| RefObject \| () => Element` | The trigger | The element the popover is placed next to. |
+| `collisionPadding` | `number \| { top?, right?, bottom?, left? }` | `5` | The minimum distance from the edge of the window, in pixels. |
 | `initialFocus` | `boolean \| RefObject` | - | What takes the focus on open. `false` does not move it. |
 | `finalFocus` | `boolean \| RefObject` | - | What takes the focus on close. `false` does not move it. |
