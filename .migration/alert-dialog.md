@@ -12,7 +12,7 @@
 ## Left alone
 
 - `AlertConfirm`: same props, same toast logic.
-- `AlertDialogMedia` and the `size` prop of shadcn: new features, not part of the move.
+- The look of the default size. `AlertDialogMedia` and `size` (`sm` or `default`) on `AlertDialogContent` are there, as in shadcn.
 
 ## Behavior changes
 

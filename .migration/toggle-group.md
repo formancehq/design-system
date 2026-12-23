@@ -10,7 +10,7 @@
 
 ## Left alone
 
-- The shadcn `spacing` prop is not added.
+- The items touch by default. The `spacing` prop of shadcn is there, with the default `0`.
 
 ## Behavior changes
 

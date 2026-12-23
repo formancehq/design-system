@@ -12,7 +12,7 @@
 ## Left alone
 
 - The demo: it needs no change.
-- shadcn has `inset` on the checkbox and radio items. Ours always have the left space, so the prop is not there.
+- The left space of the checkbox and radio items. They have the `inset` prop of shadcn, but it does not change their look.
 
 ## Behavior changes
 

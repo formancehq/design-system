@@ -5,14 +5,14 @@
 ## Changed
 
 - `registry/default/ui/menubar.tsx`: `Menubar` is the only menubar primitive. The menus use our `dropdown-menu`, as in shadcn.
-- `MenubarItem` and `MenubarSubTrigger` use the `Menu` primitive directly. shadcn uses `DropdownMenuItem` and `DropdownMenuSubTrigger` here, but their classes change the color of our icons and shortcuts on focus.
+- `MenubarItem` and `MenubarSubTrigger` use `DropdownMenuItem` and `DropdownMenuSubTrigger`, as in shadcn. The checkbox and radio items use the `Menu` primitive directly.
+- `inset` on the checkbox and radio items, as in shadcn. It does not change their look: they always have the left space.
 - `registry.json`: it depends on `dropdown-menu`, not on `section-label`.
 - Leftover scan is clean.
 
 ## Left alone
 
 - The demo: it needs no change.
-- shadcn has `inset` on the checkbox and radio items. Ours always have the left space, so the prop is not there.
 
 ## Behavior changes
 

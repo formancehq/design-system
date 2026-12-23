@@ -4,11 +4,12 @@
 
 ## Changed
 
-- `avatar.tsx`: same parts.
+- `avatar.tsx`: same parts, and three new ones as in shadcn: `AvatarBadge`, `AvatarGroup` and `AvatarGroupCount`.
+- `size` on `Avatar`: `sm`, `default` or `lg`. The default is `default`.
 
 ## Left alone
 
-- The shadcn `size` prop, `AvatarBadge` and `AvatarGroup` are not added.
+- The border of the avatar.
 
 ## Behavior changes
 

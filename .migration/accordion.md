@@ -10,7 +10,7 @@
 
 ## Left alone
 
-- `collapsible`, still on Radix, and its `--radix-collapsible-content-height` keyframes.
+- `collapsible`: it has its own report.
 
 ## Behavior changes
 

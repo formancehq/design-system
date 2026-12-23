@@ -11,7 +11,7 @@
 
 ## Left alone
 
-- `sheet`, still on the Radix `Dialog`.
+- `sheet`: it uses the Base UI `Dialog`, not the `Drawer`. It has its own report.
 
 ## Behavior changes
 

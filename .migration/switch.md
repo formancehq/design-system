@@ -5,10 +5,11 @@
 ## Changed
 
 - `switch.tsx`: `Switch.Root` and `Switch.Thumb`. State classes are `data-checked:` and `data-unchecked:`.
+- `size`, as in shadcn: `sm` or `default`. The default is `default`.
 
 ## Left alone
 
-- The shadcn `size` prop is not added.
+- The look of the default size.
 
 ## Behavior changes
 

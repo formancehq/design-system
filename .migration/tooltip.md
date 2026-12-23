@@ -11,7 +11,7 @@
 
 ## Left alone
 
-- `sidebar.tsx` still imports the Radix `Slot` for its own `asChild` parts.
+- The other parts of `sidebar.tsx`: they have their own report.
 
 ## Behavior changes
 

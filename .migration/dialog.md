@@ -8,11 +8,12 @@
 - `registry/default/ui/command.tsx`: `CommandDialog` takes `children` as a node only, not a render function.
 - `components/command-menu.tsx`: `onEscapeKeyDown` is now `onOpenChange` with the reason `escape-key`.
 - Dialog demos and examples, `.design-sync/previews/Dialog.tsx`: `asChild` is now `render`.
+- `showCloseButton` on `DialogFooter`, as in shadcn: it adds a Close button. The default is `false`.
 - Leftover scan is clean.
 
 ## Left alone
 
-- `showCloseButton` on `DialogFooter`, a shadcn prop that we do not have.
+- Our close button in `DialogContent`.
 
 ## Behavior changes
 
