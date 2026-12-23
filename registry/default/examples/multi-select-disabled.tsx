@@ -3,25 +3,25 @@
 import {
   MultiSelect,
   MultiSelectContent,
-  MultiSelectGroup,
-  MultiSelectItem,
   MultiSelectTrigger,
   MultiSelectValue,
 } from '@/registry/default/ui-fragments/multi-select';
 
+const services = [
+  { value: 'ledgers', label: 'Ledgers' },
+  { value: 'payments', label: 'Payments' },
+  { value: 'wallets', label: 'Wallets' },
+  { value: 'webhooks', label: 'Webhooks' },
+  { value: 'auth', label: 'Auth' },
+];
+
 export default function MultiSelectDisabled() {
   return (
-    <MultiSelect defaultValues={['ledgers']} disabled>
+    <MultiSelect items={services} defaultValues={['ledgers']} disabled>
       <MultiSelectTrigger className="w-[280px]">
         <MultiSelectValue placeholder="Select services..." />
       </MultiSelectTrigger>
-      <MultiSelectContent>
-        <MultiSelectGroup>
-          <MultiSelectItem value="ledgers">Ledgers</MultiSelectItem>
-          <MultiSelectItem value="payments">Payments</MultiSelectItem>
-          <MultiSelectItem value="wallets">Wallets</MultiSelectItem>
-        </MultiSelectGroup>
-      </MultiSelectContent>
+      <MultiSelectContent />
     </MultiSelect>
   );
 }

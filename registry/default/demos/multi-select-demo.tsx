@@ -3,13 +3,11 @@
 import {
   MultiSelect,
   MultiSelectContent,
-  MultiSelectGroup,
-  MultiSelectItem,
   MultiSelectTrigger,
   MultiSelectValue,
 } from '@/registry/default/ui-fragments/multi-select';
 
-const SERVICES = [
+const services = [
   { value: 'ledgers', label: 'Ledgers' },
   { value: 'payments', label: 'Payments' },
   { value: 'wallets', label: 'Wallets' },
@@ -20,19 +18,11 @@ const SERVICES = [
 
 export default function MultiSelectDemo() {
   return (
-    <MultiSelect defaultValues={['ledgers']}>
+    <MultiSelect items={services} defaultValues={['ledgers']}>
       <MultiSelectTrigger className="w-[280px]">
         <MultiSelectValue placeholder="Select services..." />
       </MultiSelectTrigger>
-      <MultiSelectContent>
-        <MultiSelectGroup>
-          {SERVICES.map(({ value, label, disabled }) => (
-            <MultiSelectItem key={value} value={value} disabled={disabled}>
-              {label}
-            </MultiSelectItem>
-          ))}
-        </MultiSelectGroup>
-      </MultiSelectContent>
+      <MultiSelectContent />
     </MultiSelect>
   );
 }

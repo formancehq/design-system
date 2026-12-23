@@ -4,18 +4,29 @@ import { useState } from 'react';
 import {
   MultiSelect,
   MultiSelectContent,
-  MultiSelectGroup,
   MultiSelectInput,
-  MultiSelectItem,
   MultiSelectTrigger,
   MultiSelectValue,
 } from '@/registry/default/ui-fragments/multi-select';
+
+const services = [
+  { value: 'ledgers', label: 'Ledgers' },
+  { value: 'payments', label: 'Payments' },
+  { value: 'wallets', label: 'Wallets' },
+  { value: 'webhooks', label: 'Webhooks' },
+  { value: 'auth', label: 'Auth' },
+];
 
 export default function MultiSelectInline() {
   const [values, setValues] = useState(['ledgers']);
 
   return (
-    <MultiSelect mode="inline" values={values} onValuesChange={setValues}>
+    <MultiSelect
+      mode="inline"
+      items={services}
+      values={values}
+      onValuesChange={setValues}
+    >
       <MultiSelectTrigger className="w-[320px] flex-wrap">
         <MultiSelectValue
           placeholder="Select services..."
@@ -24,15 +35,7 @@ export default function MultiSelectInline() {
         />
         <MultiSelectInput placeholder="Search..." />
       </MultiSelectTrigger>
-      <MultiSelectContent>
-        <MultiSelectGroup>
-          <MultiSelectItem value="ledgers">Ledgers</MultiSelectItem>
-          <MultiSelectItem value="payments">Payments</MultiSelectItem>
-          <MultiSelectItem value="wallets">Wallets</MultiSelectItem>
-          <MultiSelectItem value="webhooks">Webhooks</MultiSelectItem>
-          <MultiSelectItem value="auth">Auth</MultiSelectItem>
-        </MultiSelectGroup>
-      </MultiSelectContent>
+      <MultiSelectContent />
     </MultiSelect>
   );
 }

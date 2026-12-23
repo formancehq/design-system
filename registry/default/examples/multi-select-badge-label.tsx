@@ -3,37 +3,33 @@
 import {
   MultiSelect,
   MultiSelectContent,
-  MultiSelectGroup,
-  MultiSelectItem,
   MultiSelectTrigger,
   MultiSelectValue,
 } from '@/registry/default/ui-fragments/multi-select';
 
+const regions = [
+  { value: 'us-east-1', label: 'US East (N. Virginia)', badgeLabel: 'US East' },
+  { value: 'us-west-2', label: 'US West (Oregon)', badgeLabel: 'US West' },
+  { value: 'eu-west-1', label: 'EU West (Ireland)', badgeLabel: 'EU West' },
+  {
+    value: 'eu-central-1',
+    label: 'EU Central (Frankfurt)',
+    badgeLabel: 'EU Central',
+  },
+  {
+    value: 'ap-southeast-1',
+    label: 'AP Southeast (Singapore)',
+    badgeLabel: 'AP Southeast',
+  },
+];
+
 export default function MultiSelectBadgeLabel() {
   return (
-    <MultiSelect defaultValues={['us-east-1']}>
+    <MultiSelect items={regions} defaultValues={['us-east-1']}>
       <MultiSelectTrigger className="w-[320px]">
         <MultiSelectValue placeholder="Select regions..." />
       </MultiSelectTrigger>
-      <MultiSelectContent search={{ placeholder: 'Search regions...' }}>
-        <MultiSelectGroup>
-          <MultiSelectItem value="us-east-1" badgeLabel="US East">
-            US East (N. Virginia)
-          </MultiSelectItem>
-          <MultiSelectItem value="us-west-2" badgeLabel="US West">
-            US West (Oregon)
-          </MultiSelectItem>
-          <MultiSelectItem value="eu-west-1" badgeLabel="EU West">
-            EU West (Ireland)
-          </MultiSelectItem>
-          <MultiSelectItem value="eu-central-1" badgeLabel="EU Central">
-            EU Central (Frankfurt)
-          </MultiSelectItem>
-          <MultiSelectItem value="ap-southeast-1" badgeLabel="AP Southeast">
-            AP Southeast (Singapore)
-          </MultiSelectItem>
-        </MultiSelectGroup>
-      </MultiSelectContent>
+      <MultiSelectContent search={{ placeholder: 'Search regions...' }} />
     </MultiSelect>
   );
 }

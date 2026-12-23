@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/multi-select
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install lucide-react
+npm install @base-ui/react class-variance-authority lucide-react
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -45,28 +45,38 @@ npm install lucide-react
 import {
   MultiSelect,
   MultiSelectContent,
-  MultiSelectGroup,
   MultiSelectInput,
-  MultiSelectItem,
-  MultiSelectSeparator,
   MultiSelectTrigger,
   MultiSelectValue,
 } from '@/components/ui/multi-select';
 ```
 
 ```tsx
-<MultiSelect defaultValues={['ledgers']}>
+const services = [
+  { value: 'ledgers', label: 'Ledgers' },
+  { value: 'payments', label: 'Payments' },
+  { value: 'wallets', label: 'Wallets' },
+];
+
+<MultiSelect items={services} defaultValues={['ledgers']}>
   <MultiSelectTrigger className="w-[280px]">
     <MultiSelectValue placeholder="Select services..." />
   </MultiSelectTrigger>
-  <MultiSelectContent>
-    <MultiSelectGroup>
-      <MultiSelectItem value="ledgers">Ledgers</MultiSelectItem>
-      <MultiSelectItem value="payments">Payments</MultiSelectItem>
-      <MultiSelectItem value="wallets">Wallets</MultiSelectItem>
-    </MultiSelectGroup>
-  </MultiSelectContent>
+  <MultiSelectContent />
 </MultiSelect>
+```
+
+`items` is a list of items, or a list of groups (`{ heading, items }`). The search matches the `label` of an item. To draw an option yourself, give `MultiSelectContent` a function that returns a `ComboboxItem`:
+
+```tsx
+<MultiSelectContent>
+  {(item) => (
+    <ComboboxItem key={item.value} value={item.value}>
+      {item.label}
+      <Badge>{counts[item.value]}</Badge>
+    </ComboboxItem>
+  )}
+</MultiSelectContent>
 ```
 
 `MultiSelectTrigger` has the look of `SelectTrigger`: the same field style, the same chevron and the same `font` (`sans`, `mono`). Its `size` (`sm`, `md`, `lg`) keeps its own heights, a minimum that grows with its badges.

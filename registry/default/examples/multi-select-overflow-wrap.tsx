@@ -3,15 +3,22 @@
 import {
   MultiSelect,
   MultiSelectContent,
-  MultiSelectGroup,
-  MultiSelectItem,
   MultiSelectTrigger,
   MultiSelectValue,
 } from '@/registry/default/ui-fragments/multi-select';
 
+const services = [
+  { value: 'ledgers', label: 'Ledgers' },
+  { value: 'payments', label: 'Payments' },
+  { value: 'wallets', label: 'Wallets' },
+  { value: 'webhooks', label: 'Webhooks' },
+  { value: 'auth', label: 'Auth' },
+];
+
 export default function MultiSelectOverflowWrap() {
   return (
     <MultiSelect
+      items={services}
       defaultValues={['ledgers', 'payments', 'wallets', 'webhooks', 'auth']}
     >
       <MultiSelectTrigger className="w-[280px]">
@@ -20,15 +27,7 @@ export default function MultiSelectOverflowWrap() {
           overflowBehavior="wrap"
         />
       </MultiSelectTrigger>
-      <MultiSelectContent>
-        <MultiSelectGroup>
-          <MultiSelectItem value="ledgers">Ledgers</MultiSelectItem>
-          <MultiSelectItem value="payments">Payments</MultiSelectItem>
-          <MultiSelectItem value="wallets">Wallets</MultiSelectItem>
-          <MultiSelectItem value="webhooks">Webhooks</MultiSelectItem>
-          <MultiSelectItem value="auth">Auth</MultiSelectItem>
-        </MultiSelectGroup>
-      </MultiSelectContent>
+      <MultiSelectContent />
     </MultiSelect>
   );
 }
