@@ -10,7 +10,7 @@
 
 ## Left alone
 
-- `bubble-popover` and `bubble-collapsible`: their `asChild` is on the trigger of another component.
+- The triggers in `bubble-popover` and `bubble-collapsible`: see the `popover` and `collapsible` reports.
 
 ## Behavior changes
 

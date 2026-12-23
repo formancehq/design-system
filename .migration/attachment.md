@@ -10,7 +10,7 @@
 
 ## Left alone
 
-- `DialogTrigger` around `AttachmentTrigger` in `attachment-trigger`: the owner of `dialog` converts it. The `data-state` of `Attachment` is our own.
+- The `DialogTrigger` in `attachment-trigger`: see the `dialog` report. The `data-state` of `Attachment` is our own.
 
 ## Behavior changes
 

@@ -12,7 +12,7 @@
 
 ## Left alone
 
-- Radix triggers with `asChild` around a `Button` (dialog, sheet, popover, menus): they work with the new `Button`.
+- The triggers that render a `Button` (dialog, sheet, popover, menus): see their own reports.
 
 ## Behavior changes
 

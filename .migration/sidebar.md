@@ -13,7 +13,7 @@
 ## Left alone
 
 - `data-state` on `Sidebar` is our own.
-- `sidebar-menu-actions` and `sidebar-nested-items`: their `asChild` is on `DropdownMenuTrigger` and `CollapsibleTrigger`.
+- The triggers in `sidebar-menu-actions` and `sidebar-nested-items`: see the `dropdown-menu` and `collapsible` reports.
 
 ## Behavior changes
 
