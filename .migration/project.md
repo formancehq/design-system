@@ -40,6 +40,8 @@ The parts, their order, their props and their types follow the `base-nova` files
 - `SidebarProvider` does not add a `TooltipProvider`.
 - `Button`: `type` is `"button"` by default. A submit button needs `type="submit"`.
 - `Select`: without `items`, the trigger shows the value, not the label.
+- `Select`, `Checkbox`, `Switch`, `RadioGroupItem`: a hidden input follows the control. As the last child of a `space-y-*` block, the control gets an extra margin. Use `flex flex-col gap-*`.
+- `Dialog`: a `finalFocus` that returns `document.body` moves the focus to the first focusable element of the page.
 - Menu items: `onSelect` never fires. Use `onClick`.
 - `AlertDialogAction` does not close the dialog.
 - `FormControl`: `<FormControl render={<Input />} />`. With a child, the id goes on a `div`.
