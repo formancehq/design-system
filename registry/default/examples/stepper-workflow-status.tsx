@@ -87,7 +87,7 @@ export default function StepperWorkflowStatus() {
         aria-label="Status of the current step"
         value={[status]}
         onValueChange={([value]) => {
-          if (value) setStatus(value as TStepperStatus);
+          if (value) setStatus(value);
         }}
       >
         {Object.entries(SCENARIOS).map(([value, { label }]) => (

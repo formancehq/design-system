@@ -126,9 +126,7 @@ function ModeSwitch({
       size="sm"
       value={[mode]}
       onValueChange={([value]) => {
-        if (value === 'ask' || value === 'edit') {
-          onModeChange(value);
-        }
+        if (value) onModeChange(value);
       }}
       aria-label="Mode"
     >

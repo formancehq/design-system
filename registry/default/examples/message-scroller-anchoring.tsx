@@ -160,7 +160,7 @@ export default function MessageScrollerAnchoring() {
           aria-label="Anchor role"
           value={[anchorRole]}
           onValueChange={([value]) => {
-            if (value === 'user' || value === 'assistant') {
+            if (value) {
               setAnchorRole(value);
               setMessages([]);
             }

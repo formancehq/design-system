@@ -20,7 +20,7 @@ const ToggleGroupContext = React.createContext<
   orientation: 'horizontal',
 });
 
-function ToggleGroup({
+function ToggleGroup<TValue extends string>({
   className,
   variant,
   size,
@@ -28,7 +28,7 @@ function ToggleGroup({
   orientation = 'horizontal',
   children,
   ...props
-}: ToggleGroupPrimitive.Props &
+}: ToggleGroupPrimitive.Props<TValue> &
   VariantProps<typeof toggleVariants> & {
     spacing?: number;
     orientation?: 'horizontal' | 'vertical';

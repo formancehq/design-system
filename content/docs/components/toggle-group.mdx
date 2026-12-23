@@ -60,6 +60,23 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 Without `multiple`, only one item can be pressed. The array is empty when no item
 is pressed.
 
+`onValueChange` gives the type of `value`. To keep one item pressed, ignore the
+empty array:
+
+```tsx
+const [view, setView] = React.useState<'list' | 'tree'>('list')
+
+<ToggleGroup
+  value={[view]}
+  onValueChange={([next]) => {
+    if (next) setView(next)
+  }}
+>
+  <ToggleGroupItem value="list">List</ToggleGroupItem>
+  <ToggleGroupItem value="tree">Tree</ToggleGroupItem>
+</ToggleGroup>
+```
+
 ## Examples
 
 ### Default
