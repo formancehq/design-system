@@ -200,19 +200,21 @@ export default function ChatDemo() {
               </div>
             </div>
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="icon-md"
-                  aria-label="Reset conversation"
-                  onClick={() => {
-                    setMessages(initialMessages);
-                    setDraft(null);
-                  }}
-                  disabled={busy}
-                >
-                  <RotateCwIcon />
-                </Button>
+              <TooltipTrigger
+                render={
+                  <Button
+                    variant="outline"
+                    size="icon-md"
+                    aria-label="Reset conversation"
+                    onClick={() => {
+                      setMessages(initialMessages);
+                      setDraft(null);
+                    }}
+                    disabled={busy}
+                  />
+                }
+              >
+                <RotateCwIcon />
               </TooltipTrigger>
               <TooltipContent>
                 <p>Reset</p>
