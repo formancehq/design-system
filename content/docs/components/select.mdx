@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/select
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install class-variance-authority lucide-react radix-ui
+npm install @base-ui/react class-variance-authority lucide-react
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -46,17 +46,29 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 ```
 
 ```tsx
-<Select>
+const services = [
+  { label: 'Ledger', value: 'ledger' },
+  { label: 'Payments', value: 'payments' },
+  { label: 'Wallets', value: 'wallets' },
+];
+
+<Select items={services}>
   <SelectTrigger>
     <SelectValue placeholder="Select a service" />
   </SelectTrigger>
   <SelectContent>
-    <SelectItem value="ledger">Ledger</SelectItem>
-    <SelectItem value="payments">Payments</SelectItem>
-    <SelectItem value="wallets">Wallets</SelectItem>
+    {services.map((service) => (
+      <SelectItem key={service.value} value={service.value}>
+        {service.label}
+      </SelectItem>
+    ))}
   </SelectContent>
 </Select>
 ```
+
+Set `items` when a label is not the same as its value. Without `items`, `SelectValue` shows the value.
+
+For a controlled select with no selection, set `value={null}`, not `undefined`.
 
 ## Examples
 

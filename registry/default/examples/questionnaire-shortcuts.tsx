@@ -30,6 +30,12 @@ const items = [
   },
 ] as const;
 
+const shortcutModes = [
+  { label: 'No shortcuts', value: 'none' },
+  { label: 'Letters', value: 'letters' },
+  { label: 'Numbers', value: 'numbers' },
+];
+
 type TShortcutMode = React.ComponentProps<typeof Questionnaire>['shortcuts'];
 
 export default function QuestionnaireShortcuts() {
@@ -48,6 +54,7 @@ export default function QuestionnaireShortcuts() {
   return (
     <div className="relative mx-auto flex h-full w-full max-w-md flex-col">
       <Select
+        items={shortcutModes}
         value={shortcuts ?? 'none'}
         onValueChange={(value) =>
           setShortcuts(
@@ -63,9 +70,11 @@ export default function QuestionnaireShortcuts() {
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="none">No shortcuts</SelectItem>
-          <SelectItem value="letters">Letters</SelectItem>
-          <SelectItem value="numbers">Numbers</SelectItem>
+          {shortcutModes.map((mode) => (
+            <SelectItem key={mode.value} value={mode.value}>
+              {mode.label}
+            </SelectItem>
+          ))}
         </SelectContent>
       </Select>
 

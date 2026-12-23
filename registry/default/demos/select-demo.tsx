@@ -8,17 +8,25 @@ import {
   SelectValue,
 } from '@/registry/default/ui/select';
 
+const services = [
+  { label: 'Ledger', value: 'ledger' },
+  { label: 'Payments', value: 'payments' },
+  { label: 'Wallets', value: 'wallets' },
+  { label: 'Webhooks', value: 'webhooks' },
+];
+
 export default function SelectDemo() {
   return (
-    <Select>
+    <Select items={services}>
       <SelectTrigger className="w-full max-w-xs">
         <SelectValue placeholder="Select a service" />
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value="ledger">Ledger</SelectItem>
-        <SelectItem value="payments">Payments</SelectItem>
-        <SelectItem value="wallets">Wallets</SelectItem>
-        <SelectItem value="webhooks">Webhooks</SelectItem>
+        {services.map((service) => (
+          <SelectItem key={service.value} value={service.value}>
+            {service.label}
+          </SelectItem>
+        ))}
       </SelectContent>
     </Select>
   );

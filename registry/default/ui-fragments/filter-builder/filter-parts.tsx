@@ -226,12 +226,10 @@ function FilterAddMenu({
           .map(([key, { label, reason }]) => (
             <Tooltip key={key}>
               {/* A disabled item takes no pointer events: the span holds the hover. */}
-              <TooltipTrigger asChild>
-                <span className="block">
-                  <DropdownMenuItem disabled data-field={key}>
-                    {label}
-                  </DropdownMenuItem>
-                </span>
+              <TooltipTrigger render={<span className="block" />}>
+                <DropdownMenuItem disabled data-field={key}>
+                  {label}
+                </DropdownMenuItem>
               </TooltipTrigger>
               <TooltipContent side="right" className="max-w-64">
                 {reason}
@@ -380,6 +378,7 @@ function FilterOperatorSelect({
 
   return (
     <Select
+      items={operators}
       value={condition.operator}
       onValueChange={(next) => {
         const operator = operators.find((one) => one.value === next)?.value;
@@ -497,7 +496,10 @@ function FilterKeyedInput({
       )}
       {takesValue(condition) &&
         (format === 'bool' ? (
-          <Select value={value.text} onValueChange={onText}>
+          <Select
+            value={value.text}
+            onValueChange={(text) => onText(text ?? '')}
+          >
             <SelectTrigger aria-label="Value" className={className}>
               <SelectValue placeholder="Pick a value" />
             </SelectTrigger>
@@ -585,8 +587,9 @@ function FilterTextInput({
 
   return options ? (
     <Select
+      items={options}
       value={value.text}
-      onValueChange={(text) => onChange({ kind: 'text', text })}
+      onValueChange={(text) => onChange({ kind: 'text', text: text ?? '' })}
     >
       <SelectTrigger aria-label="Value" className={className}>
         <SelectValue placeholder={field?.placeholder ?? 'Pick a value'} />

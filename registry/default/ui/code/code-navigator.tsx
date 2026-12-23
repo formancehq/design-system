@@ -109,8 +109,8 @@ function CodeNavigator({
         <Fragment key={level.id}>
           {i > 0 && <span className="text-muted-foreground text-sm">/</span>}
           <Select
-            value={level.selected}
-            onValueChange={(key) => handleSelect(i, key)}
+            value={level.selected ?? null}
+            onValueChange={(key) => key && handleSelect(i, key)}
           >
             <SelectTrigger
               size="sm"
