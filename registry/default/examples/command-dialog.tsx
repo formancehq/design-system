@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 
 import {
+  Command,
   CommandDialog,
   CommandEmpty,
   CommandGroup,
@@ -48,43 +49,45 @@ export default function CommandDialogExample() {
         </KbdGroup>
       </p>
       <CommandDialog open={open} onOpenChange={setOpen}>
-        <CommandInput placeholder="Search commands..." />
-        <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
-          <CommandGroup heading="Navigation">
-            <CommandItem>
-              <BookOpenIcon />
-              <span>Ledgers</span>
-              <CommandShortcut>⌘L</CommandShortcut>
-            </CommandItem>
-            <CommandItem>
-              <CreditCardIcon />
-              <span>Payments</span>
-              <CommandShortcut>⌘P</CommandShortcut>
-            </CommandItem>
-            <CommandItem>
-              <WalletIcon />
-              <span>Wallets</span>
-              <CommandShortcut>⌘W</CommandShortcut>
-            </CommandItem>
-          </CommandGroup>
-          <CommandSeparator />
-          <CommandGroup heading="Settings">
-            <CommandItem>
-              <LayersIcon />
-              <span>Connectors</span>
-            </CommandItem>
-            <CommandItem>
-              <WebhookIcon />
-              <span>Webhooks</span>
-            </CommandItem>
-            <CommandItem>
-              <SettingsIcon />
-              <span>Settings</span>
-              <CommandShortcut>⌘S</CommandShortcut>
-            </CommandItem>
-          </CommandGroup>
-        </CommandList>
+        <Command>
+          <CommandInput placeholder="Search commands..." />
+          <CommandList>
+            <CommandEmpty>No results found.</CommandEmpty>
+            <CommandGroup heading="Navigation">
+              <CommandItem>
+                <BookOpenIcon />
+                <span>Ledgers</span>
+                <CommandShortcut>⌘L</CommandShortcut>
+              </CommandItem>
+              <CommandItem>
+                <CreditCardIcon />
+                <span>Payments</span>
+                <CommandShortcut>⌘P</CommandShortcut>
+              </CommandItem>
+              <CommandItem>
+                <WalletIcon />
+                <span>Wallets</span>
+                <CommandShortcut>⌘W</CommandShortcut>
+              </CommandItem>
+            </CommandGroup>
+            <CommandSeparator />
+            <CommandGroup heading="Settings">
+              <CommandItem>
+                <LayersIcon />
+                <span>Connectors</span>
+              </CommandItem>
+              <CommandItem>
+                <WebhookIcon />
+                <span>Webhooks</span>
+              </CommandItem>
+              <CommandItem>
+                <SettingsIcon />
+                <span>Settings</span>
+                <CommandShortcut>⌘S</CommandShortcut>
+              </CommandItem>
+            </CommandGroup>
+          </CommandList>
+        </Command>
       </CommandDialog>
     </>
   );

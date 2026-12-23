@@ -37,11 +37,11 @@ function CommandDialog({
   showCloseButton = true,
   ...props
 }: Omit<React.ComponentProps<typeof Dialog>, 'children'> & {
-  children?: React.ReactNode;
   title?: string;
   description?: string;
   className?: string;
   showCloseButton?: boolean;
+  children: React.ReactNode;
 }) {
   return (
     <Dialog {...props}>
@@ -56,9 +56,7 @@ function CommandDialog({
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
-        {/* No row restyling from out here: `CommandItem` owns a row's metrics,
-            so a list keeps the same shape in a dialog and in a popover. */}
-        <Command>{children}</Command>
+        {children}
       </DialogContent>
     </Dialog>
   );
@@ -103,12 +101,13 @@ function CommandList({
 }
 
 function CommandEmpty({
+  className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Empty>) {
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
-      className="py-6 text-center text-sm"
+      className={cn('py-6 text-center text-sm', className)}
       {...props}
     />
   );

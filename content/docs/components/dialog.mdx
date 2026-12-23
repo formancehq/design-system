@@ -50,7 +50,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@/components/ui/dialog'
+} from '@/components/ui/dialog';
 ```
 
 ```tsx
@@ -59,9 +59,7 @@ import {
   <DialogContent>
     <DialogHeader>
       <DialogTitle>Dialog Title</DialogTitle>
-      <DialogDescription>
-        Dialog description goes here.
-      </DialogDescription>
+      <DialogDescription>Dialog description goes here.</DialogDescription>
     </DialogHeader>
     <DialogFooter>
       <Button>Save</Button>
@@ -99,7 +97,13 @@ Use `full` for a large view, for example a graph or a long table. The dialog fil
 
 ### DialogContent
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `size` | `'sm' \| 'default' \| 'lg' \| 'xl' \| 'full'` | `'default'` | Sets the maximum width from the `sm` breakpoint: `sm` is `24rem`, `default` is `32rem`, `lg` is `42rem`, `xl` is `56rem`. `full` fills the viewport minus a `1rem` margin, in width and height. The value is also set on `data-size`. |
-| `showCloseButton` | `boolean` | `true` | Shows the close button in the top-right corner. |
+| Prop              | Type                                          | Default     | Description                                                                                                                                                                                                                           |
+| ----------------- | --------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `size`            | `'sm' \| 'default' \| 'lg' \| 'xl' \| 'full'` | `'default'` | Sets the maximum width from the `sm` breakpoint: `sm` is `24rem`, `default` is `32rem`, `lg` is `42rem`, `xl` is `56rem`. `full` fills the viewport minus a `1rem` margin, in width and height. The value is also set on `data-size`. |
+| `showCloseButton` | `boolean`                                     | `true`      | Shows the close button in the top-right corner.                                                                                                                                                                                       |
+
+### DialogFooter
+
+| Prop              | Type      | Default | Description                                        |
+| ----------------- | --------- | ------- | -------------------------------------------------- |
+| `showCloseButton` | `boolean` | `false` | Adds an outline `Close` button after the children. |

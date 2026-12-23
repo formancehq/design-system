@@ -22,15 +22,17 @@ function Separator({
   );
 }
 
-const SeparatorVertical = ({ className }: { className?: string }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    className={cn('text-foreground h-6 w-4', className)}
-    viewBox="0 0 18 24"
-    fill="none"
-  >
-    <path d="M13.88 3.549L4.12 20.451" stroke="currentColor" />
-  </svg>
-);
+function SeparatorVertical({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn('text-foreground h-6 w-4', className)}
+      viewBox="0 0 18 24"
+      fill="none"
+    >
+      <path d="M13.88 3.549L4.12 20.451" stroke="currentColor" />
+    </svg>
+  );
+}
 
 export { Separator, SeparatorVertical };

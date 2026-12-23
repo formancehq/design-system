@@ -3,44 +3,41 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 import { Separator } from '@/registry/default/ui/separator';
 
-export function DescriptionList({
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<'dl'>) {
+function DescriptionList({ className, ...props }: React.ComponentProps<'dl'>) {
   return (
     <dl
-      {...props}
+      data-slot="description-list"
       className={cn('grid grid-cols-1 sm:grid-cols-3', className)}
+      {...props}
     />
   );
 }
 
-export function DescriptionTerm({
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<'dt'>) {
+function DescriptionTerm({ className, ...props }: React.ComponentProps<'dt'>) {
   return (
     <dt
-      {...props}
+      data-slot="description-term"
       className={cn(
         'col-start-1 text-sm font-medium sm:pr-8 border-t border-border pt-4 first:border-none sm:border-t sm:py-4',
         className
       )}
+      {...props}
     />
   );
 }
 
-export function DescriptionTermDescription({
+function DescriptionTermDescription({
   className,
   ...props
-}: React.ComponentPropsWithoutRef<'p'>) {
+}: React.ComponentProps<'p'>) {
   return (
     <p
-      {...props}
+      data-slot="description-term-description"
       className={cn(
         'text-muted-foreground text-sm font-normal leading-normal',
         className
       )}
+      {...props}
     />
   );
 }
@@ -57,38 +54,58 @@ const descriptionDetailsVariants = cva(
   }
 );
 
-export function DescriptionDetails({
+function DescriptionDetails({
   className,
   font,
   ...props
-}: React.ComponentPropsWithoutRef<'dd'> &
+}: React.ComponentProps<'dd'> &
   VariantProps<typeof descriptionDetailsVariants>) {
   return (
     <dd
-      {...props}
+      data-slot="description-details"
       className={cn(descriptionDetailsVariants({ font }), className)}
+      {...props}
     />
   );
 }
 
-export function DescriptionRow({
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<'div'>) {
-  return <div {...props} className={cn('flex gap-6', className)} />;
-}
-
-export function DescriptionRowGroup({
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<'div'>) {
-  return <div {...props} className={cn('space-y-1', className)} />;
-}
-
-export function DescriptionRowSeparator() {
+function DescriptionRow({ className, ...props }: React.ComponentProps<'div'>) {
   return (
-    <div>
+    <div
+      data-slot="description-row"
+      className={cn('flex gap-6', className)}
+      {...props}
+    />
+  );
+}
+
+function DescriptionRowGroup({
+  className,
+  ...props
+}: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="description-row-group"
+      className={cn('space-y-1', className)}
+      {...props}
+    />
+  );
+}
+
+function DescriptionRowSeparator() {
+  return (
+    <div data-slot="description-row-separator">
       <Separator orientation="vertical" />
     </div>
   );
 }
+
+export {
+  DescriptionDetails,
+  DescriptionList,
+  DescriptionRow,
+  DescriptionRowGroup,
+  DescriptionRowSeparator,
+  DescriptionTerm,
+  DescriptionTermDescription,
+};

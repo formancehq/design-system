@@ -1,7 +1,7 @@
 'use client';
 
 import { Select as SelectPrimitive } from '@base-ui/react/select';
-import { cva, VariantProps } from 'class-variance-authority';
+import { cva, type VariantProps } from 'class-variance-authority';
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
 import * as React from 'react';
 
@@ -10,12 +10,24 @@ import { sectionLabelVariants } from '@/registry/default/ui/section-label';
 
 const Select = SelectPrimitive.Root;
 
-function SelectGroup({ ...props }: SelectPrimitive.Group.Props) {
-  return <SelectPrimitive.Group data-slot="select-group" {...props} />;
+function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
+  return (
+    <SelectPrimitive.Group
+      data-slot="select-group"
+      className={cn(className)}
+      {...props}
+    />
+  );
 }
 
-function SelectValue({ ...props }: SelectPrimitive.Value.Props) {
-  return <SelectPrimitive.Value data-slot="select-value" {...props} />;
+function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
+  return (
+    <SelectPrimitive.Value
+      data-slot="select-value"
+      className={cn(className)}
+      {...props}
+    />
+  );
 }
 
 const selectTriggerVariants = cva(
@@ -47,7 +59,14 @@ const selectTriggerSizeVariants = cva('py-2', {
   },
 });
 
-type SelectTriggerProps = SelectPrimitive.Trigger.Props &
+function SelectTrigger({
+  className,
+  size = 'md',
+  font,
+  children,
+  icon,
+  ...props
+}: SelectPrimitive.Trigger.Props &
   VariantProps<typeof selectTriggerVariants> &
   VariantProps<typeof selectTriggerSizeVariants> & {
     /**
@@ -58,16 +77,7 @@ type SelectTriggerProps = SelectPrimitive.Trigger.Props &
      * fragment typechecks but breaks at runtime.
      */
     icon?: React.ReactElement;
-  };
-
-function SelectTrigger({
-  className,
-  size = 'md',
-  font,
-  children,
-  icon,
-  ...props
-}: SelectTriggerProps) {
+  }) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
@@ -146,7 +156,7 @@ function SelectLabel({
 }
 
 const selectItemVariants = cva(
-  "data-highlighted:bg-accent data-highlighted:text-accent-foreground [&_svg:not([class*='text-'])]:text-muted-foreground relative flex w-full cursor-pointer items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+  "data-highlighted:bg-accent data-highlighted:text-accent-foreground [&_svg:not([class*='text-'])]:text-muted-foreground relative flex w-full cursor-pointer items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       font: {
@@ -169,14 +179,16 @@ function SelectItem({
       className={cn(selectItemVariants({ font }), className)}
       {...props}
     >
-      <span className="absolute right-2 flex size-3.5 items-center justify-center">
-        <SelectPrimitive.ItemIndicator>
-          <CheckIcon className="size-4" />
-        </SelectPrimitive.ItemIndicator>
-      </span>
-      <SelectPrimitive.ItemText render={<span />}>
+      <SelectPrimitive.ItemText className="flex items-center gap-2">
         {children}
       </SelectPrimitive.ItemText>
+      <SelectPrimitive.ItemIndicator
+        render={
+          <span className="pointer-events-none absolute right-2 flex size-3.5 items-center justify-center" />
+        }
+      >
+        <CheckIcon className="size-4" />
+      </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   );
 }
@@ -197,7 +209,7 @@ function SelectSeparator({
 function SelectScrollUpButton({
   className,
   ...props
-}: SelectPrimitive.ScrollUpArrow.Props) {
+}: React.ComponentProps<typeof SelectPrimitive.ScrollUpArrow>) {
   return (
     <SelectPrimitive.ScrollUpArrow
       data-slot="select-scroll-up-button"
@@ -215,7 +227,7 @@ function SelectScrollUpButton({
 function SelectScrollDownButton({
   className,
   ...props
-}: SelectPrimitive.ScrollDownArrow.Props) {
+}: React.ComponentProps<typeof SelectPrimitive.ScrollDownArrow>) {
   return (
     <SelectPrimitive.ScrollDownArrow
       data-slot="select-scroll-down-button"

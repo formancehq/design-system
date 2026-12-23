@@ -9,7 +9,7 @@ import { CommandMenu } from '@/components/command-menu';
 import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
 import { SideNavigation } from '@/components/side-navigation';
-import { SonnerToaster } from '@/registry/default/ui/sonner';
+import { Toaster } from '@/registry/default/ui/sonner';
 import { TooltipProvider } from '@/registry/default/ui/tooltip';
 
 const figtree = Figtree({
@@ -95,7 +95,7 @@ export default function RootLayout({
               </main>
               <Footer />
             </div>
-            <SonnerToaster />
+            <Toaster />
           </TooltipProvider>
         </ThemeProvider>
       </body>

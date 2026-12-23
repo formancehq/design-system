@@ -22,7 +22,6 @@ import { Skeleton } from '@/registry/default/ui/skeleton';
 import {
   Tooltip,
   TooltipContent,
-  TooltipProvider,
   TooltipTrigger,
 } from '@/registry/default/ui/tooltip';
 import { useIsMobile } from '@/hooks/use-mobile';
@@ -88,11 +87,13 @@ function SidebarProvider({
     [setOpenProp, open]
   );
 
-  const toggleSidebar = React.useCallback(
-    () =>
-      isMobile ? setOpenMobile((open) => !open) : setOpen((open) => !open),
-    [isMobile, setOpen, setOpenMobile]
-  );
+  const toggleSidebar = React.useCallback(() => {
+    if (isMobile) {
+      setOpenMobile((open) => !open);
+    } else {
+      setOpen((open) => !open);
+    }
+  }, [isMobile, setOpen, setOpenMobile]);
 
   React.useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -127,25 +128,23 @@ function SidebarProvider({
 
   return (
     <SidebarContext.Provider value={contextValue}>
-      <TooltipProvider delay={0}>
-        <div
-          data-slot="sidebar-wrapper"
-          style={
-            {
-              '--sidebar-width': SIDEBAR_WIDTH,
-              '--sidebar-width-icon': SIDEBAR_WIDTH_ICON,
-              ...style,
-            } as React.CSSProperties
-          }
-          className={cn(
-            'group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex min-h-svh w-full',
-            className
-          )}
-          {...props}
-        >
-          {children}
-        </div>
-      </TooltipProvider>
+      <div
+        data-slot="sidebar-wrapper"
+        style={
+          {
+            '--sidebar-width': SIDEBAR_WIDTH,
+            '--sidebar-width-icon': SIDEBAR_WIDTH_ICON,
+            ...style,
+          } as React.CSSProperties
+        }
+        className={cn(
+          'group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex min-h-svh w-full',
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </div>
     </SidebarContext.Provider>
   );
 }
@@ -156,6 +155,7 @@ function Sidebar({
   collapsible = 'offcanvas',
   className,
   children,
+  dir,
   ...props
 }: React.ComponentProps<'div'> & {
   side?: 'left' | 'right';
@@ -183,6 +183,7 @@ function Sidebar({
     return (
       <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
         <SheetContent
+          dir={dir}
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
@@ -556,7 +557,7 @@ function SidebarMenuButton({
 
   // `disabled` on a `TooltipTrigger` stops the tooltip only, so the button gets
   // it directly.
-  const button = useRender({
+  const comp = useRender({
     defaultTagName: 'button',
     props: mergeProps<'button'>(
       {
@@ -584,7 +585,7 @@ function SidebarMenuButton({
   });
 
   if (!tooltip) {
-    return button;
+    return comp;
   }
 
   if (typeof tooltip === 'string') {
@@ -595,7 +596,7 @@ function SidebarMenuButton({
 
   return (
     <Tooltip>
-      {button}
+      {comp}
       <TooltipContent
         side="right"
         align="center"

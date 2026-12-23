@@ -96,18 +96,17 @@ const buttonVariants = cva(
   }
 );
 
-export type TButtonProps = Omit<ButtonPrimitive.Props, 'className'> &
+export type TButtonProps = ButtonPrimitive.Props &
   VariantProps<typeof buttonVariants> & {
-    className?: string;
     loading?: boolean;
   };
 
 function Button({
   className,
-  variant,
-  size,
-  notClickable,
-  wrap,
+  variant = 'primary',
+  size = 'md',
+  notClickable = false,
+  wrap = false,
   loading = false,
   children,
   ...props
@@ -116,12 +115,7 @@ function Button({
     <ButtonPrimitive
       data-slot="button"
       className={cn(
-        buttonVariants({
-          variant,
-          size,
-          notClickable,
-          wrap,
-        }),
+        buttonVariants({ variant, size, notClickable, wrap }),
         className
       )}
       {...props}

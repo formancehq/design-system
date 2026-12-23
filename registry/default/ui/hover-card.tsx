@@ -16,10 +16,10 @@ function HoverCardTrigger({ ...props }: PreviewCardPrimitive.Trigger.Props) {
 
 function HoverCardContent({
   className,
-  align = 'center',
-  alignOffset = 0,
   side = 'bottom',
   sideOffset = 4,
+  align = 'center',
+  alignOffset = 0,
   ...props
 }: PreviewCardPrimitive.Popup.Props &
   Pick<

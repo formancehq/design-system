@@ -9,7 +9,7 @@ export function TypographyH1({
   className,
   children,
   ...props
-}: React.ComponentPropsWithoutRef<'h1'>) {
+}: React.ComponentProps<'h1'>) {
   return (
     <h1 className={cn(h1Variants({ className }))} {...props}>
       {children}
@@ -25,7 +25,7 @@ export function TypographyH2({
   className,
   children,
   ...props
-}: React.ComponentPropsWithoutRef<'h2'>) {
+}: React.ComponentProps<'h2'>) {
   return (
     <h2 className={cn(h2Variants({ className }))} {...props}>
       {children}
@@ -41,7 +41,7 @@ export function TypographyH3({
   className,
   children,
   ...props
-}: React.ComponentPropsWithoutRef<'h3'>) {
+}: React.ComponentProps<'h3'>) {
   return (
     <h3 className={cn(h3Variants({ className }))} {...props}>
       {children}
@@ -55,7 +55,7 @@ export function TypographyH4({
   className,
   children,
   ...props
-}: React.ComponentPropsWithoutRef<'h4'>) {
+}: React.ComponentProps<'h4'>) {
   return (
     <h4 className={cn(h4Variants({ className }))} {...props}>
       {children}
@@ -69,7 +69,7 @@ export function TypographyH5({
   className,
   children,
   ...props
-}: React.ComponentPropsWithoutRef<'h5'>) {
+}: React.ComponentProps<'h5'>) {
   return (
     <h5 className={cn(h5Variants({ className }))} {...props}>
       {children}
@@ -80,7 +80,7 @@ export function TypographyP({
   className,
   children,
   ...props
-}: React.ComponentPropsWithoutRef<'p'>) {
+}: React.ComponentProps<'p'>) {
   return (
     <p className={cn('text-muted-foreground', className)} {...props}>
       {children}
@@ -92,7 +92,7 @@ export function TypographyBlockquote({
   className,
   children,
   ...props
-}: React.ComponentPropsWithoutRef<'blockquote'>) {
+}: React.ComponentProps<'blockquote'>) {
   return (
     <blockquote
       className={cn('mt-6 border-l-2 pl-6 italic', className)}
@@ -107,7 +107,7 @@ export const TypographyListItem = ({
   className,
   children,
   ...props
-}: React.ComponentPropsWithoutRef<'li'>) => (
+}: React.ComponentProps<'li'>) => (
   <li className={cn('', className)} {...props}>
     {children}
   </li>
@@ -117,7 +117,7 @@ export function TypographyList({
   className,
   children,
   ...props
-}: React.ComponentPropsWithoutRef<'ul'>) {
+}: React.ComponentProps<'ul'>) {
   return (
     <ul className={cn('my-6 ml-6 list-disc [&>li]:mt-2', className)} {...props}>
       {children}
@@ -129,7 +129,7 @@ export function TypographyInlineCode({
   className,
   children,
   ...props
-}: React.ComponentPropsWithoutRef<'code'>) {
+}: React.ComponentProps<'code'>) {
   return (
     <code
       className={cn(
@@ -147,7 +147,7 @@ export function TypographyLead({
   className,
   children,
   ...props
-}: React.ComponentPropsWithoutRef<'p'>) {
+}: React.ComponentProps<'p'>) {
   return (
     <p className={cn('text-xl text-muted-foreground', className)} {...props}>
       {children}
@@ -159,7 +159,7 @@ export function TypographyLarge({
   className,
   children,
   ...props
-}: React.ComponentPropsWithoutRef<'div'>) {
+}: React.ComponentProps<'div'>) {
   return (
     <div className={cn('text-lg', className)} {...props}>
       {children}
@@ -171,7 +171,7 @@ export function TypographySmall({
   className,
   children,
   ...props
-}: React.ComponentPropsWithoutRef<'small'>) {
+}: React.ComponentProps<'small'>) {
   return (
     <small className={cn('text-sm', className)} {...props}>
       {children}

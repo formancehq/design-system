@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import type { ComponentProps } from 'react';
+import * as React from 'react';
 
 import { cn } from '@/lib/utils';
 
@@ -19,25 +19,29 @@ const statusDotVariants = cva('inline-block size-2.5 shrink-0 rounded-full', {
   },
 });
 
-export type TStatusDotProps = ComponentProps<'span'> &
+export type TStatusDotProps = React.ComponentProps<'span'> &
   VariantProps<typeof statusDotVariants>;
 
-export const StatusDot = ({
+function StatusDot({
   className,
   variant = 'zinc',
   children,
   ...props
-}: TStatusDotProps) => (
-  <span
-    data-slot="status-dot"
-    data-variant={variant}
-    className={cn(
-      'inline-flex items-center gap-2 text-sm leading-4',
-      className
-    )}
-    {...props}
-  >
-    <span aria-hidden className={statusDotVariants({ variant })} />
-    {children && <span className="first-letter:uppercase">{children}</span>}
-  </span>
-);
+}: TStatusDotProps) {
+  return (
+    <span
+      data-slot="status-dot"
+      data-variant={variant}
+      className={cn(
+        'inline-flex items-center gap-2 text-sm leading-4',
+        className
+      )}
+      {...props}
+    >
+      <span aria-hidden className={statusDotVariants({ variant })} />
+      {children && <span className="first-letter:uppercase">{children}</span>}
+    </span>
+  );
+}
+
+export { StatusDot };

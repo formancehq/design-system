@@ -1,7 +1,7 @@
 'use client';
 
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
-import { cva, VariantProps } from 'class-variance-authority';
+import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '@/lib/utils';
@@ -10,7 +10,7 @@ function Popover({ ...props }: PopoverPrimitive.Root.Props) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />;
 }
 
-export const popoverTriggerVariants = cva('flex items-center justify-between', {
+const popoverTriggerVariants = cva('flex items-center justify-between', {
   variants: {
     size: {
       sm: 'h-7',
@@ -23,14 +23,16 @@ export const popoverTriggerVariants = cva('flex items-center justify-between', {
   },
 });
 
-export type PopoverTriggerProps = PopoverPrimitive.Trigger.Props &
-  VariantProps<typeof popoverTriggerVariants>;
-
 /**
  * With `render`, the classes of this trigger win over the classes of the
  * rendered element. Put your layout classes here, not on that element.
  */
-function PopoverTrigger({ className, size, ...props }: PopoverTriggerProps) {
+function PopoverTrigger({
+  className,
+  size = 'md',
+  ...props
+}: PopoverPrimitive.Trigger.Props &
+  VariantProps<typeof popoverTriggerVariants>) {
   return (
     <PopoverPrimitive.Trigger
       data-slot="popover-trigger"
@@ -40,7 +42,7 @@ function PopoverTrigger({ className, size, ...props }: PopoverTriggerProps) {
   );
 }
 
-export const popoverContentVariants = cva(
+const popoverContentVariants = cva(
   'z-50 w-72 border border-border bg-popover text-popover-foreground shadow-md outline-none data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
   {
     variants: {
@@ -61,24 +63,22 @@ export const popoverContentVariants = cva(
   }
 );
 
-type PopoverContentProps = PopoverPrimitive.Popup.Props &
-  Pick<
-    PopoverPrimitive.Positioner.Props,
-    'align' | 'alignOffset' | 'anchor' | 'side' | 'sideOffset'
-  > &
-  VariantProps<typeof popoverContentVariants>;
-
 function PopoverContent({
   className,
-  size,
-  padding,
+  size = 'md',
+  padding = 'default',
   align = 'center',
   alignOffset = 0,
   anchor,
   side = 'bottom',
   sideOffset = 4,
   ...props
-}: PopoverContentProps) {
+}: PopoverPrimitive.Popup.Props &
+  Pick<
+    PopoverPrimitive.Positioner.Props,
+    'align' | 'alignOffset' | 'anchor' | 'side' | 'sideOffset'
+  > &
+  VariantProps<typeof popoverContentVariants>) {
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Positioner

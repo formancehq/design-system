@@ -107,7 +107,7 @@ function DrawerContent({
     swipeDirection === 'down' || swipeDirection === 'up' ? 'y' : 'x';
 
   return (
-    <DrawerPortal>
+    <DrawerPortal data-slot="drawer-portal">
       {modal === true && (
         <DrawerOverlay data-snap-points={hasSnapPoints ? '' : undefined} />
       )}

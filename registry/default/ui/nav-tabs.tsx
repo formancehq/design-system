@@ -2,13 +2,14 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Loader2 } from 'lucide-react';
+
 import { cn } from '@/lib/utils';
 import { tabsListVariants } from '@/registry/default/ui/tabs';
 
 export type NavTabsProps = useRender.ComponentProps<'nav'>;
 
-const NavTabs = ({ className, render, ...props }: NavTabsProps) =>
-  useRender({
+function NavTabs({ className, render, ...props }: NavTabsProps) {
+  return useRender({
     defaultTagName: 'nav',
     props: mergeProps<'nav'>(
       {
@@ -23,10 +24,11 @@ const NavTabs = ({ className, render, ...props }: NavTabsProps) =>
     ),
     render,
     state: {
+      slot: 'nav-tabs',
       variant: 'line',
     },
   });
-NavTabs.displayName = 'NavTabs';
+}
 
 const navTabVariants = cva(
   'group/navLink relative duration-200 text-sm font-medium pt-4 pb-3 border-b-2 border-transparent transition-all text-foreground cursor-pointer font-mono uppercase',
@@ -50,15 +52,15 @@ export type NavTabProps = useRender.ComponentProps<'button'> &
     isPending?: boolean;
   };
 
-const NavTab = ({
+function NavTab({
   className,
   variant,
   render,
   isPending,
   children,
   ...props
-}: NavTabProps) =>
-  useRender({
+}: NavTabProps) {
+  return useRender({
     defaultTagName: 'button',
     props: mergeProps<'button'>(
       {
@@ -80,7 +82,10 @@ const NavTab = ({
       props
     ),
     render,
+    state: {
+      slot: 'nav-tab',
+    },
   });
-NavTab.displayName = 'NavTab';
+}
 
 export { NavTab, NavTabs };
