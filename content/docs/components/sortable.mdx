@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/sortable
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install @dnd-kit/core @dnd-kit/sortable @dnd-kit/modifiers @dnd-kit/utilities
+npm install @base-ui/react @dnd-kit/core @dnd-kit/sortable @dnd-kit/modifiers @dnd-kit/utilities
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -60,9 +60,7 @@ import {
   <SortableContent>
     {items.map((item) => (
       <SortableItem key={item.id} value={item.id}>
-        <SortableItemHandle asChild>
-          <button>Drag</button>
-        </SortableItemHandle>
+        <SortableItemHandle>Drag</SortableItemHandle>
         {item.label}
       </SortableItem>
     ))}

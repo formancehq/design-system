@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/section-label
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install class-variance-authority radix-ui
+npm install class-variance-authority @base-ui/react
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -46,14 +46,12 @@ import { SectionLabel } from '@/components/ui/section-label';
 ```
 
 ```tsx
-<SectionLabel asChild>
-  <h3>Getting Started</h3>
-</SectionLabel>
+<SectionLabel render={<h3 />}>Getting Started</SectionLabel>
 ```
 
 `SectionLabel` is the heading over a group of items: a filter panel section, a
 detail panel section, a list of links. It is sans, uppercase, `text-xs` and
-muted. Use `asChild` to give it the heading level of the page.
+muted. Use `render` to give it the heading level of the page.
 
 It has no padding. The container sets it, so the label aligns with the text of
 its items.

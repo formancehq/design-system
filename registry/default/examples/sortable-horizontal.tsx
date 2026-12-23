@@ -34,14 +34,16 @@ export default function SortableHorizontal() {
             value={tag.id}
             className="flex items-center gap-1.5 rounded-full border bg-background px-3 py-1"
           >
-            <SortableItemHandle asChild>
-              <button
-                type="button"
-                className="shrink-0 text-muted-foreground hover:text-foreground"
-              >
-                <GripVertical className="size-3" />
-                <span className="sr-only">Drag to reorder</span>
-              </button>
+            <SortableItemHandle
+              render={
+                <button
+                  type="button"
+                  className="shrink-0 text-muted-foreground hover:text-foreground"
+                />
+              }
+            >
+              <GripVertical className="size-3" />
+              <span className="sr-only">Drag to reorder</span>
             </SortableItemHandle>
             <span className="font-mono text-sm">{tag.label}</span>
           </SortableItem>

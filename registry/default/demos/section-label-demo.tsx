@@ -10,8 +10,8 @@ export default function SectionLabelDemo() {
     <nav className="flex w-56 flex-col gap-3">
       {SECTIONS.map((section) => (
         <section key={section.label} className="flex flex-col gap-1">
-          <SectionLabel asChild className="px-2">
-            <h3>{section.label}</h3>
+          <SectionLabel render={<h3 />} className="px-2">
+            {section.label}
           </SectionLabel>
           <ul className="flex flex-col text-sm">
             {section.items.map((item) => (

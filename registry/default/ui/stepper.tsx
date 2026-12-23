@@ -1,11 +1,9 @@
 'use client';
 
-import type { PossibleRef } from '@/lib/compose-refs';
-import { useComposedRefs } from '@/lib/compose-refs';
+import { useRender } from '@base-ui/react/use-render';
 import { cn } from '@/lib/utils';
 import { Spinner } from '@/registry/default/ui/spinner';
 import { Check, Pause, X } from 'lucide-react';
-import { Slot as SlotPrimitive } from 'radix-ui';
 import * as React from 'react';
 
 const ROOT_NAME = 'Stepper';
@@ -55,7 +53,7 @@ function getDirectionAwareKey(key: string, dir?: Direction) {
       : key;
 }
 
-type TriggerElement = React.ComponentRef<typeof StepperTrigger>;
+type TriggerElement = HTMLButtonElement;
 
 function getFocusIntent(
   event: React.KeyboardEvent<TriggerElement>,
@@ -104,13 +102,9 @@ type ActivationMode = 'automatic' | 'manual';
 type TStepperStatus = 'running' | 'failed' | 'paused';
 type DataState = 'inactive' | 'active' | 'completed' | TStepperStatus;
 
-interface DivProps extends React.ComponentProps<'div'> {
-  asChild?: boolean;
-}
+type DivProps = useRender.ComponentProps<'div'>;
 
-interface ButtonProps extends React.ComponentProps<'button'> {
-  asChild?: boolean;
-}
+type ButtonProps = useRender.ComponentProps<'button'>;
 
 function getNavigationDirection(
   steps: Map<string, StepState>,
@@ -401,7 +395,7 @@ function StepperRoot(props: StepperRootProps) {
     dir: dirProp,
     orientation = 'horizontal',
     activationMode = 'automatic',
-    asChild,
+    render,
     disabled = false,
     nonInteractive = false,
     loop = false,
@@ -462,24 +456,28 @@ function StepperRoot(props: StepperRootProps) {
     [rootId, dir, orientation, activationMode, disabled, nonInteractive, loop]
   );
 
-  const RootPrimitive = asChild ? SlotPrimitive.Slot : 'div';
+  const root = useRender({
+    defaultTagName: 'div',
+    props: {
+      id: rootId,
+      'data-disabled': disabled ? '' : undefined,
+      'data-orientation': orientation,
+      'data-slot': 'stepper',
+      dir,
+      ...rootProps,
+      className: cn(
+        'flex gap-6',
+        orientation === 'horizontal' ? 'w-full flex-col' : 'flex-row',
+        className
+      ),
+    },
+    render,
+  });
 
   return (
     <StoreContext.Provider value={store}>
       <StepperContext.Provider value={contextValue}>
-        <RootPrimitive
-          id={rootId}
-          data-disabled={disabled ? '' : undefined}
-          data-orientation={orientation}
-          data-slot="stepper"
-          dir={dir}
-          {...rootProps}
-          className={cn(
-            'flex gap-6',
-            orientation === 'horizontal' ? 'w-full flex-col' : 'flex-row',
-            className
-          )}
-        />
+        {root}
       </StepperContext.Provider>
     </StoreContext.Provider>
   );
@@ -507,14 +505,10 @@ function useFocusContext(consumerName: string) {
   return context;
 }
 
-type ListElement = React.ComponentRef<typeof StepperList>;
+type ListElement = HTMLDivElement;
 
-interface StepperListProps extends DivProps {
-  asChild?: boolean;
-}
-
-function StepperList(props: StepperListProps) {
-  const { className, children, asChild, ref, ...listProps } = props;
+function StepperList(props: DivProps) {
+  const { className, render, ...listProps } = props;
 
   const context = useStepperContext(LIST_NAME);
   const orientation = context.orientation;
@@ -525,8 +519,6 @@ function StepperList(props: StepperListProps) {
   const [focusableItemCount, setFocusableItemCount] = React.useState(0);
   const isClickFocusRef = React.useRef(false);
   const itemsRef = React.useRef<Map<string, ItemData>>(new Map());
-  const listRef = React.useRef<HTMLElement>(null);
-  const composedRef = useComposedRefs(ref as PossibleRef<HTMLElement>, listRef);
 
   const onItemFocus = React.useCallback((tabStopId: string) => {
     setTabStopId(tabStopId);
@@ -651,32 +643,33 @@ function StepperList(props: StepperListProps) {
     ]
   );
 
-  const ListPrimitive = asChild ? SlotPrimitive.Slot : 'div';
+  const list = useRender({
+    defaultTagName: 'div',
+    props: {
+      role: 'tablist',
+      'aria-orientation': orientation,
+      'data-orientation': orientation,
+      'data-slot': 'stepper-list',
+      dir: context.dir,
+      tabIndex: isTabbingBackOut || focusableItemCount === 0 ? -1 : 0,
+      ...listProps,
+      className: cn(
+        'flex outline-none',
+        orientation === 'horizontal'
+          ? 'flex-row items-center'
+          : 'flex-col items-start',
+        className
+      ),
+      onBlur,
+      onFocus,
+      onMouseDown,
+    },
+    render,
+  });
 
   return (
     <FocusContext.Provider value={focusContextValue}>
-      <ListPrimitive
-        role="tablist"
-        aria-orientation={orientation}
-        data-orientation={orientation}
-        data-slot="stepper-list"
-        dir={context.dir}
-        tabIndex={isTabbingBackOut || focusableItemCount === 0 ? -1 : 0}
-        {...listProps}
-        ref={composedRef}
-        className={cn(
-          'flex outline-none',
-          orientation === 'horizontal'
-            ? 'flex-row items-center'
-            : 'flex-col items-start',
-          className
-        )}
-        onBlur={onBlur}
-        onFocus={onFocus}
-        onMouseDown={onMouseDown}
-      >
-        {children}
-      </ListPrimitive>
+      {list}
     </FocusContext.Provider>
   );
 }
@@ -713,10 +706,8 @@ function StepperItem(props: StepperItemProps) {
     completed = false,
     disabled = false,
     status,
-    asChild,
+    render,
     className,
-    children,
-    ref,
     ...itemProps
   } = props;
 
@@ -750,32 +741,33 @@ function StepperItem(props: StepperItemProps) {
     [itemValue, stepState, status]
   );
 
-  const ItemPrimitive = asChild ? SlotPrimitive.Slot : 'div';
+  const item = useRender({
+    defaultTagName: 'div',
+    props: {
+      'data-disabled': stepState?.disabled ? '' : undefined,
+      'data-orientation': orientation,
+      'data-state': dataState,
+      'data-slot': 'stepper-item',
+      dir: context.dir,
+      ...itemProps,
+      className: cn(
+        'relative flex not-last:flex-1 items-center',
+        orientation === 'horizontal' ? 'flex-row' : 'flex-col',
+        className
+      ),
+    },
+    render,
+  });
 
   return (
     <StepperItemContext.Provider value={itemContextValue}>
-      <ItemPrimitive
-        data-disabled={stepState?.disabled ? '' : undefined}
-        data-orientation={orientation}
-        data-state={dataState}
-        data-slot="stepper-item"
-        dir={context.dir}
-        {...itemProps}
-        ref={ref}
-        className={cn(
-          'relative flex not-last:flex-1 items-center',
-          orientation === 'horizontal' ? 'flex-row' : 'flex-col',
-          className
-        )}
-      >
-        {children}
-      </ItemPrimitive>
+      {item}
     </StepperItemContext.Provider>
   );
 }
 
 function StepperTrigger(props: ButtonProps) {
-  const { asChild, className, ref, ...triggerProps } = props;
+  const { render, className, ref, ...triggerProps } = props;
 
   const context = useStepperContext(TRIGGER_NAME);
   const itemContext = useStepperItemContext(TRIGGER_NAME);
@@ -813,10 +805,6 @@ function StepperTrigger(props: ButtonProps) {
 
   const [triggerElement, setTriggerElement] =
     React.useState<TriggerElement | null>(null);
-  const composedRef = useComposedRefs(
-    ref as PossibleRef<TriggerElement>,
-    setTriggerElement
-  );
   const isArrowKeyPressedRef = React.useRef(false);
   const isMouseClickRef = React.useRef(false);
 
@@ -1040,37 +1028,37 @@ function StepperTrigger(props: ButtonProps) {
     [focusContext, triggerId, isDisabled, triggerProps.onMouseDown]
   );
 
-  const TriggerPrimitive = asChild ? SlotPrimitive.Slot : 'button';
-
-  return (
-    <TriggerPrimitive
-      id={triggerId}
-      role="tab"
-      type="button"
-      aria-controls={contentId}
-      aria-current={isActive ? 'step' : undefined}
-      aria-describedby={`${titleId} ${descriptionId}`}
-      aria-posinset={stepPosition}
-      aria-selected={isActive}
-      aria-setsize={stepCount}
-      data-disabled={isDisabled ? '' : undefined}
-      data-state={dataState}
-      data-slot="stepper-trigger"
-      disabled={isDisabled}
-      tabIndex={isTabStop ? 0 : -1}
-      {...triggerProps}
-      ref={composedRef}
-      className={cn(
+  return useRender({
+    defaultTagName: 'button',
+    ref: [ref ?? null, setTriggerElement],
+    props: {
+      id: triggerId,
+      role: 'tab',
+      type: 'button',
+      'aria-controls': contentId,
+      'aria-current': isActive ? 'step' : undefined,
+      'aria-describedby': `${titleId} ${descriptionId}`,
+      'aria-posinset': stepPosition,
+      'aria-selected': isActive,
+      'aria-setsize': stepCount,
+      'data-disabled': isDisabled ? '' : undefined,
+      'data-state': dataState,
+      'data-slot': 'stepper-trigger',
+      disabled: isDisabled,
+      tabIndex: isTabStop ? 0 : -1,
+      ...triggerProps,
+      className: cn(
         "inline-flex items-center justify-center gap-3 rounded-md text-left outline-none transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         'not-has-[[data-slot=description]]:rounded-full not-has-[[data-slot=title]]:rounded-full',
         className
-      )}
-      onClick={onClick}
-      onFocus={onFocus}
-      onKeyDown={onKeyDown}
-      onMouseDown={onMouseDown}
-    />
-  );
+      ),
+      onClick,
+      onFocus,
+      onKeyDown,
+      onMouseDown,
+    },
+    render,
+  });
 }
 
 interface StepperIndicatorProps extends Omit<DivProps, 'children'> {
@@ -1085,7 +1073,7 @@ const INDICATOR_ICONS: Partial<Record<DataState, React.ReactNode>> = {
 };
 
 function StepperIndicator(props: StepperIndicatorProps) {
-  const { className, children, asChild, ref, ...indicatorProps } = props;
+  const { className, children, render, ...indicatorProps } = props;
   const context = useStepperContext(INDICATOR_NAME);
   const itemContext = useStepperItemContext(INDICATOR_NAME);
   const value = useStore((state) => state.value);
@@ -1103,27 +1091,26 @@ function StepperIndicator(props: StepperIndicatorProps) {
     steps
   );
 
-  const IndicatorPrimitive = asChild ? SlotPrimitive.Slot : 'div';
-
-  return (
-    <IndicatorPrimitive
-      data-state={dataState}
-      data-slot="stepper-indicator"
-      dir={context.dir}
-      {...indicatorProps}
-      ref={ref}
-      className={cn(
+  return useRender({
+    defaultTagName: 'div',
+    props: {
+      'data-state': dataState,
+      'data-slot': 'stepper-indicator',
+      dir: context.dir,
+      ...indicatorProps,
+      className: cn(
         'flex size-7 shrink-0 items-center justify-center rounded-full border-2 border-muted bg-background font-medium text-muted-foreground text-sm transition-colors data-[state=active]:border-primary data-[state=completed]:border-primary data-[state=running]:border-primary data-[state=failed]:border-destructive-foreground data-[state=paused]:border-muted-foreground/50 data-[state=active]:bg-primary data-[state=completed]:bg-primary data-[state=failed]:bg-destructive data-[state=active]:text-primary-foreground data-[state=completed]:text-primary-foreground data-[state=running]:text-foreground data-[state=failed]:text-destructive-foreground',
         className
-      )}
-    >
-      {typeof children === 'function'
-        ? children(dataState)
-        : children
-          ? children
-          : (INDICATOR_ICONS[dataState] ?? stepPosition)}
-    </IndicatorPrimitive>
-  );
+      ),
+      children:
+        typeof children === 'function'
+          ? children(dataState)
+          : children
+            ? children
+            : (INDICATOR_ICONS[dataState] ?? stepPosition),
+    },
+    render,
+  });
 }
 
 interface StepperSeparatorProps extends DivProps {
@@ -1131,13 +1118,7 @@ interface StepperSeparatorProps extends DivProps {
 }
 
 function StepperSeparator(props: StepperSeparatorProps) {
-  const {
-    className,
-    asChild,
-    forceMount = false,
-    ref,
-    ...separatorProps
-  } = props;
+  const { className, render, forceMount = false, ...separatorProps } = props;
 
   const context = useStepperContext(SEPARATOR_NAME);
   const itemContext = useStepperItemContext(SEPARATOR_NAME);
@@ -1149,10 +1130,6 @@ function StepperSeparator(props: StepperSeparatorProps) {
 
   const isLastStep = stepIndex === steps.size - 1;
 
-  if (isLastStep && !forceMount) {
-    return null;
-  }
-
   const dataState = getDataState(
     value,
     itemContext.value,
@@ -1162,77 +1139,67 @@ function StepperSeparator(props: StepperSeparatorProps) {
     'separator'
   );
 
-  const SeparatorPrimitive = asChild ? SlotPrimitive.Slot : 'div';
-
-  return (
-    <SeparatorPrimitive
-      role="separator"
-      aria-hidden="true"
-      aria-orientation={orientation}
-      data-orientation={orientation}
-      data-state={dataState}
-      data-slot="stepper-separator"
-      dir={context.dir}
-      {...separatorProps}
-      ref={ref}
-      className={cn(
+  return useRender({
+    defaultTagName: 'div',
+    enabled: !isLastStep || forceMount,
+    props: {
+      role: 'separator',
+      'aria-hidden': 'true',
+      'aria-orientation': orientation,
+      'data-orientation': orientation,
+      'data-state': dataState,
+      'data-slot': 'stepper-separator',
+      dir: context.dir,
+      ...separatorProps,
+      className: cn(
         'bg-border transition-colors data-[state=active]:bg-primary data-[state=completed]:bg-primary',
         orientation === 'horizontal' ? 'h-px flex-1' : 'h-10 w-px',
         className
-      )}
-    />
-  );
+      ),
+    },
+    render,
+  });
 }
 
-interface StepperTitleProps extends React.ComponentProps<'span'> {
-  asChild?: boolean;
-}
-
-function StepperTitle(props: StepperTitleProps) {
-  const { className, asChild, ref, ...titleProps } = props;
+function StepperTitle(props: useRender.ComponentProps<'span'>) {
+  const { className, render, ...titleProps } = props;
 
   const context = useStepperContext(TITLE_NAME);
   const itemContext = useStepperItemContext(TITLE_NAME);
 
   const titleId = getId(context.id, 'title', itemContext.value);
 
-  const TitlePrimitive = asChild ? SlotPrimitive.Slot : 'span';
-
-  return (
-    <TitlePrimitive
-      id={titleId}
-      data-slot="title"
-      dir={context.dir}
-      {...titleProps}
-      ref={ref}
-      className={cn('font-medium text-sm', className)}
-    />
-  );
+  return useRender({
+    defaultTagName: 'span',
+    props: {
+      id: titleId,
+      'data-slot': 'title',
+      dir: context.dir,
+      ...titleProps,
+      className: cn('font-medium text-sm', className),
+    },
+    render,
+  });
 }
 
-interface StepperDescriptionProps extends React.ComponentProps<'span'> {
-  asChild?: boolean;
-}
-
-function StepperDescription(props: StepperDescriptionProps) {
-  const { className, asChild, ref, ...descriptionProps } = props;
+function StepperDescription(props: useRender.ComponentProps<'span'>) {
+  const { className, render, ...descriptionProps } = props;
   const context = useStepperContext(DESCRIPTION_NAME);
   const itemContext = useStepperItemContext(DESCRIPTION_NAME);
 
   const descriptionId = getId(context.id, 'description', itemContext.value);
 
-  const DescriptionPrimitive = asChild ? SlotPrimitive.Slot : 'span';
-
-  return (
-    <DescriptionPrimitive
-      id={descriptionId}
-      data-slot="description"
-      dir={context.dir}
-      {...descriptionProps}
-      ref={ref}
-      className={cn('text-muted-foreground text-xs', className)}
-    />
-  );
+  return useRender({
+    defaultTagName: 'span',
+    props: {
+      id: descriptionId,
+      'data-slot': 'description',
+      dir: context.dir,
+      ...descriptionProps,
+      className: cn('text-muted-foreground text-xs', className),
+    },
+    render,
+  });
 }
 
 interface StepperContentProps extends DivProps {
@@ -1243,9 +1210,8 @@ interface StepperContentProps extends DivProps {
 function StepperContent(props: StepperContentProps) {
   const {
     value: valueProp,
-    asChild,
+    render,
     forceMount = false,
-    ref,
     className,
     ...contentProps
   } = props;
@@ -1256,26 +1222,24 @@ function StepperContent(props: StepperContentProps) {
   const contentId = getId(context.id, 'content', valueProp);
   const triggerId = getId(context.id, 'trigger', valueProp);
 
-  if (valueProp !== value && !forceMount) return null;
-
-  const ContentPrimitive = asChild ? SlotPrimitive.Slot : 'div';
-
-  return (
-    <ContentPrimitive
-      id={contentId}
-      role="tabpanel"
-      aria-labelledby={triggerId}
-      data-slot="stepper-content"
-      dir={context.dir}
-      {...contentProps}
-      ref={ref}
-      className={cn('flex-1 outline-none', className)}
-    />
-  );
+  return useRender({
+    defaultTagName: 'div',
+    enabled: valueProp === value || forceMount,
+    props: {
+      id: contentId,
+      role: 'tabpanel',
+      'aria-labelledby': triggerId,
+      'data-slot': 'stepper-content',
+      dir: context.dir,
+      ...contentProps,
+      className: cn('flex-1 outline-none', className),
+    },
+    render,
+  });
 }
 
 function StepperPrevTrigger(props: ButtonProps) {
-  const { asChild, disabled, ...prevTriggerProps } = props;
+  const { render, disabled, ...prevTriggerProps } = props;
 
   const store = useStoreContext(PREV_TRIGGER_NAME);
   const value = useStore((state) => state.value);
@@ -1300,21 +1264,21 @@ function StepperPrevTrigger(props: ButtonProps) {
     [prevTriggerProps.onClick, isDisabled, currentIndex, stepKeys, store]
   );
 
-  const PrevTriggerPrimitive = asChild ? SlotPrimitive.Slot : 'button';
-
-  return (
-    <PrevTriggerPrimitive
-      type="button"
-      data-slot="stepper-prev-trigger"
-      disabled={isDisabled}
-      {...prevTriggerProps}
-      onClick={onClick}
-    />
-  );
+  return useRender({
+    defaultTagName: 'button',
+    props: {
+      type: 'button',
+      'data-slot': 'stepper-prev-trigger',
+      disabled: isDisabled,
+      ...prevTriggerProps,
+      onClick,
+    },
+    render,
+  });
 }
 
 function StepperNextTrigger(props: ButtonProps) {
-  const { asChild, disabled, ...nextTriggerProps } = props;
+  const { render, disabled, ...nextTriggerProps } = props;
 
   const store = useStoreContext(NEXT_TRIGGER_NAME);
   const value = useStore((state) => state.value);
@@ -1339,17 +1303,17 @@ function StepperNextTrigger(props: ButtonProps) {
     [nextTriggerProps.onClick, isDisabled, currentIndex, stepKeys, store]
   );
 
-  const NextTriggerPrimitive = asChild ? SlotPrimitive.Slot : 'button';
-
-  return (
-    <NextTriggerPrimitive
-      type="button"
-      data-slot="stepper-next-trigger"
-      disabled={isDisabled}
-      {...nextTriggerProps}
-      onClick={onClick}
-    />
-  );
+  return useRender({
+    defaultTagName: 'button',
+    props: {
+      type: 'button',
+      'data-slot': 'stepper-next-trigger',
+      disabled: isDisabled,
+      ...nextTriggerProps,
+      onClick,
+    },
+    render,
+  });
 }
 
 export {

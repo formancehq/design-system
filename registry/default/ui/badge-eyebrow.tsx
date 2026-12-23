@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils';
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { Slot as SlotPrimitive } from 'radix-ui';
-import * as React from 'react';
 
 const badgeEyebrowVariants = cva(
   'pointer-events-none inline-flex w-fit shrink-0 items-center justify-center gap-px rounded-[2px] border border-solid px-1.5 py-0.5 font-mono whitespace-nowrap uppercase',
@@ -73,9 +73,8 @@ const decoratorColorMap: Partial<
   slate: 'text-emerald-600',
 };
 
-type TBadgeEyebrowProps = React.ComponentProps<'span'> &
+type TBadgeEyebrowProps = useRender.ComponentProps<'span'> &
   VariantProps<typeof badgeEyebrowVariants> & {
-    asChild?: boolean;
     prefix?: string;
     suffix?: string;
     showPrefix?: boolean;
@@ -85,7 +84,7 @@ type TBadgeEyebrowProps = React.ComponentProps<'span'> &
 function BadgeEyebrow({
   className,
   variant = 'emerald',
-  asChild = false,
+  render,
   prefix = '_',
   suffix = '/',
   showPrefix = true,
@@ -93,28 +92,38 @@ function BadgeEyebrow({
   children,
   ...props
 }: TBadgeEyebrowProps) {
-  const Comp = asChild ? SlotPrimitive.Slot : 'span';
   const decoratorClass = decoratorColorMap[variant ?? 'emerald'];
 
-  return (
-    <Comp
-      data-slot="badge-eyebrow"
-      className={cn(badgeEyebrowVariants({ variant }), className)}
-      {...props}
-    >
-      {showPrefix && (
-        <span className={cn('text-xs tracking-none', decoratorClass)}>
-          {prefix}
-        </span>
-      )}
-      <span className="text-sm font-medium tracking-wide">{children}</span>
-      {showSuffix && (
-        <span className={cn('text-xs tracking-none', decoratorClass)}>
-          {suffix}
-        </span>
-      )}
-    </Comp>
-  );
+  return useRender({
+    defaultTagName: 'span',
+    props: mergeProps<'span'>(
+      {
+        className: cn(badgeEyebrowVariants({ variant }), className),
+        children: (
+          <>
+            {showPrefix && (
+              <span className={cn('text-xs tracking-none', decoratorClass)}>
+                {prefix}
+              </span>
+            )}
+            <span className="text-sm font-medium tracking-wide">
+              {children}
+            </span>
+            {showSuffix && (
+              <span className={cn('text-xs tracking-none', decoratorClass)}>
+                {suffix}
+              </span>
+            )}
+          </>
+        ),
+      },
+      props
+    ),
+    render,
+    state: {
+      slot: 'badge-eyebrow',
+    },
+  });
 }
 
 export { BadgeEyebrow, badgeEyebrowVariants };

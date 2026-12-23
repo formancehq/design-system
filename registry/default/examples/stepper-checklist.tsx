@@ -97,9 +97,7 @@ export default function StepperChecklist() {
                               id={checkboxId}
                               checked={index < confirmed}
                               onCheckedChange={(checked) =>
-                                setConfirmed(
-                                  checked === true ? index + 1 : index
-                                )
+                                setConfirmed(checked ? index + 1 : index)
                               }
                             />
                             <label htmlFor={checkboxId} className="text-sm">

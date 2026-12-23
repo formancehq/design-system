@@ -36,16 +36,18 @@ export default function BubbleCollapsible() {
           <Collapsible open={open} onOpenChange={setOpen}>
             <div>{open || !isLong ? text : preview}</div>
             {isLong && (
-              <CollapsibleTrigger asChild>
-                <Button
-                  variant="link"
-                  className="h-auto gap-1 p-0 text-muted-foreground"
-                >
-                  {open ? 'Show less' : 'Show more'}
-                  <ChevronDownIcon
-                    className={cn('size-4', open && 'rotate-180')}
+              <CollapsibleTrigger
+                render={
+                  <Button
+                    variant="link"
+                    className="h-auto gap-1 p-0 text-muted-foreground"
                   />
-                </Button>
+                }
+              >
+                {open ? 'Show less' : 'Show more'}
+                <ChevronDownIcon
+                  className={cn('size-4', open && 'rotate-180')}
+                />
               </CollapsibleTrigger>
             )}
           </Collapsible>

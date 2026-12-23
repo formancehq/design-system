@@ -28,10 +28,15 @@ export default function BubbleSuggestions() {
           <BubbleGroup>
             {suggestions.map((suggestion) => (
               <Bubble key={suggestion} variant="outline">
-                <BubbleContent asChild>
-                  <button type="button" onClick={() => setPicked(suggestion)}>
-                    {suggestion}
-                  </button>
+                <BubbleContent
+                  render={
+                    <button
+                      type="button"
+                      onClick={() => setPicked(suggestion)}
+                    />
+                  }
+                >
+                  {suggestion}
                 </BubbleContent>
               </Bubble>
             ))}

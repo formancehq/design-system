@@ -207,11 +207,11 @@ function FilterGroupFrame({
         ACTIVE_GROUP
       )}
     >
-      <SortableItemHandle asChild>
-        <Button type="button" variant="outline" size="icon-md">
-          <GripVertical className="text-muted-foreground" />
-          <span className="sr-only">Drag to reorder</span>
-        </Button>
+      <SortableItemHandle
+        render={<Button type="button" variant="outline" size="icon-md" />}
+      >
+        <GripVertical className="text-muted-foreground" />
+        <span className="sr-only">Drag to reorder</span>
       </SortableItemHandle>
       <FilterBarNodes
         group={group}

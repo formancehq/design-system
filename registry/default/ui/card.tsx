@@ -1,5 +1,6 @@
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
 import { cva, VariantProps } from 'class-variance-authority';
-import { Slot as SlotPrimitive } from 'radix-ui';
 import * as React from 'react';
 
 import { cn } from '@/lib/utils';
@@ -52,18 +53,22 @@ function CardHeader({ className, ...props }: React.ComponentProps<'div'>) {
 
 function CardTitle({
   className,
-  asChild = false,
+  render,
   ...props
-}: React.ComponentProps<'div'> & { asChild?: boolean }) {
-  const Comp = asChild ? SlotPrimitive.Slot : 'div';
-
-  return (
-    <Comp
-      data-slot="card-title"
-      className={cn('leading-none font-heading font-medium', className)}
-      {...props}
-    />
-  );
+}: useRender.ComponentProps<'div'>) {
+  return useRender({
+    defaultTagName: 'div',
+    props: mergeProps<'div'>(
+      {
+        className: cn('leading-none font-heading font-medium', className),
+      },
+      props
+    ),
+    render,
+    state: {
+      slot: 'card-title',
+    },
+  });
 }
 
 function CardDescription({ className, ...props }: React.ComponentProps<'div'>) {

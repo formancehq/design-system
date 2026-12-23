@@ -287,16 +287,18 @@ function FilterRowActions({
         <Trash2 />
         <span className="sr-only">{label}</span>
       </Button>
-      <SortableItemHandle asChild>
-        <Button
-          type="button"
-          variant="outline"
-          size="icon-md"
-          className="shrink-0"
-        >
-          <GripVertical className="text-muted-foreground" />
-          <span className="sr-only">Drag to reorder</span>
-        </Button>
+      <SortableItemHandle
+        render={
+          <Button
+            type="button"
+            variant="outline"
+            size="icon-md"
+            className="shrink-0"
+          />
+        }
+      >
+        <GripVertical className="text-muted-foreground" />
+        <span className="sr-only">Drag to reorder</span>
       </SortableItemHandle>
     </>
   );

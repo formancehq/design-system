@@ -36,13 +36,10 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { useComposedRefs } from '@/lib/compose-refs';
+import { useRender } from '@base-ui/react/use-render';
 import { cn } from '@/lib/utils';
-import { Slot } from 'radix-ui';
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
-
-const SlotPrimitive = Slot.Root;
 
 const orientationConfig = {
   vertical: {
@@ -334,26 +331,29 @@ function SortableRoot<T>(props: SortableRootProps<T>) {
 
 const SortableContentContext = React.createContext<boolean>(false);
 
-type SortableContentProps = React.ComponentProps<'div'> & {
+type SortableContentProps = useRender.ComponentProps<'div'> & {
   strategy?: SortableContextProps['strategy'];
   children: React.ReactNode;
-  asChild?: boolean;
   withoutSlot?: boolean;
 };
 
 function SortableContent(props: SortableContentProps) {
   const {
     strategy: strategyProp,
-    asChild,
+    render,
     withoutSlot,
     children,
-    ref,
     ...contentProps
   } = props;
 
   const context = useSortableContext(CONTENT_NAME);
 
-  const ContentPrimitive = asChild ? SlotPrimitive : 'div';
+  const content = useRender({
+    defaultTagName: 'div',
+    enabled: !withoutSlot,
+    props: { 'data-slot': 'sortable-content', ...contentProps, children },
+    render,
+  });
 
   return (
     <SortableContentContext.Provider value={true}>
@@ -361,17 +361,7 @@ function SortableContent(props: SortableContentProps) {
         items={context.items}
         strategy={strategyProp ?? context.strategy}
       >
-        {withoutSlot ? (
-          children
-        ) : (
-          <ContentPrimitive
-            data-slot="sortable-content"
-            {...contentProps}
-            ref={ref}
-          >
-            {children}
-          </ContentPrimitive>
-        )}
+        {withoutSlot ? children : content}
       </SortableContext>
     </SortableContentContext.Provider>
   );
@@ -398,10 +388,9 @@ function useSortableItemContext(consumerName: string) {
   return context;
 }
 
-type SortableItemProps = React.ComponentProps<'div'> & {
+type SortableItemProps = useRender.ComponentProps<'div'> & {
   value: UniqueIdentifier;
   asHandle?: boolean;
-  asChild?: boolean;
   disabled?: boolean;
 };
 
@@ -410,7 +399,7 @@ function SortableItem(props: SortableItemProps) {
     value,
     style,
     asHandle,
-    asChild,
+    render,
     disabled,
     className,
     ref,
@@ -442,15 +431,6 @@ function SortableItem(props: SortableItemProps) {
     isDragging,
   } = useSortable({ id: value, disabled });
 
-  const composedRef = useComposedRefs(
-    typeof ref === 'string' ? undefined : ref,
-    (node) => {
-      if (disabled) return;
-      setNodeRef(node);
-      if (asHandle) setActivatorNodeRef(node);
-    }
-  );
-
   const composedStyle = React.useMemo<React.CSSProperties>(
     () => ({
       transform: CSS.Translate.toString(transform),
@@ -472,80 +452,87 @@ function SortableItem(props: SortableItemProps) {
     [id, attributes, listeners, setActivatorNodeRef, isDragging, disabled]
   );
 
-  const ItemPrimitive = asChild ? SlotPrimitive : 'div';
+  const item = useRender({
+    defaultTagName: 'div',
+    ref: [
+      ref ?? null,
+      (node: HTMLDivElement | null) => {
+        if (disabled) return;
+        setNodeRef(node);
+        if (asHandle) setActivatorNodeRef(node);
+      },
+    ],
+    props: {
+      id,
+      'data-disabled': disabled,
+      'data-dragging': isDragging ? '' : undefined,
+      'data-slot': 'sortable-item',
+      ...itemProps,
+      ...(asHandle && !disabled ? attributes : {}),
+      ...(asHandle && !disabled ? listeners : {}),
+      style: composedStyle,
+      className: cn(
+        'focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1',
+        {
+          'touch-none select-none': asHandle,
+          'cursor-default': context.flatCursor,
+          'data-dragging:cursor-grabbing': !context.flatCursor,
+          'cursor-grab': !isDragging && asHandle && !context.flatCursor,
+          'opacity-50': isDragging,
+          'pointer-events-none opacity-50': disabled,
+        },
+        className
+      ),
+    },
+    render,
+  });
 
   return (
     <SortableItemContext.Provider value={itemContext}>
-      <ItemPrimitive
-        id={id}
-        data-disabled={disabled}
-        data-dragging={isDragging ? '' : undefined}
-        data-slot="sortable-item"
-        {...itemProps}
-        {...(asHandle && !disabled ? attributes : {})}
-        {...(asHandle && !disabled ? listeners : {})}
-        ref={composedRef}
-        style={composedStyle}
-        className={cn(
-          'focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1',
-          {
-            'touch-none select-none': asHandle,
-            'cursor-default': context.flatCursor,
-            'data-dragging:cursor-grabbing': !context.flatCursor,
-            'cursor-grab': !isDragging && asHandle && !context.flatCursor,
-            'opacity-50': isDragging,
-            'pointer-events-none opacity-50': disabled,
-          },
-          className
-        )}
-      />
+      {item}
     </SortableItemContext.Provider>
   );
 }
 
-type SortableItemHandleProps = React.ComponentProps<'button'> & {
-  asChild?: boolean;
-};
+type SortableItemHandleProps = useRender.ComponentProps<'button'>;
 
 function SortableItemHandle(props: SortableItemHandleProps) {
-  const { asChild, disabled, className, ref, ...itemHandleProps } = props;
+  const { render, disabled, className, ref, ...itemHandleProps } = props;
 
   const context = useSortableContext(ITEM_HANDLE_NAME);
   const itemContext = useSortableItemContext(ITEM_HANDLE_NAME);
 
   const isDisabled = disabled ?? itemContext.disabled;
 
-  const composedRef = useComposedRefs(
-    typeof ref === 'string' ? undefined : ref,
-    (node) => {
-      if (isDisabled) return;
-      itemContext.setActivatorNodeRef(node);
-    }
-  );
-
-  const HandlePrimitive = asChild ? SlotPrimitive : 'button';
-
-  return (
-    <HandlePrimitive
-      type="button"
-      aria-controls={itemContext.id}
-      data-disabled={isDisabled}
-      data-dragging={itemContext.isDragging ? '' : undefined}
-      data-slot="sortable-item-handle"
-      {...itemHandleProps}
-      {...(isDisabled ? {} : itemContext.attributes)}
-      {...(isDisabled ? {} : itemContext.listeners)}
-      ref={composedRef}
-      className={cn(
+  return useRender({
+    defaultTagName: 'button',
+    ref: [
+      ref ?? null,
+      (node: HTMLButtonElement | null) => {
+        if (isDisabled) return;
+        itemContext.setActivatorNodeRef(node);
+      },
+    ],
+    props: {
+      type: 'button',
+      'aria-controls': itemContext.id,
+      'data-disabled': isDisabled,
+      'data-dragging': itemContext.isDragging ? '' : undefined,
+      'data-slot': 'sortable-item-handle',
+      ...itemHandleProps,
+      ...(isDisabled ? {} : itemContext.attributes),
+      ...(isDisabled ? {} : itemContext.listeners),
+      className: cn(
         'select-none disabled:pointer-events-none disabled:opacity-50',
         context.flatCursor
           ? 'cursor-default'
           : 'cursor-grab data-dragging:cursor-grabbing',
         className
-      )}
-      disabled={isDisabled}
-    />
-  );
+      ),
+      disabled: isDisabled,
+    },
+    render,
+  });
 }
 
 const SortableOverlayContext = React.createContext(false);

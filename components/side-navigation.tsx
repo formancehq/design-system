@@ -32,10 +32,11 @@ function NavigationItem({
 
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton asChild isActive={pathname === href}>
-        <Link href={href}>
-          <span>{title}</span>
-        </Link>
+      <SidebarMenuButton
+        render={<Link href={href} />}
+        isActive={pathname === href}
+      >
+        <span>{title}</span>
       </SidebarMenuButton>
       {label && <SidebarMenuBadge>{label}</SidebarMenuBadge>}
     </SidebarMenuItem>

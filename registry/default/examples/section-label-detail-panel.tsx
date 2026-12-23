@@ -23,9 +23,7 @@ export default function SectionLabelDetailPanel() {
     <div className="flex w-72 flex-col gap-6 rounded-lg border p-4">
       {SECTIONS.map((section) => (
         <section key={section.label} className="flex flex-col gap-3">
-          <SectionLabel asChild>
-            <h4>{section.label}</h4>
-          </SectionLabel>
+          <SectionLabel render={<h4 />}>{section.label}</SectionLabel>
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
             {section.rows.map(([term, value]) => (
               <div key={term} className="contents">

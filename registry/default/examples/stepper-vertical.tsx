@@ -75,15 +75,11 @@ export default function StepperVertical() {
         ))}
 
         <div className="flex justify-between">
-          <StepperPrevTrigger asChild>
-            <Button variant="outline" size="md">
-              Previous
-            </Button>
+          <StepperPrevTrigger render={<Button variant="outline" size="md" />}>
+            Previous
           </StepperPrevTrigger>
-          <StepperNextTrigger asChild>
-            <Button variant="primary" size="md">
-              Next
-            </Button>
+          <StepperNextTrigger render={<Button variant="primary" size="md" />}>
+            Next
           </StepperNextTrigger>
         </div>
       </div>

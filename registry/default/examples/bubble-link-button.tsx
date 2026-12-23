@@ -23,10 +23,10 @@ export default function BubbleLinkButton() {
       <BubbleGroup>
         {replies.map((reply) => (
           <Bubble key={reply} variant="tinted" align="end">
-            <BubbleContent asChild>
-              <button type="button" onClick={() => toast(reply)}>
-                {reply}
-              </button>
+            <BubbleContent
+              render={<button type="button" onClick={() => toast(reply)} />}
+            >
+              {reply}
             </BubbleContent>
           </Bubble>
         ))}

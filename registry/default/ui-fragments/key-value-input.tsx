@@ -251,17 +251,19 @@ function KeyValueRowContent({
   return (
     <>
       {sortable && (
-        <SortableItemHandle asChild>
-          <Button
-            type="button"
-            variant="outline"
-            size={sizeConfig[size].rowIcon}
-            className="shrink-0"
-            disabled={disabled}
-          >
-            <GripVertical className="text-muted-foreground" />
-            <span className="sr-only">Drag to reorder</span>
-          </Button>
+        <SortableItemHandle
+          render={
+            <Button
+              type="button"
+              variant="outline"
+              size={sizeConfig[size].rowIcon}
+              className="shrink-0"
+              disabled={disabled}
+            />
+          }
+        >
+          <GripVertical className="text-muted-foreground" />
+          <span className="sr-only">Drag to reorder</span>
         </SortableItemHandle>
       )}
       <Input
@@ -332,15 +334,17 @@ function KeyValueJsonPreview({
 
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          size={sizeConfig[size].footerIcon}
-          className="justify-center"
-        >
-          <Eye />
-        </Button>
+      <PopoverTrigger
+        className="justify-center"
+        render={
+          <Button
+            type="button"
+            variant="outline"
+            size={sizeConfig[size].footerIcon}
+          />
+        }
+      >
+        <Eye />
       </PopoverTrigger>
       <PopoverContent align="start" className="w-80 p-0 border-none">
         <CodeSnippet code={json} language="json" canCopy={false} />

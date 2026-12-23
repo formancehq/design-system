@@ -22,15 +22,12 @@ export default function BubblePopover() {
         <BubbleContent>The schema could not be applied.</BubbleContent>
         <BubbleReactions>
           <Popover>
-            <PopoverTrigger asChild className="h-auto">
-              <Button
-                variant="ghost"
-                size="icon-xs"
-                aria-label="Show error details"
-                className="aria-expanded:text-destructive"
-              >
-                <InfoIcon />
-              </Button>
+            <PopoverTrigger
+              aria-label="Show error details"
+              className="h-auto aria-expanded:text-destructive"
+              render={<Button variant="ghost" size="icon-xs" />}
+            >
+              <InfoIcon />
             </PopoverTrigger>
             <PopoverContent className="flex flex-col gap-1 text-sm">
               <p className="font-medium">Validation failed with 1 error</p>

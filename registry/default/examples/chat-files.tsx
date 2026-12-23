@@ -227,14 +227,16 @@ function FilePart({ part }: { part: FileUIPart }) {
         <AttachmentContent>
           <AttachmentTitle>{filename}</AttachmentTitle>
         </AttachmentContent>
-        <AttachmentTrigger asChild>
-          <a
-            href={part.url}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Open ${filename}`}
-          />
-        </AttachmentTrigger>
+        <AttachmentTrigger
+          render={
+            <a
+              href={part.url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Open ${filename}`}
+            />
+          }
+        />
       </Attachment>
     );
   }
@@ -256,14 +258,16 @@ function FilePart({ part }: { part: FileUIPart }) {
           <ExternalLinkIcon />
         </span>
       </AttachmentActions>
-      <AttachmentTrigger asChild>
-        <a
-          href={part.url}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`Open ${filename}`}
-        />
-      </AttachmentTrigger>
+      <AttachmentTrigger
+        render={
+          <a
+            href={part.url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Open ${filename}`}
+          />
+        }
+      />
     </Attachment>
   );
 }

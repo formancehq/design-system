@@ -69,14 +69,14 @@ export default function SidebarNestedItems() {
                     className="group/collapsible"
                   >
                     <SidebarMenuItem>
-                      <CollapsibleTrigger asChild>
-                        <SidebarMenuButton tooltip={module.name}>
-                          <module.icon />
-                          <span>{module.name}</span>
-                          <ChevronRightIcon className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90" />
-                        </SidebarMenuButton>
+                      <CollapsibleTrigger
+                        render={<SidebarMenuButton tooltip={module.name} />}
+                      >
+                        <module.icon />
+                        <span>{module.name}</span>
+                        <ChevronRightIcon className="ml-auto transition-transform group-data-open/collapsible:rotate-90" />
                       </CollapsibleTrigger>
-                      <CollapsibleContent className="overflow-hidden data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
+                      <CollapsibleContent className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0">
                         <SidebarMenuSub>
                           {module.items.map((item) => (
                             <SidebarMenuSubItem key={item}>
