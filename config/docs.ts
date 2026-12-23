@@ -487,7 +487,7 @@ export const componentMeta: Record<string, TComponentMeta> = {
   },
   'components/select': {
     registryName: 'select',
-    description: 'Dropdown select built on Radix UI with keyboard navigation.',
+    description: 'Dropdown select built on Base UI with keyboard navigation.',
     sourceFile: 'registry/default/ui/select.tsx',
     source: 'shadcn',
   },
@@ -692,7 +692,7 @@ export const componentMeta: Record<string, TComponentMeta> = {
   },
   'components/combobox': {
     registryName: 'combobox',
-    description: 'A combobox with search built on Command and Popover.',
+    description: 'A combobox with search built on Base UI.',
     sourceFile: 'registry/default/ui/combobox.tsx',
     source: 'custom',
   },

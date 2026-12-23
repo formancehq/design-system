@@ -417,7 +417,11 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "A button component with Formance brand variants.",
-      "dependencies": ["class-variance-authority", "lucide-react", "radix-ui"],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "registry/default/ui/button.tsx",
@@ -481,8 +485,12 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "A select component built on Radix UI.",
-      "dependencies": ["class-variance-authority", "lucide-react", "radix-ui"],
+      "description": "A select component built on Base UI.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
       "registryDependencies": ["https://ds.formance.com/r/section-label.json"],
       "files": [
         {
@@ -559,8 +567,8 @@
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "An accordion component built on Radix UI.",
-      "dependencies": ["lucide-react", "radix-ui"],
+      "description": "An accordion component built on Base UI.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "files": [
         {
           "path": "registry/default/ui/accordion.tsx",
@@ -585,8 +593,8 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "A tooltip component built on Radix UI.",
-      "dependencies": ["radix-ui"],
+      "description": "A tooltip component built on Base UI.",
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/default/ui/tooltip.tsx",
@@ -663,8 +671,8 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
-      "description": "A drawer component built on Vaul.",
-      "dependencies": ["vaul"],
+      "description": "A drawer component built on Base UI.",
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/default/ui/drawer.tsx",
@@ -1350,12 +1358,11 @@
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
-      "description": "A combobox with search built on Command and Popover.",
-      "dependencies": ["lucide-react"],
+      "description": "A combobox with search built on Base UI.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": [
         "https://ds.formance.com/r/button.json",
-        "https://ds.formance.com/r/command.json",
-        "https://ds.formance.com/r/popover.json"
+        "https://ds.formance.com/r/section-label.json"
       ],
       "files": [
         {
@@ -1474,11 +1481,14 @@
       "type": "registry:component",
       "title": "Multi Select",
       "description": "A multi-select component with badges and search.",
-      "dependencies": ["lucide-react"],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
       "registryDependencies": [
         "https://ds.formance.com/r/badge.json",
-        "https://ds.formance.com/r/command.json",
-        "https://ds.formance.com/r/popover.json",
+        "https://ds.formance.com/r/combobox.json",
         "https://ds.formance.com/r/select.json"
       ],
       "files": [
