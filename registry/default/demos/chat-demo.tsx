@@ -319,15 +319,17 @@ export default function ChatDemo() {
                 />
                 <InputGroupAddon align="block-end" className="pt-1">
                   <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <InputGroupButton
-                        aria-label="Add context"
-                        type="button"
-                        size="icon-sm"
-                        variant="outline"
-                      >
-                        <PlusIcon />
-                      </InputGroupButton>
+                    <DropdownMenuTrigger
+                      render={
+                        <InputGroupButton
+                          aria-label="Add context"
+                          type="button"
+                          size="icon-sm"
+                          variant="outline"
+                        />
+                      }
+                    >
+                      <PlusIcon />
                     </DropdownMenuTrigger>
                     <DropdownMenuContent
                       align="start"

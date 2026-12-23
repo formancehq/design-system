@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/dropdown-menu
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install radix-ui lucide-react
+npm install @base-ui/react lucide-react
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -80,6 +80,9 @@ import {
 <ComponentPreview name="dropdown-menu-submenu" />
 
 ### Plain Label
+
+A `DropdownMenuLabel` must be inside a `DropdownMenuGroup` or a
+`DropdownMenuRadioGroup`. It gives the group its accessible name.
 
 `DropdownMenuLabel` is a heading over a group of items by default
 (`variant="section"`): uppercase, with wide tracking. For other content in the

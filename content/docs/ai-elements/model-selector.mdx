@@ -37,11 +37,9 @@ import {
   <InputGroupTextarea placeholder="Ask the agent to change your schema…" />
   <InputGroupAddon align="block-end">
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <InputGroupButton size="sm">
-          GPT-5
-          <ChevronDownIcon />
-        </InputGroupButton>
+      <DropdownMenuTrigger render={<InputGroupButton size="sm" />}>
+        GPT-5
+        <ChevronDownIcon />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">
         <DropdownMenuRadioGroup value={model} onValueChange={setModel}>
@@ -56,11 +54,9 @@ import {
       </DropdownMenuContent>
     </DropdownMenu>
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <InputGroupButton size="sm">
-          Medium
-          <ChevronDownIcon />
-        </InputGroupButton>
+      <DropdownMenuTrigger render={<InputGroupButton size="sm" />}>
+        Medium
+        <ChevronDownIcon />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">
         <DropdownMenuRadioGroup value={effort} onValueChange={setEffort}>
