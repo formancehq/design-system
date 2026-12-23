@@ -45,8 +45,10 @@ import {
         <DropdownMenuRadioGroup value={model} onValueChange={setModel}>
           <DropdownMenuGroup>
             <DropdownMenuLabel>OpenAI</DropdownMenuLabel>
-            <DropdownMenuRadioItem value="gpt-5">GPT-5</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="gpt-5-mini">
+            <DropdownMenuRadioItem value="gpt-5" closeOnClick>
+              GPT-5
+            </DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="gpt-5-mini" closeOnClick>
               GPT-5 mini
             </DropdownMenuRadioItem>
           </DropdownMenuGroup>
@@ -60,9 +62,15 @@ import {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">
         <DropdownMenuRadioGroup value={effort} onValueChange={setEffort}>
-          <DropdownMenuRadioItem value="low">Low</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="medium">Medium</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="high">High</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="low" closeOnClick>
+            Low
+          </DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="medium" closeOnClick>
+            Medium
+          </DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="high" closeOnClick>
+            High
+          </DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>

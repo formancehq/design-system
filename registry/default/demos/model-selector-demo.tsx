@@ -118,7 +118,11 @@ export default function ModelSelectorDemo() {
                       <DropdownMenuGroup>
                         <DropdownMenuLabel>{provider.name}</DropdownMenuLabel>
                         {provider.models.map((item) => (
-                          <DropdownMenuRadioItem key={item.id} value={item.id}>
+                          <DropdownMenuRadioItem
+                            key={item.id}
+                            value={item.id}
+                            closeOnClick
+                          >
                             {item.name}
                           </DropdownMenuRadioItem>
                         ))}
@@ -150,7 +154,11 @@ export default function ModelSelectorDemo() {
                     onValueChange={setEffort}
                   >
                     {efforts.map((item) => (
-                      <DropdownMenuRadioItem key={item.id} value={item.id}>
+                      <DropdownMenuRadioItem
+                        key={item.id}
+                        value={item.id}
+                        closeOnClick
+                      >
                         {item.name}
                       </DropdownMenuRadioItem>
                     ))}

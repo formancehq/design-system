@@ -41,6 +41,7 @@ export function DataTableViewOptions<TData extends RowData>({
               ? [
                   <DropdownMenuCheckboxItem
                     key={column.id}
+                    closeOnClick
                     className={column.columnDef.meta?.label ? '' : 'capitalize'}
                     checked={column.getIsVisible()}
                     onCheckedChange={(value) => column.toggleVisibility(value)}
