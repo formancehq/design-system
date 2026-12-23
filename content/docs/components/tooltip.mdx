@@ -39,21 +39,27 @@ npm install @base-ui/react
 
 </Tabs>
 
+## Provider
+
+Put one `TooltipProvider` at the root of the app. It opens the tooltips with no delay. Without it, a tooltip opens after 600 ms.
+
+```tsx
+<TooltipProvider>{children}</TooltipProvider>
+```
+
 ## Usage
 
 ```tsx
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 ```
 
 ```tsx
-<TooltipProvider>
-  <Tooltip>
-    <TooltipTrigger>Hover me</TooltipTrigger>
-    <TooltipContent>
-      <p>View ledger details</p>
-    </TooltipContent>
-  </Tooltip>
-</TooltipProvider>
+<Tooltip>
+  <TooltipTrigger>Hover me</TooltipTrigger>
+  <TooltipContent>
+    <p>View ledger details</p>
+  </TooltipContent>
+</Tooltip>
 ```
 
 ## Examples

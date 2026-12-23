@@ -5,8 +5,14 @@ import { ChevronDownIcon } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 
-function Accordion({ ...props }: AccordionPrimitive.Root.Props) {
-  return <AccordionPrimitive.Root data-slot="accordion" {...props} />;
+function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
+  return (
+    <AccordionPrimitive.Root
+      data-slot="accordion"
+      className={cn('flex w-full flex-col', className)}
+      {...props}
+    />
+  );
 }
 
 function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
@@ -57,10 +63,4 @@ function AccordionContent({
   );
 }
 
-export {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionPrimitive,
-  AccordionTrigger,
-};
+export { Accordion, AccordionContent, AccordionItem, AccordionTrigger };

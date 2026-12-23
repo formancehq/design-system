@@ -1,6 +1,6 @@
 # multi-select
 
-2026-12-23. Rebuilt on the Base UI `Combobox`, at the explicit request of the user. Migrated, with a new API. See the blocker below.
+2026-12-23. Rebuilt on the Base UI `Combobox`, at the explicit request of the user. Migrated, with a new API.
 
 ## Changed
 
@@ -15,7 +15,7 @@
 
 ## Behavior changes
 
-- BLOCKER in a modal Radix overlay: same as `select`.
+- Do not put it in a modal RADIX overlay: the popup takes no pointer events there. It works in our `dialog`, `sheet` and `alert-dialog`, now on Base UI (checked in the browser). An app must move its overlays first, or at the same time.
 - Inline mode: Escape in a closed input clears ALL the selected values. This is the default of Base UI.
 - Inline mode: a selection made after a search closes the popup.
 - The search matches the label, with no fuzzy ranking.

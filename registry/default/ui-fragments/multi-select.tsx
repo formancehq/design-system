@@ -3,13 +3,19 @@
 import { cn } from '@/lib/utils';
 import { Badge } from '@/registry/default/ui/badge';
 import {
+  Combobox,
+  ComboboxChips,
+  ComboboxChipsInput,
+  ComboboxCollection,
   ComboboxContent,
   ComboboxEmpty,
   ComboboxGroup,
+  ComboboxInput,
   ComboboxItem,
   ComboboxLabel,
   ComboboxList,
-  ComboboxSearch,
+  ComboboxSeparator,
+  useComboboxAnchor,
 } from '@/registry/default/ui/combobox';
 import { selectTriggerVariants } from '@/registry/default/ui/select';
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox';
@@ -88,7 +94,7 @@ export function MultiSelect({
   const [open, setOpen] = useState(false);
   const [inputValue, setInputValue] = useState('');
   const [internalValues, setInternalValues] = useState(defaultValues);
-  const anchorRef = useRef<HTMLDivElement>(null);
+  const anchorRef = useComboboxAnchor();
   const selectedValues = values ?? internalValues;
   const isGrouped = isGroups(items);
 
@@ -147,7 +153,7 @@ export function MultiSelect({
 
   return (
     <MultiSelectContext value={contextValue}>
-      <ComboboxPrimitive.Root
+      <Combobox
         multiple
         autoHighlight
         modal={mode === 'popover'}
@@ -164,7 +170,7 @@ export function MultiSelect({
         disabled={disabled}
       >
         {children}
-      </ComboboxPrimitive.Root>
+      </Combobox>
     </MultiSelectContext>
   );
 }
@@ -200,19 +206,17 @@ export function MultiSelectTrigger({
 
   if (mode === 'inline') {
     return (
-      <ComboboxPrimitive.InputGroup
+      <ComboboxChips
         ref={anchorRef}
         className={cn(
-          selectTriggerVariants({ font }),
           multiSelectTriggerVariants({ size }),
-          'h-auto w-fit justify-start gap-1.5 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-popup-open:border-ring data-popup-open:ring-[3px] data-popup-open:ring-ring/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4 [&_svg:not([class*=text-])]:text-muted-foreground',
+          'w-fit gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4 [&_svg:not([class*=text-])]:text-muted-foreground',
+          font === 'mono' && 'font-mono',
           className
         )}
       >
-        <ComboboxPrimitive.Chips className="contents">
-          {children}
-        </ComboboxPrimitive.Chips>
-      </ComboboxPrimitive.InputGroup>
+        {children}
+      </ComboboxChips>
     );
   }
 
@@ -232,19 +236,8 @@ export function MultiSelectTrigger({
   );
 }
 
-export function MultiSelectInput({
-  className,
-  ...props
-}: ComboboxPrimitive.Input.Props) {
-  return (
-    <ComboboxPrimitive.Input
-      className={cn(
-        'flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground min-w-[80px]',
-        className
-      )}
-      {...props}
-    />
-  );
+export function MultiSelectInput({ ...props }: ComboboxPrimitive.Input.Props) {
+  return <ComboboxChipsInput {...props} />;
 }
 
 export function MultiSelectValue({
@@ -399,11 +392,8 @@ export function MultiSelectContent({
   function renderItem(item: TMultiSelectItem) {
     if (item.value === CREATE_VALUE) {
       return (
-        <ComboboxItem
-          key={item.value}
-          value={item.value}
-          icon={<PlusIcon className="mr-2 size-4" />}
-        >
+        <ComboboxItem key={item.value} value={item.value}>
+          <PlusIcon />
           {item.label}
         </ComboboxItem>
       );
@@ -432,7 +422,7 @@ export function MultiSelectContent({
       {...props}
     >
       {mode === 'popover' && search && (
-        <ComboboxSearch placeholder={placeholder} />
+        <ComboboxInput showTrigger={false} placeholder={placeholder} />
       )}
       {mode === 'popover' && !search && (
         <ComboboxPrimitive.Input
@@ -441,17 +431,16 @@ export function MultiSelectContent({
           className="sr-only"
         />
       )}
-      <ComboboxEmpty>{emptyMessage}</ComboboxEmpty>
+      {emptyMessage && <ComboboxEmpty>{emptyMessage}</ComboboxEmpty>}
       <ComboboxList>
         {isGrouped
-          ? (group: TMultiSelectGroup) => (
+          ? (group: TMultiSelectGroup, index: number) => (
               <ComboboxGroup key={group.heading} items={group.items}>
+                {index > 0 && <ComboboxSeparator />}
                 {group.heading && (
                   <ComboboxLabel>{group.heading}</ComboboxLabel>
                 )}
-                <ComboboxPrimitive.Collection>
-                  {renderItem}
-                </ComboboxPrimitive.Collection>
+                <ComboboxCollection>{renderItem}</ComboboxCollection>
               </ComboboxGroup>
             )
           : renderItem}

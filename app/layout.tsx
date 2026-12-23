@@ -10,6 +10,7 @@ import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
 import { SideNavigation } from '@/components/side-navigation';
 import { SonnerToaster } from '@/registry/default/ui/sonner';
+import { TooltipProvider } from '@/registry/default/ui/tooltip';
 
 const figtree = Figtree({
   subsets: ['latin'],
@@ -80,20 +81,22 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <CommandMenu />
-          <Header />
-          <div className="flex min-h-[calc(100vh-3rem)] flex-col">
-            <main>
-              <div className="md:grid md:grid-cols-[var(--sidebar-width)_minmax(0,1fr)]">
-                <aside className="fixed top-12 z-30 hidden h-[calc(100vh-3rem)] w-(--sidebar-width) shrink-0 bg-sidebar md:sticky md:block border-r">
-                  <SideNavigation />
-                </aside>
-                <div>{children}</div>
-              </div>
-            </main>
-            <Footer />
-          </div>
-          <SonnerToaster />
+          <TooltipProvider>
+            <CommandMenu />
+            <Header />
+            <div className="flex min-h-[calc(100vh-3rem)] flex-col">
+              <main>
+                <div className="md:grid md:grid-cols-[var(--sidebar-width)_minmax(0,1fr)]">
+                  <aside className="fixed top-12 z-30 hidden h-[calc(100vh-3rem)] w-(--sidebar-width) shrink-0 bg-sidebar md:sticky md:block border-r">
+                    <SideNavigation />
+                  </aside>
+                  <div>{children}</div>
+                </div>
+              </main>
+              <Footer />
+            </div>
+            <SonnerToaster />
+          </TooltipProvider>
         </ThemeProvider>
       </body>
     </html>

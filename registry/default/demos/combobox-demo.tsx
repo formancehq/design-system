@@ -1,6 +1,13 @@
 'use client';
 
-import { Combobox } from '@/registry/default/ui/combobox';
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from '@/registry/default/ui/combobox';
 
 const ledgers = [
   { label: 'Main Ledger', value: 'main-ledger' },
@@ -11,10 +18,18 @@ const ledgers = [
 
 export default function ComboboxDemo() {
   return (
-    <Combobox
-      groups={ledgers}
-      label="Select ledger"
-      placeholder="Search ledgers..."
-    />
+    <Combobox items={ledgers}>
+      <ComboboxInput placeholder="Select a ledger" className="w-64" />
+      <ComboboxContent>
+        <ComboboxEmpty>No ledger found.</ComboboxEmpty>
+        <ComboboxList>
+          {(ledger: (typeof ledgers)[number]) => (
+            <ComboboxItem key={ledger.value} value={ledger}>
+              {ledger.label}
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
   );
 }

@@ -4,7 +4,7 @@
 
 ## Changed
 
-- `registry/default/ui/drawer.tsx`: `Viewport > Popup > Content`, transitions in place of the `vaul` animations.
+- `registry/default/ui/drawer.tsx`: `Viewport > Popup > Content`, transitions in place of the `vaul` animations. Structure of shadcn: nested drawers, `snapPoints`, `DrawerSwipeHandle`.
 - `registry/default/demos/drawer-demo.tsx`, `registry/default/examples/marker-drawer.tsx`: `render`, and `direction` is now `swipeDirection`.
 - `package.json`: `vaul` is removed.
 - Leftover scan is clean.
@@ -15,8 +15,9 @@
 
 ## Behavior changes
 
+- The handle shows only with `showSwipeHandle`. Before, a bottom drawer always had it.
 - Long content scrolls inside the drawer. Before, the consumer had to add the scroll.
-- The `data-vaul-*` attributes are gone. The hook is `data-swipe-direction`.
+- The `data-vaul-*` attributes are gone. The hook is `data-swipe-direction`, and the box is `data-slot="drawer-popup"`.
 
 ## Verify by hand
 

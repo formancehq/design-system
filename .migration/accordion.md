@@ -4,7 +4,7 @@
 
 ## Changed
 
-- `registry/default/ui/accordion.tsx`: `Content` is now `Panel`. The height is a CSS transition on `--accordion-panel-height`.
+- `registry/default/ui/accordion.tsx`: `Content` is now `Panel`. The height is a CSS transition on `--accordion-panel-height`. The export `AccordionPrimitive` is gone.
 - `registry/default/demos/accordion-demo.tsx`, `registry/default/examples/marker-accordion.tsx`: `type` and `collapsible` are gone.
 - Leftover scan is clean.
 

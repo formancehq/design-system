@@ -42,16 +42,49 @@ npm install @base-ui/react lucide-react
 ## Usage
 
 ```tsx
-import { Combobox } from '@/components/ui/combobox'
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from '@/components/ui/combobox'
 ```
 
 ```tsx
-<Combobox
-  groups={[
-    { label: 'Main Ledger', value: 'main-ledger' },
-    { label: 'Test Ledger', value: 'test-ledger' },
-  ]}
-  label="Select ledger"
-  placeholder="Search ledgers..."
-/>
+const ledgers = [
+  { label: 'Main Ledger', value: 'main-ledger' },
+  { label: 'Test Ledger', value: 'test-ledger' },
+]
+
+<Combobox items={ledgers}>
+  <ComboboxInput placeholder="Select a ledger" />
+  <ComboboxContent>
+    <ComboboxEmpty>No ledger found.</ComboboxEmpty>
+    <ComboboxList>
+      {(ledger) => (
+        <ComboboxItem key={ledger.value} value={ledger}>
+          {ledger.label}
+        </ComboboxItem>
+      )}
+    </ComboboxList>
+  </ComboboxContent>
+</Combobox>
 ```
+
+`items` is the source of the list and of the search. The value is the item itself. To keep an ID as the value, use `Combobox.createItems` of `@base-ui/react/combobox`.
+
+## Examples
+
+### Popup
+
+Put the input in the content for a trigger that looks like a select.
+
+<ComponentPreview name="combobox-popup" />
+
+### Multiple
+
+Set `multiple` and show the values as chips.
+
+<ComponentPreview name="combobox-multiple" />

@@ -1,6 +1,6 @@
 # select
 
-2026-12-23. Transformation engine. Migrated. See the blocker below before use in an app.
+2026-12-23. Transformation engine. Migrated.
 
 ## Changed
 
@@ -15,7 +15,7 @@
 
 ## Behavior changes
 
-- BLOCKER in a modal Radix overlay (`dialog`, `sheet`, `alert-dialog`): the popup opens, but it takes no pointer events and the focus stays in the dialog. Reproduced in the browser. The same popup works in a Base UI `Dialog`. Migrate the modal overlays first, or at the same time.
+- Do not put it in a modal RADIX overlay: the popup takes no pointer events there. It works in our `dialog`, `sheet` and `alert-dialog`, now on Base UI (checked in the browser). An app must move its overlays first, or at the same time.
 - `SelectValue` shows the raw value when `items` is missing. TypeScript does not report it.
 - After the first open, the options stay in the DOM when the select is closed. A test that counts `role="option"` must look at the visible ones.
 - With the pointer, the first option is not highlighted on open.

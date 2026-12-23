@@ -2375,6 +2375,22 @@ const registryDemos: Record<string, TRegistryDemo> = {
   combobox: {
     component: lazy(() => import('@/registry/default/demos/combobox-demo')),
     sourceFile: 'registry/default/demos/combobox-demo.tsx',
+    examples: [
+      {
+        title: 'Popup',
+        component: lazy(
+          () => import('@/registry/default/examples/combobox-popup')
+        ),
+        sourceFile: 'registry/default/examples/combobox-popup.tsx',
+      },
+      {
+        title: 'Multiple',
+        component: lazy(
+          () => import('@/registry/default/examples/combobox-multiple')
+        ),
+        sourceFile: 'registry/default/examples/combobox-multiple.tsx',
+      },
+    ],
   },
   'input-password': {
     component: lazy(

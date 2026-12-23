@@ -13,7 +13,7 @@ import {
 
 export default function DrawerDemo() {
   return (
-    <Drawer>
+    <Drawer showSwipeHandle>
       <DrawerTrigger render={<Button variant="outline" />}>
         Open Drawer
       </DrawerTrigger>
