@@ -6,6 +6,7 @@
 
 - `tabs.tsx`: `Tab`, `Panel`, `data-active`.
 - `mdx-components.tsx`: `TabsContent` with `keepMounted`. Base UI sets `hidden`.
+- `api-snippet.tsx`, `ledger-schema.tsx`, `ledger-schema-editor.tsx`: `activateOnFocus`, so that the arrow keys change the tab as before.
 
 ## Left alone
 

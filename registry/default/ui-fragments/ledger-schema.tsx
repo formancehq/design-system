@@ -292,7 +292,7 @@ function FullSchemaView({
     <div className={cn(cardClass, className)}>
       <Tabs defaultValue={initialTab} className="gap-0">
         <div className="flex items-center border-b bg-muted/40 pr-2">
-          <TabsList variant="line" className="-ml-px px-2 pl-0">
+          <TabsList activateOnFocus variant="line" className="-ml-px px-2 pl-0">
             {shown.map((t) => (
               <TabsTrigger
                 key={t}

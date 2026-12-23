@@ -193,7 +193,7 @@ export function LedgerSchemaEditor({
           value={format}
           onValueChange={(v) => handleFormatChange(v as TFormat)}
         >
-          <TabsList>
+          <TabsList activateOnFocus>
             <TabsTrigger value="yaml">YAML</TabsTrigger>
             <TabsTrigger value="json">JSON</TabsTrigger>
           </TabsList>
