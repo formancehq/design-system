@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/item
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install class-variance-authority radix-ui
+npm install class-variance-authority @base-ui/react
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -73,7 +73,7 @@ import {
 
 <Section
   title="Selectable"
-  description="Render each item as a button with asChild to make a list of selectable rows. The row shows the hover style. Set aria-current on the selected row in a list of buttons, or aria-selected to true on the selected option in a listbox."
+  description="Render each item as a button with the render prop to make a list of selectable rows. The row shows the hover style. Set aria-current on the selected row in a list of buttons, or aria-selected to true on the selected option in a listbox."
 >
   <ComponentPreview name="item-selectable" />
 </Section>
@@ -86,7 +86,7 @@ import {
 | ----------- | ------------------------------------ | ----------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `variant`   | `"default" \| "outline" \| "muted"`  | `"default"` | The visual treatment.                                                                                                   |
 | `size`      | `"default" \| "sm"`                  | `"default"` | The padding and the gap.                                                                                                |
-| `asChild`   | `boolean`                            | `false`     | Render the child, for example an `a` or a `button`. An `a` or a `button` shows a hover style.                           |
+| `render`    | `ReactElement`                       | `<div />`   | The element to render, for example an `a` or a `button`. An `a` or a `button` shows a hover style.                      |
 | `className` | `string`                             | -           | More classes for the item.                                                                                              |
 
 An item with `aria-current` (any value except `false`) or `aria-selected="true"` shows the selected style.

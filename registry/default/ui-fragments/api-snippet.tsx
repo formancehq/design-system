@@ -89,7 +89,7 @@ export function ApiSnippet({
         className="gap-0"
       >
         <div className="flex items-center border-b bg-muted/40 pr-2">
-          <TabsList variant="line" className="px-2 pl-0 -ml-px">
+          <TabsList activateOnFocus variant="line" className="px-2 pl-0 -ml-px">
             {tabs.map((t) => (
               <TabsTrigger
                 key={t.value}

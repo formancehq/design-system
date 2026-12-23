@@ -71,15 +71,19 @@ export default function SidebarDemo() {
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton asChild aria-label="Search" tooltip="Search">
-                <Button variant="outline" className="w-full justify-start">
-                  <SearchIcon />
-                  Search
-                  <KbdGroup className="ml-auto group-data-[collapsible=icon]:hidden">
-                    <Kbd>⌘</Kbd>
-                    <Kbd>K</Kbd>
-                  </KbdGroup>
-                </Button>
+              <SidebarMenuButton
+                render={
+                  <Button variant="outline" className="w-full justify-start" />
+                }
+                aria-label="Search"
+                tooltip="Search"
+              >
+                <SearchIcon />
+                Search
+                <KbdGroup className="ml-auto group-data-[collapsible=icon]:hidden">
+                  <Kbd>⌘</Kbd>
+                  <Kbd>K</Kbd>
+                </KbdGroup>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>

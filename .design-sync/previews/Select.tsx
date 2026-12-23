@@ -9,9 +9,16 @@ import {
   SelectValue,
 } from '@formance/design-system';
 
+const services = [
+  { label: 'Ledger', value: 'ledger' },
+  { label: 'Payments', value: 'payments' },
+  { label: 'Wallets', value: 'wallets' },
+  { label: 'Webhooks', value: 'webhooks' },
+];
+
 export function Closed() {
   return (
-    <Select>
+    <Select items={services}>
       <SelectTrigger className="w-full max-w-xs">
         <SelectValue placeholder="Select a service" />
       </SelectTrigger>
@@ -27,7 +34,7 @@ export function Closed() {
 
 export function WithValue() {
   return (
-    <Select defaultValue="payments">
+    <Select items={services} defaultValue="payments">
       <SelectTrigger className="w-full max-w-xs">
         <SelectValue />
       </SelectTrigger>
@@ -63,7 +70,7 @@ export function Disabled() {
 export function Open() {
   return (
     <div className="h-72 w-full max-w-xs">
-      <Select defaultOpen defaultValue="payments">
+      <Select items={services} defaultOpen defaultValue="payments">
         <SelectTrigger className="w-full">
           <SelectValue />
         </SelectTrigger>

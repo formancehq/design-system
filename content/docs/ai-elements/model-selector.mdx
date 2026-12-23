@@ -37,18 +37,18 @@ import {
   <InputGroupTextarea placeholder="Ask the agent to change your schema…" />
   <InputGroupAddon align="block-end">
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <InputGroupButton size="sm">
-          GPT-5
-          <ChevronDownIcon />
-        </InputGroupButton>
+      <DropdownMenuTrigger render={<InputGroupButton size="sm" />}>
+        GPT-5
+        <ChevronDownIcon />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">
         <DropdownMenuRadioGroup value={model} onValueChange={setModel}>
           <DropdownMenuGroup>
             <DropdownMenuLabel>OpenAI</DropdownMenuLabel>
-            <DropdownMenuRadioItem value="gpt-5">GPT-5</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="gpt-5-mini">
+            <DropdownMenuRadioItem value="gpt-5" closeOnClick>
+              GPT-5
+            </DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="gpt-5-mini" closeOnClick>
               GPT-5 mini
             </DropdownMenuRadioItem>
           </DropdownMenuGroup>
@@ -56,17 +56,21 @@ import {
       </DropdownMenuContent>
     </DropdownMenu>
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <InputGroupButton size="sm">
-          Medium
-          <ChevronDownIcon />
-        </InputGroupButton>
+      <DropdownMenuTrigger render={<InputGroupButton size="sm" />}>
+        Medium
+        <ChevronDownIcon />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">
         <DropdownMenuRadioGroup value={effort} onValueChange={setEffort}>
-          <DropdownMenuRadioItem value="low">Low</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="medium">Medium</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="high">High</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="low" closeOnClick>
+            Low
+          </DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="medium" closeOnClick>
+            Medium
+          </DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="high" closeOnClick>
+            High
+          </DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>

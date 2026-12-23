@@ -2,7 +2,7 @@
 
 import { Play } from 'lucide-react';
 
-import { Button } from '@/registry/default/ui/button';
+import { buttonVariants } from '@/registry/default/ui/button';
 import { CodeSnippet } from '@/registry/default/ui/code/code-snippet';
 
 const numscriptCode = `send [USD/2 2500] (
@@ -15,8 +15,8 @@ const numscriptCode = `send [USD/2 2500] (
 
 // Pass any node to `headerActions` to render extra controls next to the copy
 // button — here, an "open in playground" affordance for a Numscript snippet.
-// Rendering the anchor as a Button (asChild) keeps the design consistent with
-// the built-in copy button while preserving real link semantics.
+// `buttonVariants` on the anchor keeps the design consistent with the built-in
+// copy button while preserving real link semantics.
 export default function CodeSnippetPlayground() {
   return (
     <CodeSnippet
@@ -24,21 +24,16 @@ export default function CodeSnippetPlayground() {
       language="numscript"
       showHeader
       headerActions={
-        <Button
-          asChild
-          variant="outline"
-          size="icon-sm"
+        <a
+          href="https://playground.numscript.org/?run=1"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open in Numscript playground"
           aria-label="Open in Numscript playground"
+          className={buttonVariants({ variant: 'outline', size: 'icon-sm' })}
         >
-          <a
-            href="https://playground.numscript.org/?run=1"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Open in Numscript playground"
-          >
-            <Play aria-hidden />
-          </a>
-        </Button>
+          <Play aria-hidden />
+        </a>
       }
     />
   );

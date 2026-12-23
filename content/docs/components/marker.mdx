@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/marker
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install class-variance-authority radix-ui
+npm install class-variance-authority @base-ui/react
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -66,7 +66,7 @@ Marker
 
 - Three variants: an inline marker, a row with a border, and a separator with a label.
 - A decorative icon slot that assistive tech does not read.
-- `asChild` on `Marker` makes a link marker or a button marker.
+- `render` on `Marker` makes a link marker or a button marker.
 - Works with the `shimmer` utility for streaming status text.
 - Each part accepts `className`.
 
@@ -122,7 +122,7 @@ icon above the content.
 
 ### Links and buttons
 
-Set `asChild` on `Marker` to render a marker as a link or as a button.
+Set `render` on `Marker` to render a marker as a link or as a button.
 
 <ComponentPreview name="marker-link-button" />
 
@@ -139,10 +139,8 @@ A `Marker` with a button opens a `Drawer` with the details of the step.
 <ComponentPreview name="marker-drawer" />
 
 ```tsx
-<Marker asChild>
-  <a href="/ledger/schema">
-    <MarkerContent>View the schema diff</MarkerContent>
-  </a>
+<Marker render={<a href="/ledger/schema" />}>
+  <MarkerContent>View the schema diff</MarkerContent>
 </Marker>
 ```
 
@@ -157,18 +155,18 @@ A `Marker` with a button opens a `Drawer` with the details of the step.
   purpose of the marker.
 - `MarkerIcon` has `aria-hidden`, so `MarkerContent` gives the meaning. For a
   marker with only an icon, add an `aria-label`.
-- When a marker is interactive, use a real `<button>` or `<a>` with `asChild`.
+- When a marker is interactive, use a real `<button>` or `<a>` with `render`.
   The text of the marker is the accessible name.
 
 ## API reference
 
 ### Marker
 
-| Prop        | Type                                   | Default     | Description                           |
-| ----------- | -------------------------------------- | ----------- | ------------------------------------- |
-| `variant`   | `"default" \| "separator" \| "border"` | `"default"` | The visual treatment.                 |
-| `asChild`   | `boolean`                              | `false`     | Render the child, for example a link. |
-| `className` | `string`                               | -           | More classes for the marker.          |
+| Prop        | Type                                   | Default     | Description                                |
+| ----------- | -------------------------------------- | ----------- | ------------------------------------------ |
+| `variant`   | `"default" \| "separator" \| "border"` | `"default"` | The visual treatment.                      |
+| `render`    | `ReactElement`                         | `<div />`   | The element to render, for example a link. |
+| `className` | `string`                               | -           | More classes for the marker.               |
 
 ### MarkerIcon
 

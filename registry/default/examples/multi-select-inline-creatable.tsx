@@ -4,16 +4,14 @@ import { useState } from 'react';
 import {
   MultiSelect,
   MultiSelectContent,
-  MultiSelectGroup,
   MultiSelectInput,
-  MultiSelectItem,
   MultiSelectTrigger,
   MultiSelectValue,
 } from '@/registry/default/ui-fragments/multi-select';
 
 export default function MultiSelectInlineCreatable() {
   const [values, setValues] = useState<string[]>([]);
-  const [options, setOptions] = useState([
+  const [tags, setTags] = useState([
     'bug',
     'feature',
     'enhancement',
@@ -23,13 +21,12 @@ export default function MultiSelectInlineCreatable() {
   return (
     <MultiSelect
       mode="inline"
+      creatable
+      items={tags.map((tag) => ({ value: tag, label: tag }))}
       values={values}
       onValuesChange={(next) => {
         setValues(next);
-        const newTags = next.filter((v) => !options.includes(v));
-        if (newTags.length > 0) {
-          setOptions((prev) => [...prev, ...newTags]);
-        }
+        setTags((prev) => [...new Set([...prev, ...next])]);
       }}
     >
       <MultiSelectTrigger className="w-[320px] flex-wrap">
@@ -40,15 +37,7 @@ export default function MultiSelectInlineCreatable() {
         />
         <MultiSelectInput placeholder="Search or create..." />
       </MultiSelectTrigger>
-      <MultiSelectContent creatable>
-        <MultiSelectGroup>
-          {options.map((tag) => (
-            <MultiSelectItem key={tag} value={tag}>
-              {tag}
-            </MultiSelectItem>
-          ))}
-        </MultiSelectGroup>
-      </MultiSelectContent>
+      <MultiSelectContent />
     </MultiSelect>
   );
 }

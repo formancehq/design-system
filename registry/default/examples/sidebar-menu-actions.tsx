@@ -59,13 +59,13 @@ export default function SidebarMenuActions() {
                       <span>{ledger}</span>
                     </SidebarMenuButton>
                     <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <SidebarMenuAction showOnHover>
-                          <MoreHorizontalIcon />
-                          <span className="sr-only">
-                            More options for {ledger}
-                          </span>
-                        </SidebarMenuAction>
+                      <DropdownMenuTrigger
+                        render={<SidebarMenuAction showOnHover />}
+                      >
+                        <MoreHorizontalIcon />
+                        <span className="sr-only">
+                          More options for {ledger}
+                        </span>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent side="right" align="start">
                         <DropdownMenuItem>Rename</DropdownMenuItem>

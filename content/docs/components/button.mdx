@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/button
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install class-variance-authority lucide-react radix-ui
+npm install @base-ui/react class-variance-authority lucide-react
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -99,9 +99,15 @@ import { Button } from '@/components/ui/button'
 
 <ComponentPreview name="button-loading" />
 
-### As Child
+### As Link
 
-<ComponentPreview name="button-as-child" />
+For a link that looks like a button, put `cn(buttonVariants())` on the link. Do not use `render` with a link: `Button` gives it `role="button"`, so a screen reader does not announce a link.
+
+<ComponentPreview name="button-as-link" />
+
+### In a form
+
+The default `type` is `"button"`. Set `type="submit"` on the button that submits the form.
 
 ### Wrap
 
@@ -134,4 +140,4 @@ Set `variant="field"` for the trigger of a combobox or a picker. It has the outl
 | `wrap`          | `boolean`                                                                            | `false`     | Let the label go on more than one line. The height grows. The minimum height is the size's height. |
 | `notClickable`  | `boolean`                                                                            | `false`     | Remove the pointer events and the focus ring.                                                  |
 | `loading`       | `boolean`                                                                            | `false`     | Show a spinner after the label.                                                                |
-| `asChild`       | `boolean`                                                                            | `false`     | Render the child, for example a link.                                                          |
+| `render`        | `ReactElement \| (props, state) => ReactElement`                                     | -           | Replace the rendered element. Set `nativeButton={false}` if it is not a `<button>`.            |

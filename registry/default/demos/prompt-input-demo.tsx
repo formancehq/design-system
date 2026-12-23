@@ -168,16 +168,18 @@ export default function PromptInputDemo() {
               <PlusIcon />
             </InputGroupButton>
             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <InputGroupButton
-                  size="sm"
-                  variant="outline"
-                  aria-label={`Model: ${currentModel.name}`}
-                  className="ml-auto"
-                >
-                  {currentModel.name}
-                  <ChevronDownIcon />
-                </InputGroupButton>
+              <DropdownMenuTrigger
+                render={
+                  <InputGroupButton
+                    size="sm"
+                    variant="outline"
+                    aria-label={`Model: ${currentModel.name}`}
+                    className="ml-auto"
+                  />
+                }
+              >
+                {currentModel.name}
+                <ChevronDownIcon />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-48">
                 <DropdownMenuRadioGroup value={model} onValueChange={setModel}>
@@ -187,7 +189,11 @@ export default function PromptInputDemo() {
                       <DropdownMenuGroup>
                         <DropdownMenuLabel>{provider.name}</DropdownMenuLabel>
                         {provider.models.map((item) => (
-                          <DropdownMenuRadioItem key={item.id} value={item.id}>
+                          <DropdownMenuRadioItem
+                            key={item.id}
+                            value={item.id}
+                            closeOnClick
+                          >
                             {item.name}
                           </DropdownMenuRadioItem>
                         ))}
@@ -198,16 +204,18 @@ export default function PromptInputDemo() {
               </DropdownMenuContent>
             </DropdownMenu>
             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <InputGroupButton
-                  size="sm"
-                  variant="outline"
-                  aria-label={`Effort: ${currentEffort.name}`}
-                >
-                  <span className="text-muted-foreground">Effort</span>
-                  {currentEffort.name}
-                  <ChevronDownIcon />
-                </InputGroupButton>
+              <DropdownMenuTrigger
+                render={
+                  <InputGroupButton
+                    size="sm"
+                    variant="outline"
+                    aria-label={`Effort: ${currentEffort.name}`}
+                  />
+                }
+              >
+                <span className="text-muted-foreground">Effort</span>
+                {currentEffort.name}
+                <ChevronDownIcon />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-36">
                 <DropdownMenuGroup>
@@ -217,7 +225,11 @@ export default function PromptInputDemo() {
                     onValueChange={setEffort}
                   >
                     {efforts.map((item) => (
-                      <DropdownMenuRadioItem key={item.id} value={item.id}>
+                      <DropdownMenuRadioItem
+                        key={item.id}
+                        value={item.id}
+                        closeOnClick
+                      >
                         {item.name}
                       </DropdownMenuRadioItem>
                     ))}

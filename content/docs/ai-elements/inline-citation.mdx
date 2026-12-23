@@ -15,11 +15,13 @@ npx shadcn@latest add @formance/hover-card @formance/button
 ## Usage
 
 ```tsx
-<HoverCard openDelay={10} closeDelay={100}>
-  <HoverCardTrigger asChild>
-    <Button variant="secondary" size="sm">
-      {hostname}
-    </Button>
+<HoverCard>
+  <HoverCardTrigger
+    delay={10}
+    closeDelay={100}
+    render={<Button variant="secondary" size="sm" />}
+  >
+    {hostname}
   </HoverCardTrigger>
   <HoverCardContent className="flex w-64 flex-col gap-1">
     <div className="font-medium">{title}</div>

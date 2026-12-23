@@ -12,8 +12,8 @@ import { Input } from '@/registry/default/ui/input';
 export default function PopoverDemo() {
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button variant="outline">Open Popover</Button>
+      <PopoverTrigger render={<Button variant="outline" />}>
+        Open Popover
       </PopoverTrigger>
       <PopoverContent>
         <div className="space-y-3">

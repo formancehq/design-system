@@ -82,4 +82,14 @@ function AlertContent({ className, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
-export { Alert, AlertContent, AlertDescription, AlertTitle };
+function AlertAction({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="alert-action"
+      className={cn('absolute top-2 right-2', className)}
+      {...props}
+    />
+  );
+}
+
+export { Alert, AlertAction, AlertContent, AlertDescription, AlertTitle };

@@ -54,9 +54,11 @@ export default function AttachmentTriggerDemo() {
             <XIcon />
           </AttachmentAction>
         </AttachmentActions>
-        <DialogTrigger asChild>
-          <AttachmentTrigger aria-label="Preview research-summary.pdf" />
-        </DialogTrigger>
+        <DialogTrigger
+          render={
+            <AttachmentTrigger aria-label="Preview research-summary.pdf" />
+          }
+        />
       </Attachment>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>

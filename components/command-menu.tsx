@@ -105,22 +105,21 @@ export function CommandMenu() {
 
   return (
     // Not `CommandDialog`: this menu shows its own `Esc` mark in place of the
-    // corner close button, and Escape clears a query before it closes — which
-    // Radix only lets `DialogContent` decide.
+    // corner close button, and Escape clears a query before it closes.
     <Dialog
       open={open}
-      onOpenChange={(nextOpen) => (nextOpen ? setOpen(true) : close())}
-    >
-      <DialogContent
-        className="overflow-hidden p-0"
-        showCloseButton={false}
-        onEscapeKeyDown={(event) => {
-          if (query === '') return;
-
-          event.preventDefault();
+      onOpenChange={(nextOpen, eventDetails) => {
+        if (nextOpen) {
+          setOpen(true);
+        } else if (eventDetails.reason === 'escape-key' && query !== '') {
+          eventDetails.cancel();
           setQuery('');
-        }}
-      >
+        } else {
+          close();
+        }
+      }}
+    >
+      <DialogContent className="overflow-hidden p-0" showCloseButton={false}>
         <DialogHeader className="sr-only">
           <DialogTitle>Command Menu</DialogTitle>
           <DialogDescription>

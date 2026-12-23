@@ -11,26 +11,26 @@ export default function TooltipSide() {
   return (
     <div className="flex gap-4">
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="outline">Top</Button>
+        <TooltipTrigger render={<Button variant="outline" />}>
+          Top
         </TooltipTrigger>
         <TooltipContent side="top">Tooltip on top</TooltipContent>
       </Tooltip>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="outline">Right</Button>
+        <TooltipTrigger render={<Button variant="outline" />}>
+          Right
         </TooltipTrigger>
         <TooltipContent side="right">Tooltip on right</TooltipContent>
       </Tooltip>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="outline">Bottom</Button>
+        <TooltipTrigger render={<Button variant="outline" />}>
+          Bottom
         </TooltipTrigger>
         <TooltipContent side="bottom">Tooltip on bottom</TooltipContent>
       </Tooltip>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="outline">Left</Button>
+        <TooltipTrigger render={<Button variant="outline" />}>
+          Left
         </TooltipTrigger>
         <TooltipContent side="left">Tooltip on left</TooltipContent>
       </Tooltip>

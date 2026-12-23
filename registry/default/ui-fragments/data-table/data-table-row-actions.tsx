@@ -18,14 +18,16 @@ export type TDataTableRowActionsProps = {
 export function DataTableRowActions({ children }: TDataTableRowActionsProps) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          className="flex size-8 p-0 data-[state=open]:bg-muted"
-        >
-          <Ellipsis className="size-4" />
-          <span className="sr-only">Open menu</span>
-        </Button>
+      <DropdownMenuTrigger
+        render={
+          <Button
+            variant="ghost"
+            className="flex size-8 p-0 data-popup-open:bg-muted"
+          />
+        }
+      >
+        <Ellipsis className="size-4" />
+        <span className="sr-only">Open menu</span>
       </DropdownMenuTrigger>
       {children}
     </DropdownMenu>

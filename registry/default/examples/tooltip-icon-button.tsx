@@ -13,26 +13,22 @@ export default function TooltipIconButton() {
   return (
     <div className="flex gap-2">
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="outline" size="icon-md">
-            <PencilIcon />
-          </Button>
+        <TooltipTrigger render={<Button variant="outline" size="icon-md" />}>
+          <PencilIcon />
         </TooltipTrigger>
         <TooltipContent>Edit</TooltipContent>
       </Tooltip>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="outline" size="icon-md">
-            <CopyIcon />
-          </Button>
+        <TooltipTrigger render={<Button variant="outline" size="icon-md" />}>
+          <CopyIcon />
         </TooltipTrigger>
         <TooltipContent>Copy</TooltipContent>
       </Tooltip>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="destructive" size="icon-md">
-            <TrashIcon />
-          </Button>
+        <TooltipTrigger
+          render={<Button variant="destructive" size="icon-md" />}
+        >
+          <TrashIcon />
         </TooltipTrigger>
         <TooltipContent>Delete</TooltipContent>
       </Tooltip>

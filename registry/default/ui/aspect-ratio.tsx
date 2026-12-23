@@ -1,11 +1,21 @@
-'use client';
+import * as React from 'react';
 
-import { AspectRatio as AspectRatioPrimitive } from 'radix-ui';
+import { cn } from '@/lib/utils';
 
-function AspectRatio(
-  props: React.ComponentProps<typeof AspectRatioPrimitive.Root>
-) {
-  return <AspectRatioPrimitive.Root data-slot="aspect-ratio" {...props} />;
+function AspectRatio({
+  ratio = 1,
+  className,
+  style,
+  ...props
+}: React.ComponentProps<'div'> & { ratio?: number }) {
+  return (
+    <div
+      data-slot="aspect-ratio"
+      style={{ '--ratio': ratio, ...style } as React.CSSProperties}
+      className={cn('relative aspect-(--ratio)', className)}
+      {...props}
+    />
+  );
 }
 
 export { AspectRatio };

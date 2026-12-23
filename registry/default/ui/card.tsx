@@ -1,5 +1,6 @@
-import { cva, VariantProps } from 'class-variance-authority';
-import { Slot as SlotPrimitive } from 'radix-ui';
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
+import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '@/lib/utils';
@@ -24,14 +25,16 @@ const cardVariants = cva(
   }
 );
 
-type CardProps = React.HTMLAttributes<HTMLDivElement> &
-  VariantProps<typeof cardVariants>;
-
-function Card({ className, variant, isDisabled, ...props }: CardProps) {
+function Card({
+  className,
+  variant,
+  isDisabled,
+  ...props
+}: React.ComponentProps<'div'> & VariantProps<typeof cardVariants>) {
   return (
     <div
       data-slot="card"
-      className={cn(cardVariants({ variant, isDisabled, className }))}
+      className={cn(cardVariants({ variant, isDisabled }), className)}
       {...props}
     />
   );
@@ -52,18 +55,22 @@ function CardHeader({ className, ...props }: React.ComponentProps<'div'>) {
 
 function CardTitle({
   className,
-  asChild = false,
+  render,
   ...props
-}: React.ComponentProps<'div'> & { asChild?: boolean }) {
-  const Comp = asChild ? SlotPrimitive.Slot : 'div';
-
-  return (
-    <Comp
-      data-slot="card-title"
-      className={cn('leading-none font-heading font-medium', className)}
-      {...props}
-    />
-  );
+}: useRender.ComponentProps<'div'>) {
+  return useRender({
+    defaultTagName: 'div',
+    props: mergeProps<'div'>(
+      {
+        className: cn('leading-none font-heading font-medium', className),
+      },
+      props
+    ),
+    render,
+    state: {
+      slot: 'card-title',
+    },
+  });
 }
 
 function CardDescription({ className, ...props }: React.ComponentProps<'div'>) {
@@ -102,7 +109,7 @@ function CardContent({ className, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
-const cardFooterVariant = cva('flex gap-2 border-t p-4 px-6 justify-start', {
+const cardFooterVariants = cva('flex gap-2 border-t p-4 px-6 justify-start', {
   variants: {
     variant: {
       isInformative:
@@ -116,14 +123,16 @@ const cardFooterVariant = cva('flex gap-2 border-t p-4 px-6 justify-start', {
   },
 });
 
-type CardFooterProps = React.HTMLAttributes<HTMLDivElement> &
-  VariantProps<typeof cardFooterVariant>;
-
-function CardFooter({ className, variant, align, ...props }: CardFooterProps) {
+function CardFooter({
+  className,
+  variant,
+  align,
+  ...props
+}: React.ComponentProps<'div'> & VariantProps<typeof cardFooterVariants>) {
   return (
     <div
       data-slot="card-footer"
-      className={cn(cardFooterVariant({ variant, align }), className)}
+      className={cn(cardFooterVariants({ variant, align }), className)}
       {...props}
     />
   );

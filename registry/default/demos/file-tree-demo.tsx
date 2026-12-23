@@ -61,16 +61,18 @@ function FileTreeNode({
     case 'folder':
       return (
         <Collapsible defaultOpen className="group/folder">
-          <CollapsibleTrigger asChild>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="w-full justify-start gap-1.5 font-normal aria-expanded:bg-transparent aria-expanded:hover:bg-muted dark:aria-expanded:hover:bg-muted/50"
-            >
-              <ChevronRightIcon className="size-4 shrink-0 transition-transform group-data-[state=open]/folder:rotate-90" />
-              <FolderIcon className="size-4 shrink-0" />
-              {node.name}
-            </Button>
+          <CollapsibleTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="sm"
+                className="w-full justify-start gap-1.5 font-normal aria-expanded:bg-transparent aria-expanded:hover:bg-muted dark:aria-expanded:hover:bg-muted/50"
+              />
+            }
+          >
+            <ChevronRightIcon className="size-4 shrink-0 transition-transform group-data-open/folder:rotate-90" />
+            <FolderIcon className="size-4 shrink-0" />
+            {node.name}
           </CollapsibleTrigger>
           <CollapsibleContent>
             <div className="ml-4 flex flex-col">

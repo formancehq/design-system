@@ -82,13 +82,12 @@ export default function StepperWorkflowStatus() {
   return (
     <div className="flex w-full max-w-md flex-col gap-6">
       <ToggleGroup
-        type="single"
         variant="outline"
         size="sm"
         aria-label="Status of the current step"
-        value={status}
-        onValueChange={(value) => {
-          if (value) setStatus(value as TStepperStatus);
+        value={[status]}
+        onValueChange={([value]) => {
+          if (value) setStatus(value);
         }}
       >
         {Object.entries(SCENARIOS).map(([value, { label }]) => (

@@ -1,7 +1,8 @@
+import { Input as InputPrimitive } from '@base-ui/react/input';
+import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cn } from '@/lib/utils';
-import { cva, VariantProps } from 'class-variance-authority';
 
 const inputVariants = cva(
   [
@@ -29,15 +30,19 @@ const inputVariants = cva(
   }
 );
 
-type InputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> &
-  VariantProps<typeof inputVariants>;
-
-function Input({ className, size, font, type, ...props }: InputProps) {
+function Input({
+  className,
+  type,
+  size = 'md',
+  font = 'sans',
+  ...props
+}: Omit<React.ComponentProps<'input'>, 'size'> &
+  VariantProps<typeof inputVariants>) {
   return (
-    <input
+    <InputPrimitive
       type={type}
       data-slot="input"
-      className={cn(inputVariants({ size, font, className }))}
+      className={cn(inputVariants({ size, font }), className)}
       {...props}
     />
   );

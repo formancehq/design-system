@@ -172,6 +172,10 @@ export default function MessageScrollerAnimation() {
         </CardContent>
         <CardFooter className="items-center gap-2">
           <Select
+            items={Object.entries(animations).map(([value, { label }]) => ({
+              value,
+              label,
+            }))}
             value={animation}
             onValueChange={(value) => {
               if (value === 'rise' || value === 'pop' || value === 'fade') {

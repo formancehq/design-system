@@ -12,25 +12,25 @@ import {
 export default function MarkerLinkButton() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-8 py-12">
-      <Marker asChild>
-        <a href="#links-and-buttons">
-          <MarkerIcon>
-            <FileTextIcon />
-          </MarkerIcon>
-          <MarkerContent>View the schema diff</MarkerContent>
-        </a>
+      <Marker render={<a href="#links-and-buttons" />}>
+        <MarkerIcon>
+          <FileTextIcon />
+        </MarkerIcon>
+        <MarkerContent>View the schema diff</MarkerContent>
       </Marker>
-      <Marker asChild>
-        <button
-          type="button"
-          className="transition-colors hover:text-foreground"
-          onClick={() => toast('Reverting the last edit…')}
-        >
-          <MarkerIcon>
-            <RotateCcwIcon />
-          </MarkerIcon>
-          <MarkerContent>Revert this edit</MarkerContent>
-        </button>
+      <Marker
+        render={
+          <button
+            type="button"
+            className="transition-colors hover:text-foreground"
+            onClick={() => toast('Reverting the last edit…')}
+          />
+        }
+      >
+        <MarkerIcon>
+          <RotateCcwIcon />
+        </MarkerIcon>
+        <MarkerContent>Revert this edit</MarkerContent>
       </Marker>
     </div>
   );

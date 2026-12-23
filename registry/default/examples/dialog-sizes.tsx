@@ -17,8 +17,8 @@ export default function DialogSizes() {
     <div className="flex flex-wrap gap-2">
       {sizes.map((size) => (
         <Dialog key={size}>
-          <DialogTrigger asChild>
-            <Button variant="outline">{size}</Button>
+          <DialogTrigger render={<Button variant="outline" />}>
+            {size}
           </DialogTrigger>
           <DialogContent size={size}>
             <DialogHeader>

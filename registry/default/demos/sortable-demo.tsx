@@ -33,14 +33,16 @@ export default function SortableDemo() {
             value={item.id}
             className="flex items-center gap-2 rounded-md border bg-background px-3 py-2"
           >
-            <SortableItemHandle asChild>
-              <button
-                type="button"
-                className="shrink-0 text-muted-foreground hover:text-foreground"
-              >
-                <GripVertical className="size-4" />
-                <span className="sr-only">Drag to reorder</span>
-              </button>
+            <SortableItemHandle
+              render={
+                <button
+                  type="button"
+                  className="shrink-0 text-muted-foreground hover:text-foreground"
+                />
+              }
+            >
+              <GripVertical className="size-4" />
+              <span className="sr-only">Drag to reorder</span>
             </SortableItemHandle>
             <span className="font-mono text-sm">{item.label}</span>
           </SortableItem>

@@ -156,11 +156,12 @@ export default function FilterBuilderDataTable() {
       toolbarRight={
         // The same question, as the JSON the ledger reads.
         <Popover>
-          <PopoverTrigger asChild>
-            <Button type="button" variant="outline" className="gap-2">
-              <Code className="size-4" />
-              Inspect query
-            </Button>
+          <PopoverTrigger
+            className="gap-2"
+            render={<Button type="button" variant="outline" />}
+          >
+            <Code className="size-4" />
+            Inspect query
           </PopoverTrigger>
           <PopoverContent align="end" className="w-96 border-none p-0">
             <CodeSnippet

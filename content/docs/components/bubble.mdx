@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/bubble
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install class-variance-authority radix-ui
+npm install class-variance-authority @base-ui/react
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -81,7 +81,7 @@ BubbleGroup
 - Start and end alignment, for the user and for the assistant.
 - Reactions that attach to the edge of the bubble, with a side and an alignment.
 - A bubble is as wide as its content, to a maximum of 80% of the container.
-- `asChild` on `BubbleContent` makes a link bubble or a button bubble.
+- `render` on `BubbleContent` makes a link bubble or a button bubble.
 - Each part accepts `className`.
 
 ## Examples
@@ -135,14 +135,14 @@ Use `BubbleGroup` to group consecutive bubbles from the same sender. Set
 
 ### Links and buttons
 
-Set `asChild` on `BubbleContent` to render a bubble as a link or as a button.
+Set `render` on `BubbleContent` to render a bubble as a link or as a button.
 
 <ComponentPreview name="bubble-link-button" />
 
 ```tsx
 <Bubble variant="muted">
-  <BubbleContent asChild>
-    <button type="button">Explain my chart of accounts</button>
+  <BubbleContent render={<button type="button" />}>
+    Explain my chart of accounts
   </BubbleContent>
 </Bubble>
 ```
@@ -179,7 +179,7 @@ for example the full error of a failed action.
 
 ### Suggestions
 
-Use `asChild` buttons in a `BubbleGroup` to show replies the user can pick.
+Use button bubbles in a `BubbleGroup` to show replies the user can pick.
 
 <ComponentPreview name="bubble-suggestions" />
 
@@ -196,7 +196,7 @@ Use `destructive` when the assistant cannot complete a request.
   on `BubbleReactions`, so the row is announced one time.
 - When a reaction is interactive, use a button. Give an `aria-label` to a
   button that has only an icon.
-- When a bubble is interactive, use a real `<button>` or `<a>` with `asChild`.
+- When a bubble is interactive, use a real `<button>` or `<a>` with `render`.
   `BubbleContent` shows a focus ring, and the text of the bubble is the
   accessible name.
 - A variant gives meaning with color. Also give the meaning in the text, the
@@ -214,10 +214,10 @@ Use `destructive` when the assistant cannot complete a request.
 
 ### BubbleContent
 
-| Prop        | Type      | Default | Description                                       |
-| ----------- | --------- | ------- | ------------------------------------------------- |
-| `asChild`   | `boolean` | `false` | Render the child, for example a button or a link. |
-| `className` | `string`  | -       | More classes for the content.                     |
+| Prop        | Type           | Default   | Description                                            |
+| ----------- | -------------- | --------- | ------------------------------------------------------ |
+| `render`    | `ReactElement` | `<div />` | The element to render, for example a button or a link. |
+| `className` | `string`       | -         | More classes for the content.                          |
 
 ### BubbleReactions
 

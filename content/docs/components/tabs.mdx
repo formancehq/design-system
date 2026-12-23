@@ -45,7 +45,7 @@ npx shadcn@latest add @formance/tabs
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install radix-ui class-variance-authority
+npm install @base-ui/react class-variance-authority
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -85,6 +85,20 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 </Tabs>
 ```
 
+### Tabs as links
+
+Use `render` with `nativeButton={false}`. Do not set `data-active` yourself: it replaces the one that the component sets.
+
+```tsx
+<TabsTrigger
+  value="accounts"
+  nativeButton={false}
+  render={<Link href="/accounts" />}
+>
+  Accounts
+</TabsTrigger>
+```
+
 ## API reference
 
 ### Tabs
@@ -92,7 +106,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 | Prop          | Type                         | Default        | Description                            |
 | ------------- | ---------------------------- | -------------- | -------------------------------------- |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The direction of the triggers.         |
-| `...props`    | `TabsPrimitive.Root` props   | -              | Props given to the Radix `Tabs.Root`.  |
+| `...props`    | `TabsPrimitive.Root` props   | -              | Props given to the Base UI `Tabs.Root`. |
 
 ### TabsList
 
@@ -100,11 +114,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 | ---------- | -------------------------- | ----------- | --------------------------------------------------------------------------------------------------- |
 | `variant`  | `"default" \| "line"`      | `"default"` | The visual treatment.                                                                               |
 | `scroll`   | `boolean`                  | `false`     | Horizontal orientation only. The list is never wider than its container and scrolls when its triggers do not fit. |
-| `...props` | `TabsPrimitive.List` props | -           | Props given to the Radix `Tabs.List`.                                                               |
+| `...props` | `TabsPrimitive.List` props | -           | Props given to the Base UI `Tabs.List`. Set `activateOnFocus` to open a tab when the arrow keys move to it. |
 
 ### TabsTrigger
 
 | Prop       | Type                          | Default | Description                                            |
 | ---------- | ----------------------------- | ------- | ------------------------------------------------------ |
 | `value`    | `string`                      | -       | Required. The value of the tab that the trigger opens. |
-| `...props` | `TabsPrimitive.Trigger` props | -       | Props given to the Radix `Tabs.Trigger`.               |
+| `...props` | `TabsPrimitive.Tab` props     | -       | Props given to the Base UI `Tabs.Tab`.                 |

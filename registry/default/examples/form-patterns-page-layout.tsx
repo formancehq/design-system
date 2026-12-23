@@ -54,6 +54,13 @@ const schema = z.object({
 
 type TFormValues = z.infer<typeof schema>;
 
+const TIMEZONES = [
+  { label: 'UTC', value: 'utc' },
+  { label: 'Europe/Paris', value: 'europe-paris' },
+  { label: 'America/New_York', value: 'america-new-york' },
+  { label: 'Asia/Tokyo', value: 'asia-tokyo' },
+];
+
 export default function FormPatternsPageLayout() {
   const {
     register,
@@ -156,21 +163,21 @@ export default function FormPatternsPageLayout() {
                 </FieldLabel>
                 <FieldContent>
                   <Select
+                    items={TIMEZONES}
                     defaultValue="utc"
                     onValueChange={(v) =>
-                      setValue('timezone', v, { shouldDirty: true })
+                      setValue('timezone', v ?? '', { shouldDirty: true })
                     }
                   >
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="utc">UTC</SelectItem>
-                      <SelectItem value="europe-paris">Europe/Paris</SelectItem>
-                      <SelectItem value="america-new-york">
-                        America/New_York
-                      </SelectItem>
-                      <SelectItem value="asia-tokyo">Asia/Tokyo</SelectItem>
+                      {TIMEZONES.map((timezone) => (
+                        <SelectItem key={timezone.value} value={timezone.value}>
+                          {timezone.label}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </FieldContent>

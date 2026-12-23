@@ -3,25 +3,23 @@
 import {
   MultiSelect,
   MultiSelectContent,
-  MultiSelectGroup,
-  MultiSelectItem,
   MultiSelectTrigger,
   MultiSelectValue,
 } from '@/registry/default/ui-fragments/multi-select';
 
+const environments = [
+  { value: 'production', label: 'Production' },
+  { value: 'staging', label: 'Staging' },
+  { value: 'development', label: 'Development' },
+];
+
 export default function MultiSelectNoSearch() {
   return (
-    <MultiSelect>
+    <MultiSelect items={environments}>
       <MultiSelectTrigger className="w-[280px]">
         <MultiSelectValue placeholder="Select environment..." />
       </MultiSelectTrigger>
-      <MultiSelectContent search={false}>
-        <MultiSelectGroup>
-          <MultiSelectItem value="production">Production</MultiSelectItem>
-          <MultiSelectItem value="staging">Staging</MultiSelectItem>
-          <MultiSelectItem value="development">Development</MultiSelectItem>
-        </MultiSelectGroup>
-      </MultiSelectContent>
+      <MultiSelectContent search={false} />
     </MultiSelect>
   );
 }

@@ -1,54 +1,20 @@
 'use client';
 
-import { Collapsible as CollapsiblePrimitive } from 'radix-ui';
-import * as React from 'react';
+import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible';
 
-type CollapsibleProps = {
-  open?: boolean;
-  defaultOpen?: boolean;
-  onOpenChange?: (open: boolean) => void;
-  disabled?: boolean;
-  children?: React.ReactNode;
-  className?: string;
-} & Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'className'>;
-
-type CollapsibleTriggerProps = {
-  asChild?: boolean;
-  children?: React.ReactNode;
-  className?: string;
-} & Omit<
-  React.ButtonHTMLAttributes<HTMLButtonElement>,
-  'children' | 'className'
->;
-
-type CollapsibleContentProps = {
-  forceMount?: boolean;
-  children?: React.ReactNode;
-  className?: string;
-} & Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'className'>;
-
-function Collapsible(props: CollapsibleProps) {
+function Collapsible({ ...props }: CollapsiblePrimitive.Root.Props) {
   return <CollapsiblePrimitive.Root data-slot="collapsible" {...props} />;
 }
 
-function CollapsibleTrigger(props: CollapsibleTriggerProps) {
+function CollapsibleTrigger({ ...props }: CollapsiblePrimitive.Trigger.Props) {
   return (
-    <CollapsiblePrimitive.CollapsibleTrigger
-      data-slot="collapsible-trigger"
-      {...props}
-    />
+    <CollapsiblePrimitive.Trigger data-slot="collapsible-trigger" {...props} />
   );
 }
 
-function CollapsibleContent(props: CollapsibleContentProps) {
-  const { forceMount, ...contentProps } = props;
-
+function CollapsibleContent({ ...props }: CollapsiblePrimitive.Panel.Props) {
   return (
-    <CollapsiblePrimitive.CollapsibleContent
-      data-slot="collapsible-content"
-      forceMount={forceMount || undefined}
-      {...contentProps}
-    />
+    <CollapsiblePrimitive.Panel data-slot="collapsible-content" {...props} />
   );
 }
 

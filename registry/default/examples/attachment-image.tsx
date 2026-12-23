@@ -52,14 +52,16 @@ export default function AttachmentImage() {
               <XIcon />
             </AttachmentAction>
           </AttachmentActions>
-          <AttachmentTrigger asChild>
-            <a
-              href={image.src}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Open ${image.name}`}
-            />
-          </AttachmentTrigger>
+          <AttachmentTrigger
+            render={
+              <a
+                href={image.src}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open ${image.name}`}
+              />
+            }
+          />
         </Attachment>
       ))}
     </AttachmentGroup>

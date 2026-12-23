@@ -68,30 +68,36 @@ export function ChartOfAccounts({
       {!hideToolbar && (
         <div className="absolute right-2.5 top-2.5 flex items-center gap-1">
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="outline"
-                size="icon-sm"
-                aria-label={showDetails ? 'Hide details' : 'Show details'}
-                onClick={() => setShowDetails((v) => !v)}
-              >
-                {showDetails ? <Eye /> : <EyeOff />}
-              </Button>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="outline"
+                  size="icon-sm"
+                  aria-label={showDetails ? 'Hide details' : 'Show details'}
+                  onClick={() => setShowDetails((v) => !v)}
+                />
+              }
+            >
+              {showDetails ? <Eye /> : <EyeOff />}
             </TooltipTrigger>
             <TooltipContent>
               {showDetails ? 'Hide details' : 'Show details'}
             </TooltipContent>
           </Tooltip>
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="outline"
-                size="icon-sm"
-                aria-label={expanded === false ? 'Expand all' : 'Collapse all'}
-                onClick={() => setExpanded((v) => !(v ?? true))}
-              >
-                {expanded === false ? <ChevronsUpDown /> : <ChevronsDownUp />}
-              </Button>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="outline"
+                  size="icon-sm"
+                  aria-label={
+                    expanded === false ? 'Expand all' : 'Collapse all'
+                  }
+                  onClick={() => setExpanded((v) => !(v ?? true))}
+                />
+              }
+            >
+              {expanded === false ? <ChevronsUpDown /> : <ChevronsDownUp />}
             </TooltipTrigger>
             <TooltipContent>
               {expanded === false ? 'Expand all' : 'Collapse all'}

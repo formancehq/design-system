@@ -9,7 +9,7 @@ import {
 
 export default function ToggleGroupDisabled() {
   return (
-    <ToggleGroup type="multiple" disabled>
+    <ToggleGroup multiple disabled>
       <ToggleGroupItem value="bold" aria-label="Toggle bold">
         <Bold className="size-4" />
       </ToggleGroupItem>

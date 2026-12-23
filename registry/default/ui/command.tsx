@@ -36,11 +36,12 @@ function CommandDialog({
   className,
   showCloseButton = true,
   ...props
-}: React.ComponentProps<typeof Dialog> & {
+}: Omit<React.ComponentProps<typeof Dialog>, 'children'> & {
   title?: string;
   description?: string;
   className?: string;
   showCloseButton?: boolean;
+  children: React.ReactNode;
 }) {
   return (
     <Dialog {...props}>
@@ -48,16 +49,14 @@ function CommandDialog({
         className={cn('overflow-hidden p-0', className)}
         showCloseButton={showCloseButton}
       >
-        {/* Radix names the dialog from the title it finds inside the content,
-            and `Dialog` renders its children in place — so the header belongs
-            in here, not beside `DialogContent`. */}
+        {/* `Dialog` renders its children in place, open or not — so the header
+            that names the dialog belongs in here, not beside
+            `DialogContent`. */}
         <DialogHeader className="sr-only">
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
-        {/* No row restyling from out here: `CommandItem` owns a row's metrics,
-            so a list keeps the same shape in a dialog and in a popover. */}
-        <Command>{children}</Command>
+        {children}
       </DialogContent>
     </Dialog>
   );
@@ -102,12 +101,13 @@ function CommandList({
 }
 
 function CommandEmpty({
+  className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Empty>) {
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
-      className="py-6 text-center text-sm"
+      className={cn('py-6 text-center text-sm', className)}
       {...props}
     />
   );

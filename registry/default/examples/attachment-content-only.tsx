@@ -41,14 +41,16 @@ export default function AttachmentContentOnly() {
             <AttachmentContent>
               <AttachmentTitle>Formance Cloud</AttachmentTitle>
             </AttachmentContent>
-            <AttachmentTrigger asChild>
-              <a
-                href="https://www.formance.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Open Formance Cloud"
-              />
-            </AttachmentTrigger>
+            <AttachmentTrigger
+              render={
+                <a
+                  href="https://www.formance.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open Formance Cloud"
+                />
+              }
+            />
           </Attachment>
         </div>
       </div>
@@ -88,14 +90,16 @@ export default function AttachmentContentOnly() {
                 docs.formance.com/ledger
               </AttachmentDescription>
             </AttachmentContent>
-            <AttachmentTrigger asChild>
-              <a
-                href="https://docs.formance.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Open Postings and balances"
-              />
-            </AttachmentTrigger>
+            <AttachmentTrigger
+              render={
+                <a
+                  href="https://docs.formance.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open Postings and balances"
+                />
+              }
+            />
           </Attachment>
         </div>
       </div>

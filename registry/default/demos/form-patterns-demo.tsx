@@ -29,7 +29,6 @@ import { InputPassword } from '@/registry/default/ui/input-password';
 import {
   MultiSelect,
   MultiSelectContent,
-  MultiSelectItem,
   MultiSelectTrigger,
   MultiSelectValue,
 } from '@/registry/default/ui-fragments/multi-select';
@@ -86,6 +85,18 @@ const formSchema = z.object({
 });
 
 type TFormValues = z.infer<typeof formSchema>;
+
+const REGIONS = [
+  { label: 'US East (Virginia)', value: 'us-east-1' },
+  { label: 'US West (Oregon)', value: 'us-west-2' },
+  { label: 'EU West (Paris)', value: 'eu-west-1' },
+];
+
+const SCHEMAS = [
+  { label: 'public', value: 'public' },
+  { label: 'auth', value: 'auth' },
+  { label: 'storage', value: 'storage' },
+];
 
 const fakeApiKey = 'sk_live_51H3x4mpl3_4nd_53cur3_k3y_1234567890';
 const fakeProjectId = 'nmwlogxtciqneytirjlf';
@@ -379,18 +390,21 @@ export default function FormPatternsDemo() {
             </FieldLabel>
             <FieldContent>
               <Select
+                items={REGIONS}
                 value={form.watch('region')}
                 onValueChange={(v) =>
-                  form.setValue('region', v, { shouldDirty: true })
+                  form.setValue('region', v ?? '', { shouldDirty: true })
                 }
               >
                 <SelectTrigger>
                   <SelectValue placeholder="Select an option" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="us-east-1">US East (Virginia)</SelectItem>
-                  <SelectItem value="us-west-2">US West (Oregon)</SelectItem>
-                  <SelectItem value="eu-west-1">EU West (Paris)</SelectItem>
+                  {REGIONS.map((region) => (
+                    <SelectItem key={region.value} value={region.value}>
+                      {region.label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </FieldContent>
@@ -408,6 +422,7 @@ export default function FormPatternsDemo() {
             </FieldLabel>
             <FieldContent>
               <MultiSelect
+                items={SCHEMAS}
                 values={schemas}
                 onValuesChange={(v) => {
                   setSchemas(v);
@@ -417,11 +432,7 @@ export default function FormPatternsDemo() {
                 <MultiSelectTrigger>
                   <MultiSelectValue placeholder="Select schemas..." />
                 </MultiSelectTrigger>
-                <MultiSelectContent>
-                  <MultiSelectItem value="public">public</MultiSelectItem>
-                  <MultiSelectItem value="auth">auth</MultiSelectItem>
-                  <MultiSelectItem value="storage">storage</MultiSelectItem>
-                </MultiSelectContent>
+                <MultiSelectContent />
               </MultiSelect>
             </FieldContent>
           </Field>
@@ -496,17 +507,15 @@ export default function FormPatternsDemo() {
             </FieldLabel>
             <FieldContent>
               <Popover>
-                <PopoverTrigger asChild>
-                  <Button
-                    variant="outline"
-                    className={cn(
-                      'w-full justify-start text-left font-normal',
-                      !date && 'text-muted-foreground'
-                    )}
-                  >
-                    <CalendarIcon className="mr-2 size-4" />
-                    {date ? formatDate(date) : 'Pick a date'}
-                  </Button>
+                <PopoverTrigger
+                  className={cn(
+                    'w-full justify-start text-left font-normal',
+                    !date && 'text-muted-foreground'
+                  )}
+                  render={<Button variant="outline" />}
+                >
+                  <CalendarIcon className="mr-2 size-4" />
+                  {date ? formatDate(date) : 'Pick a date'}
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0" align="start">
                   <Calendar

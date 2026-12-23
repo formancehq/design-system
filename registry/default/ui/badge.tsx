@@ -1,7 +1,9 @@
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
 import { cva, type VariantProps } from 'class-variance-authority';
-import * as React from 'react';
 
 import { cn } from '@/lib/utils';
+
 const badgeVariants = cva(
   'items-center flex whitespace-nowrap w-fit border border-transparent rounded-full font-medium text-[var(--tag-foreground)] transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 font-medium font-mono uppercase tracking-wide leading-none',
   {
@@ -57,23 +59,31 @@ const badgeVariants = cva(
   }
 );
 
-export type TBadgeProps = React.HTMLAttributes<HTMLDivElement> &
+export type TBadgeProps = useRender.ComponentProps<'span'> &
   VariantProps<typeof badgeVariants>;
 
 function Badge({
   className,
-  variant,
-  size,
+  variant = 'primary',
+  size = 'md',
   isDisabled,
+  render,
   ...props
 }: TBadgeProps) {
-  return (
-    <div
-      data-slot="badge"
-      className={cn(badgeVariants({ variant, size, isDisabled }), className)}
-      {...props}
-    />
-  );
+  return useRender({
+    defaultTagName: 'span',
+    props: mergeProps<'span'>(
+      {
+        className: cn(badgeVariants({ variant, size, isDisabled }), className),
+      },
+      props
+    ),
+    render,
+    state: {
+      slot: 'badge',
+      variant,
+    },
+  });
 }
 
 export { Badge, badgeVariants };

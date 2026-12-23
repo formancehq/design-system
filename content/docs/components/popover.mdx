@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/popover
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install radix-ui class-variance-authority
+npm install @base-ui/react class-variance-authority
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -66,3 +66,48 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 Set `padding="none"` when the content sets its own padding, for example a `Command` list or a list with separators. The default, `default`, is `p-4`.
 
 <ComponentPreview name="popover-padding-none" />
+
+### Button as trigger
+
+Use `render` to show the trigger as a `Button`. Put layout classes on `PopoverTrigger`, not on the `Button`: the classes of the trigger win.
+
+```tsx
+<PopoverTrigger
+  className="w-full justify-start"
+  render={<Button variant="outline" />}
+>
+  Pick a date
+</PopoverTrigger>
+```
+
+### Another anchor
+
+By default, the popover opens next to its trigger. Set `anchor` on `PopoverContent` to place it next to another element.
+
+```tsx
+const rowRef = React.useRef<HTMLDivElement>(null)
+
+<div ref={rowRef}>
+  <Popover>
+    <PopoverTrigger>Details</PopoverTrigger>
+    <PopoverContent anchor={rowRef}>…</PopoverContent>
+  </Popover>
+</div>
+```
+
+## API Reference
+
+### PopoverContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Sets the width: `12rem`, `16rem` or `20rem`. |
+| `padding` | `'default' \| 'none'` | `'default'` | Sets the padding. |
+| `side` | `'top' \| 'right' \| 'bottom' \| 'left' \| 'inline-start' \| 'inline-end'` | `'bottom'` | The side of the anchor where the popover opens. |
+| `sideOffset` | `number` | `4` | Distance from the anchor, in pixels. |
+| `align` | `'start' \| 'center' \| 'end'` | `'center'` | Alignment on the anchor. |
+| `alignOffset` | `number` | `0` | Offset on the alignment axis, in pixels. |
+| `anchor` | `Element \| RefObject \| () => Element` | The trigger | The element the popover is placed next to. |
+| `collisionPadding` | `number \| { top?, right?, bottom?, left? }` | `5` | The minimum distance from the edge of the window, in pixels. |
+| `initialFocus` | `boolean \| RefObject` | - | What takes the focus on open. `false` does not move it. |
+| `finalFocus` | `boolean \| RefObject` | - | What takes the focus on close. `false` does not move it. |

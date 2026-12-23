@@ -3,177 +3,169 @@
 import { cn } from '@/lib/utils';
 import { Badge } from '@/registry/default/ui/badge';
 import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandSeparator,
-} from '@/registry/default/ui/command';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/registry/default/ui/popover';
+  Combobox,
+  ComboboxChips,
+  ComboboxChipsInput,
+  ComboboxCollection,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxGroup,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxLabel,
+  ComboboxList,
+  ComboboxSeparator,
+  useComboboxAnchor,
+} from '@/registry/default/ui/combobox';
 import { selectTriggerVariants } from '@/registry/default/ui/select';
+import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { Command as CommandPrimitive } from 'cmdk';
-import { CheckIcon, ChevronDownIcon, PlusIcon, XIcon } from 'lucide-react';
+import { ChevronDownIcon, PlusIcon, XIcon } from 'lucide-react';
 import {
   createContext,
   useCallback,
   useContext,
   useEffect,
-  useId,
+  useMemo,
   useRef,
   useState,
   type ComponentPropsWithoutRef,
-  type KeyboardEvent,
   type ReactNode,
+  type RefObject,
+  type SyntheticEvent,
 } from 'react';
 
-type MultiSelectMode = 'popover' | 'inline';
+type TMultiSelectMode = 'popover' | 'inline';
 
-type MultiSelectContextType = {
-  mode: MultiSelectMode;
-  open: boolean;
-  setOpen: (open: boolean) => void;
-  selectedValues: Set<string>;
-  toggleValue: (value: string) => void;
-  removeLastValue: () => void;
-  items: Map<string, ReactNode>;
-  onItemAdded: (value: string, label: ReactNode) => void;
-  inputValue: string;
-  setInputValue: (value: string) => void;
+export type TMultiSelectItem = {
+  value: string;
+  /** The text of the option. The search matches it. */
+  label: string;
+  /** The content of the badge, when it is not the label. */
+  badgeLabel?: ReactNode;
   disabled?: boolean;
-  /** Id of the popup the trigger controls, for `aria-controls`. */
-  contentId: string;
 };
-const MultiSelectContext = createContext<MultiSelectContextType | null>(null);
+
+export type TMultiSelectGroup = {
+  heading: string;
+  items: TMultiSelectItem[];
+};
+
+type TMultiSelectContext = {
+  mode: TMultiSelectMode;
+  open: boolean;
+  isGrouped: boolean;
+  creatableValue: string | null;
+  itemsByValue: Map<string, TMultiSelectItem>;
+  selectedValues: string[];
+  removeValue: (value: string) => void;
+  anchorRef: RefObject<HTMLDivElement | null>;
+};
+
+const MultiSelectContext = createContext<TMultiSelectContext | null>(null);
+
+function isGroups(
+  items: TMultiSelectItem[] | TMultiSelectGroup[]
+): items is TMultiSelectGroup[] {
+  return items[0] !== undefined && 'items' in items[0];
+}
 
 export function MultiSelect({
   children,
+  items,
   values,
-  defaultValues,
+  defaultValues = [],
   onValuesChange,
+  creatable = false,
   disabled,
   mode = 'popover',
 }: {
   children: ReactNode;
+  items: TMultiSelectItem[] | TMultiSelectGroup[];
   values?: string[];
   defaultValues?: string[];
   onValuesChange?: (values: string[]) => void;
+  /** Offers to create the typed text when no item has it. */
+  creatable?: boolean;
   disabled?: boolean;
-  mode?: MultiSelectMode;
+  mode?: TMultiSelectMode;
 }) {
-  const [open, setOpenState] = useState(false);
-  const [internalValues, setInternalValues] = useState(
-    new Set<string>(values ?? defaultValues)
-  );
-  const selectedValues = values ? new Set(values) : internalValues;
-  const [items, setItems] = useState<Map<string, ReactNode>>(new Map());
+  const [open, setOpen] = useState(false);
   const [inputValue, setInputValue] = useState('');
-  const containerRef = useRef<HTMLDivElement>(null);
+  const [internalValues, setInternalValues] = useState(defaultValues);
+  const anchorRef = useComboboxAnchor();
+  const selectedValues = values ?? internalValues;
+  const isGrouped = isGroups(items);
 
-  const setOpen = useCallback(
-    (next: boolean) => {
-      if (disabled) return;
-      setOpenState(next);
-      if (!next) setInputValue('');
-    },
-    [disabled]
+  const itemsByValue = useMemo(() => {
+    const flatItems = isGroups(items)
+      ? items.flatMap((group) => group.items)
+      : items;
+
+    return new Map(flatItems.map((item) => [item.value, item]));
+  }, [items]);
+
+  const isKnown = [...itemsByValue.keys(), ...selectedValues].some(
+    (value) => value.toLowerCase() === inputValue.toLowerCase()
   );
+  const creatableValue =
+    creatable && inputValue.trim() !== '' && !isKnown ? inputValue : null;
 
-  function toggleValue(value: string) {
-    const getNewSet = (prev: Set<string>) => {
-      const newSet = new Set(prev);
-      if (newSet.has(value)) {
-        newSet.delete(value);
-      } else {
-        newSet.add(value);
-      }
-
-      return newSet;
+  const collection = useMemo(() => {
+    const createItems =
+      creatableValue === null
+        ? []
+        : [{ value: creatableValue, label: `Create “${creatableValue}”` }];
+    const options = {
+      getValue: (item: TMultiSelectItem) => item.value,
+      getLabel: (item: TMultiSelectItem) => item.label,
     };
-    setInternalValues(getNewSet);
-    onValuesChange?.([...getNewSet(selectedValues)]);
-  }
 
-  function removeLastValue() {
-    const vals = [...selectedValues];
-    if (vals.length === 0) return;
-    const last = vals[vals.length - 1]!;
-    toggleValue(last);
-  }
+    if (isGroups(items)) {
+      const groups: TMultiSelectGroup[] =
+        createItems.length > 0
+          ? [...items, { heading: '', items: createItems }]
+          : items;
 
-  const contentId = useId();
-
-  const onItemAdded = useCallback((value: string, label: ReactNode) => {
-    setItems((prev) => {
-      if (prev.get(value) === label) return prev;
-
-      return new Map(prev).set(value, label);
-    });
-  }, []);
-
-  // Click outside for inline mode
-  useEffect(() => {
-    if (mode !== 'inline' || !open) return;
-    function handlePointerDown(e: PointerEvent) {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(e.target as Node)
-      ) {
-        setOpen(false);
-      }
+      return ComboboxPrimitive.createItems(groups, options);
     }
-    document.addEventListener('pointerdown', handlePointerDown);
 
-    return () => document.removeEventListener('pointerdown', handlePointerDown);
-  }, [mode, open, setOpen]);
+    return ComboboxPrimitive.createItems([...items, ...createItems], options);
+  }, [items, creatableValue]);
 
-  const contextValue: MultiSelectContextType = {
+  function changeValues(next: string[]) {
+    setInternalValues(next);
+    onValuesChange?.(next);
+  }
+
+  const contextValue: TMultiSelectContext = {
     mode,
     open,
-    setOpen,
+    isGrouped,
+    creatableValue,
+    itemsByValue,
     selectedValues,
-    toggleValue,
-    removeLastValue,
-    items,
-    onItemAdded,
-    inputValue,
-    setInputValue,
-    disabled,
-    contentId,
+    removeValue: (value) =>
+      changeValues(selectedValues.filter((one) => one !== value)),
+    anchorRef,
   };
-
-  if (mode === 'inline') {
-    return (
-      <MultiSelectContext value={contextValue}>
-        <div ref={containerRef} className="relative">
-          <Command
-            className="overflow-visible bg-transparent"
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') setOpen(false);
-            }}
-          >
-            {children}
-          </Command>
-        </div>
-      </MultiSelectContext>
-    );
-  }
 
   return (
     <MultiSelectContext value={contextValue}>
-      <Popover
-        open={disabled ? false : open}
+      <Combobox
+        multiple
+        autoHighlight
+        modal={mode === 'popover'}
+        items={collection}
+        value={selectedValues}
+        onValueChange={changeValues}
+        inputValue={inputValue}
+        onInputValueChange={setInputValue}
         onOpenChange={setOpen}
-        modal={true}
+        disabled={disabled}
       >
         {children}
-      </Popover>
+      </Combobox>
     </MultiSelectContext>
   );
 }
@@ -196,7 +188,7 @@ type MultiSelectTriggerProps = {
   children?: ReactNode;
 } & VariantProps<typeof selectTriggerVariants> &
   VariantProps<typeof multiSelectTriggerVariants> &
-  ComponentPropsWithoutRef<'button'>;
+  Omit<ComboboxPrimitive.Trigger.Props, 'className'>;
 
 export function MultiSelectTrigger({
   className,
@@ -205,91 +197,42 @@ export function MultiSelectTrigger({
   font,
   ...props
 }: MultiSelectTriggerProps) {
-  const { mode, open, setOpen, disabled, contentId } = useMultiSelectContext();
+  const { mode, anchorRef } = useMultiSelectContext();
 
   if (mode === 'inline') {
     return (
-      <div
-        role="combobox"
-        aria-expanded={open}
-        aria-controls={contentId}
-        aria-disabled={disabled}
-        onClick={() => !disabled && setOpen(true)}
+      <ComboboxChips
+        ref={anchorRef}
         className={cn(
-          selectTriggerVariants({ font }),
           multiSelectTriggerVariants({ size }),
-          'h-auto w-fit justify-start gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4 [&_svg:not([class*=text-])]:text-muted-foreground',
-          open && 'ring-[3px] ring-ring/50 border-ring',
-          disabled && 'cursor-not-allowed opacity-50',
+          'w-fit gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4 [&_svg:not([class*=text-])]:text-muted-foreground',
+          font === 'mono' && 'font-mono',
           className
         )}
       >
         {children}
-      </div>
+      </ComboboxChips>
     );
   }
 
   return (
-    <PopoverTrigger asChild>
-      <button
-        type="button"
-        {...props}
-        role={props.role ?? 'combobox'}
-        aria-expanded={props['aria-expanded'] ?? open}
-        disabled={disabled ?? props.disabled}
-        className={cn(
-          selectTriggerVariants({ font }),
-          multiSelectTriggerVariants({ size }),
-          'h-auto w-fit cursor-pointer overflow-hidden whitespace-nowrap',
-          className
-        )}
-      >
-        {children}
-        <ChevronDownIcon className="size-4 shrink-0 opacity-50" />
-      </button>
-    </PopoverTrigger>
+    <ComboboxPrimitive.Trigger
+      {...props}
+      className={cn(
+        selectTriggerVariants({ font }),
+        multiSelectTriggerVariants({ size }),
+        'h-auto w-fit cursor-pointer overflow-hidden whitespace-nowrap',
+        className
+      )}
+    >
+      {children}
+      <ChevronDownIcon className="size-4 shrink-0 opacity-50" />
+    </ComboboxPrimitive.Trigger>
   );
 }
 
-export function MultiSelectInput({
-  className,
-  ...props
-}: ComponentPropsWithoutRef<typeof CommandPrimitive.Input>) {
-  const {
-    inputValue,
-    setInputValue,
-    setOpen,
-    removeLastValue,
-    selectedValues,
-  } = useMultiSelectContext();
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  return (
-    <CommandPrimitive.Input
-      ref={inputRef}
-      value={inputValue}
-      onValueChange={(value) => {
-        setInputValue(value);
-        setOpen(true);
-      }}
-      onFocus={() => setOpen(true)}
-      onKeyDown={(e) => {
-        if (
-          (e.key === 'Backspace' || e.key === 'Delete') &&
-          inputValue === '' &&
-          selectedValues.size > 0
-        ) {
-          e.preventDefault();
-          removeLastValue();
-        }
-      }}
-      className={cn(
-        'flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground min-w-[80px]',
-        className
-      )}
-      {...props}
-    />
-  );
+export function MultiSelectInput({ ...props }: ComboboxPrimitive.Input.Props) {
+  return <ComboboxChipsInput {...props} />;
 }
 
 export function MultiSelectValue({
@@ -303,7 +246,7 @@ export function MultiSelectValue({
   clickToRemove?: boolean;
   overflowBehavior?: 'wrap' | 'wrap-when-open' | 'cutoff';
 } & Omit<ComponentPropsWithoutRef<'div'>, 'children'>) {
-  const { selectedValues, toggleValue, removeLastValue, items, open, mode } =
+  const { selectedValues, removeValue, itemsByValue, open, mode } =
     useMultiSelectContext();
   const [overflowAmount, setOverflowAmount] = useState(0);
   // Held in state rather than a ref so the observers below can live in an effect
@@ -358,21 +301,7 @@ export function MultiSelectValue({
     };
   }, [valueNode, checkOverflow]);
 
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
-      if (
-        mode !== 'inline' &&
-        (e.key === 'Backspace' || e.key === 'Delete') &&
-        selectedValues.size > 0
-      ) {
-        e.preventDefault();
-        removeLastValue();
-      }
-    },
-    [mode, selectedValues.size, removeLastValue]
-  );
-
-  if (selectedValues.size === 0 && placeholder) {
+  if (selectedValues.length === 0 && placeholder) {
     return (
       <span className="min-w-0 truncate text-muted-foreground">
         {placeholder}
@@ -384,7 +313,6 @@ export function MultiSelectValue({
     <div
       {...props}
       ref={setValueNode}
-      onKeyDown={handleKeyDown}
       className={cn(
         'flex gap-1.5 overflow-hidden',
         mode !== 'inline' && 'w-full',
@@ -392,30 +320,41 @@ export function MultiSelectValue({
         className
       )}
     >
-      {[...selectedValues]
-        .filter((value) => items.has(value))
-        .map((value) => (
+      {selectedValues.map((value) => {
+        const item = itemsByValue.get(value);
+
+        if (!item) return null;
+
+        const badge = (
           <Badge
+            key={value}
             variant="outline"
             size="sm"
             data-selected-item
             className="group flex items-center gap-1"
-            key={value}
-            onClick={
-              clickToRemove
-                ? (e) => {
-                    e.stopPropagation();
-                    toggleValue(value);
-                  }
-                : undefined
-            }
+            {...(clickToRemove && {
+              // The badge is inside the trigger, which opens on press.
+              onPointerDown: stopPropagation,
+              onMouseDown: stopPropagation,
+              onClick: (event) => {
+                event.stopPropagation();
+                removeValue(value);
+              },
+            })}
           >
-            {items.get(value)}
+            {item.badgeLabel ?? item.label}
             {clickToRemove && (
               <XIcon className="size-2 text-muted-foreground group-hover:text-destructive-foreground" />
             )}
           </Badge>
-        ))}
+        );
+
+        return mode === 'inline' ? (
+          <ComboboxPrimitive.Chip key={value} render={badge} />
+        ) : (
+          badge
+        );
+      })}
       <div
         ref={overflowRef}
         style={{
@@ -432,153 +371,82 @@ export function MultiSelectValue({
 
 export function MultiSelectContent({
   search = true,
-  creatable = false,
+  className,
   children,
   ...props
 }: {
   search?: boolean | { placeholder?: string; emptyMessage?: string };
-  creatable?: boolean;
-  children: ReactNode;
-} & Omit<ComponentPropsWithoutRef<typeof Command>, 'children'>) {
-  const {
-    mode,
-    open,
-    inputValue,
-    setInputValue,
-    toggleValue,
-    items,
-    selectedValues,
-    contentId,
-  } = useMultiSelectContext();
-  const canSearch = typeof search === 'object' ? true : search;
+  /** Draws one option. Return a `ComboboxItem`. Defaults to the label. */
+  children?: (item: TMultiSelectItem) => ReactNode;
+  className?: string;
+} & Omit<ComboboxPrimitive.Popup.Props, 'children' | 'className'>) {
+  const { mode, anchorRef, isGrouped, creatableValue } =
+    useMultiSelectContext();
+  const { placeholder, emptyMessage } =
+    typeof search === 'object' ? search : {};
 
-  const inputMatchesItem = [...items.keys()].some(
-    (key) => key.toLowerCase() === inputValue.toLowerCase()
-  );
-  const isAlreadySelected = selectedValues.has(inputValue);
-  const showCreatable =
-    creatable &&
-    inputValue.length > 0 &&
-    !inputMatchesItem &&
-    !isAlreadySelected;
+  function renderItem(item: TMultiSelectItem) {
+    if (item.value === creatableValue) {
+      return (
+        <ComboboxItem key={item.value} value={item.value}>
+          <PlusIcon />
+          {item.label}
+        </ComboboxItem>
+      );
+    }
 
-  const creatableNode = showCreatable && (
-    <CommandGroup forceMount>
-      <CommandItem
-        forceMount
-        value={`__create_${inputValue}`}
-        onSelect={() => {
-          toggleValue(inputValue);
-          setInputValue('');
-        }}
-      >
-        <PlusIcon className="mr-2 size-4" />
-        Create &ldquo;{inputValue}&rdquo;
-      </CommandItem>
-    </CommandGroup>
-  );
-
-  const emptyMessage =
-    typeof search === 'object' ? search.emptyMessage : undefined;
-
-  if (mode === 'inline') {
     return (
-      <div
-        id={contentId}
-        className={cn(
-          'absolute left-0 top-full z-50 mt-1 w-full rounded-md border bg-popover text-popover-foreground shadow-md transition-all',
-          open
-            ? 'opacity-100 translate-y-0 visible duration-150 ease-out'
-            : 'opacity-0 -translate-y-1 invisible duration-0'
-        )}
-      >
-        <CommandList>
-          {!showCreatable && <CommandEmpty>{emptyMessage}</CommandEmpty>}
-          {children}
-          {creatableNode}
-        </CommandList>
-      </div>
+      children?.(item) ?? (
+        <ComboboxItem
+          key={item.value}
+          value={item.value}
+          disabled={item.disabled}
+        >
+          {item.label}
+        </ComboboxItem>
+      )
     );
   }
 
   return (
-    <>
-      <div style={{ display: 'none' }}>
-        <Command>
-          <CommandList>{children}</CommandList>
-        </Command>
-      </div>
-
-      <PopoverContent className="min-w-(--radix-popover-trigger-width) p-0">
-        <Command {...props}>
-          {canSearch ? (
-            <CommandInput
-              value={inputValue}
-              onValueChange={setInputValue}
-              placeholder={
-                typeof search === 'object' ? search.placeholder : undefined
-              }
-            />
-          ) : (
-            <button autoFocus className="sr-only" />
-          )}
-          <CommandList>
-            {canSearch && !showCreatable && (
-              <CommandEmpty>{emptyMessage}</CommandEmpty>
-            )}
-            {children}
-            {creatableNode}
-          </CommandList>
-        </Command>
-      </PopoverContent>
-    </>
-  );
-}
-
-export function MultiSelectItem({
-  value,
-  children,
-  badgeLabel,
-  onSelect,
-  ...props
-}: {
-  badgeLabel?: ReactNode;
-  value: string;
-} & Omit<ComponentPropsWithoutRef<typeof CommandItem>, 'value'>) {
-  const { toggleValue, selectedValues, onItemAdded } = useMultiSelectContext();
-  const isSelected = selectedValues.has(value);
-
-  useEffect(() => {
-    onItemAdded(value, badgeLabel ?? children);
-  }, [value, children, onItemAdded, badgeLabel]);
-
-  return (
-    <CommandItem
+    <ComboboxContent
+      anchor={mode === 'inline' ? anchorRef : undefined}
+      className={cn(
+        mode === 'popover' && 'w-64 min-w-(--anchor-width)',
+        className
+      )}
       {...props}
-      onSelect={() => {
-        toggleValue(value);
-        onSelect?.(value);
-      }}
-      className={props.className}
     >
-      <CheckIcon
-        className={cn('mr-2 size-4', isSelected ? 'opacity-100' : 'opacity-0')}
-      />
-      {children}
-    </CommandItem>
+      {mode === 'popover' && search && (
+        <ComboboxInput showTrigger={false} placeholder={placeholder} />
+      )}
+      {mode === 'popover' && !search && (
+        <ComboboxPrimitive.Input
+          readOnly
+          aria-label="Options"
+          className="sr-only"
+        />
+      )}
+      {emptyMessage && <ComboboxEmpty>{emptyMessage}</ComboboxEmpty>}
+      <ComboboxList>
+        {isGrouped
+          ? (group: TMultiSelectGroup, index: number) => (
+              <ComboboxGroup key={group.heading} items={group.items}>
+                {index > 0 && <ComboboxSeparator />}
+                {group.heading && (
+                  <ComboboxLabel>{group.heading}</ComboboxLabel>
+                )}
+                <ComboboxCollection>{renderItem}</ComboboxCollection>
+              </ComboboxGroup>
+            )
+          : renderItem}
+      </ComboboxList>
+    </ComboboxContent>
   );
 }
 
-export function MultiSelectGroup(
-  props: ComponentPropsWithoutRef<typeof CommandGroup>
-) {
-  return <CommandGroup {...props} />;
-}
-
-export function MultiSelectSeparator(
-  props: ComponentPropsWithoutRef<typeof CommandSeparator>
-) {
-  return <CommandSeparator {...props} />;
+function stopPropagation(event: SyntheticEvent) {
+  event.stopPropagation();
 }
 
 function useMultiSelectContext() {

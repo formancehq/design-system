@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/progress
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install radix-ui
+npm install @base-ui/react
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -51,6 +51,18 @@ import { Progress } from '@/components/ui/progress'
 
 ## Examples
 
+### Label and value
+
+Put `ProgressLabel` and `ProgressValue` in `Progress` to show them above the
+bar.
+
+```tsx
+<Progress value={72}>
+  <ProgressLabel>Importing transactions</ProgressLabel>
+  <ProgressValue />
+</Progress>
+```
+
 ### Indeterminate
 
 Omit `value` when you do not know how much work remains. The bar then shows a
@@ -73,7 +85,8 @@ Set `value={0}` to show an empty bar for work that has not started.
 | ----------- | ----------------------------- | ------- | ------------------------------------------------------------------- |
 | `value`     | `number \| null \| undefined` | -       | The progress, from `0` to `max`. Omit it for an indeterminate bar. |
 | `max`       | `number`                      | `100`   | The value of a full bar.                                            |
-| `className` | `string`                      | -       | More classes for the track.                                         |
+| `className` | `string`                      | -       | More classes for the root, around the track.                        |
+| `children`  | `ReactNode`                   | -       | Content before the track: `ProgressLabel` and `ProgressValue`.      |
 
-The root and the indicator have `data-state`: `indeterminate`, `loading` or
-`complete`.
+The root, the track and the indicator have one of these attributes:
+`data-indeterminate`, `data-progressing` or `data-complete`.

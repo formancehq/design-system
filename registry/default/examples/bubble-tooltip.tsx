@@ -22,10 +22,12 @@ export default function BubbleTooltip() {
         <BubbleContent>Yes, I removed it from the schema.</BubbleContent>
         <BubbleReactions className="p-0">
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon-xs" aria-label="Read">
-                <CheckIcon />
-              </Button>
+            <TooltipTrigger
+              render={
+                <Button variant="ghost" size="icon-xs" aria-label="Read" />
+              }
+            >
+              <CheckIcon />
             </TooltipTrigger>
             <TooltipContent>Read on Jan 5, 2026 at 4:32 PM</TooltipContent>
           </Tooltip>

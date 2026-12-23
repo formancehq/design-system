@@ -1,6 +1,6 @@
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
 import { cva } from 'class-variance-authority';
-import { Slot as SlotPrimitive } from 'radix-ui';
-import * as React from 'react';
 
 import { cn } from '@/lib/utils';
 
@@ -12,24 +12,22 @@ const sectionLabelVariants = cva(
   'text-muted-foreground font-sans text-xs font-medium tracking-widest uppercase'
 );
 
-type TSectionLabelProps = React.ComponentProps<'div'> & {
-  asChild?: boolean;
-};
+type TSectionLabelProps = useRender.ComponentProps<'div'>;
 
-function SectionLabel({
-  className,
-  asChild = false,
-  ...props
-}: TSectionLabelProps) {
-  const Comp = asChild ? SlotPrimitive.Slot : 'div';
-
-  return (
-    <Comp
-      data-slot="section-label"
-      className={cn(sectionLabelVariants(), className)}
-      {...props}
-    />
-  );
+function SectionLabel({ className, render, ...props }: TSectionLabelProps) {
+  return useRender({
+    defaultTagName: 'div',
+    props: mergeProps<'div'>(
+      {
+        className: cn(sectionLabelVariants(), className),
+      },
+      props
+    ),
+    render,
+    state: {
+      slot: 'section-label',
+    },
+  });
 }
 
 export { SectionLabel, sectionLabelVariants, type TSectionLabelProps };

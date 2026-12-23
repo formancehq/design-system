@@ -18,22 +18,21 @@ import { Input } from '@/registry/default/ui/input';
 import { Label } from '@/registry/default/ui/label';
 import { cn } from '@/lib/utils';
 
-type TCalendarProps = React.ComponentProps<typeof DayPicker> & {
-  buttonVariant?: React.ComponentProps<typeof Button>['variant'];
-  withTime?: boolean;
-};
-
 function Calendar({
   className,
   classNames,
   showOutsideDays = true,
   captionLayout = 'label',
   buttonVariant = 'ghost',
+  locale,
   formatters,
   components,
-  withTime,
+  withTime = false,
   ...props
-}: TCalendarProps) {
+}: React.ComponentProps<typeof DayPicker> & {
+  buttonVariant?: React.ComponentProps<typeof Button>['variant'];
+  withTime?: boolean;
+}) {
   const defaultClassNames = getDefaultClassNames();
 
   const dayPicker = (
@@ -46,9 +45,10 @@ function Calendar({
         !withTime && className
       )}
       captionLayout={captionLayout}
+      locale={locale}
       formatters={{
         formatMonthDropdown: (date) =>
-          date.toLocaleString('default', { month: 'short' }),
+          date.toLocaleString(locale?.code, { month: 'short' }),
         ...formatters,
       }}
       classNames={{
@@ -178,7 +178,7 @@ function Calendar({
   if (!withTime) return dayPicker;
 
   const timeProps = props as {
-    mode?: TCalendarProps['mode'];
+    mode?: React.ComponentProps<typeof DayPicker>['mode'];
     selected?: Date | DateRange;
     onSelect?: (date: Date | DateRange | undefined) => void;
   };
@@ -221,7 +221,7 @@ function applyTimeString(base: Date | undefined, time: string) {
 }
 
 type TCalendarTimePanelProps = {
-  mode: TCalendarProps['mode'];
+  mode: React.ComponentProps<typeof DayPicker>['mode'];
   selected: Date | DateRange | undefined;
   onSelect?: (date: Date | DateRange | undefined) => void;
 };

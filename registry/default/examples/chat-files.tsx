@@ -12,9 +12,9 @@ import {
 import * as React from 'react';
 
 import { getMessageText } from '@/lib/ai';
+import { cn } from '@/lib/utils';
 import {
   Attachment,
-  AttachmentAction,
   AttachmentActions,
   AttachmentContent,
   AttachmentDescription,
@@ -23,7 +23,7 @@ import {
   AttachmentTrigger,
 } from '@/registry/default/ui/attachment';
 import { Bubble, BubbleContent } from '@/registry/default/ui/bubble';
-import { Button } from '@/registry/default/ui/button';
+import { Button, buttonVariants } from '@/registry/default/ui/button';
 import {
   InputGroup,
   InputGroupAddon,
@@ -227,14 +227,16 @@ function FilePart({ part }: { part: FileUIPart }) {
         <AttachmentContent>
           <AttachmentTitle>{filename}</AttachmentTitle>
         </AttachmentContent>
-        <AttachmentTrigger asChild>
-          <a
-            href={part.url}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Open ${filename}`}
-          />
-        </AttachmentTrigger>
+        <AttachmentTrigger
+          render={
+            <a
+              href={part.url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Open ${filename}`}
+            />
+          }
+        />
       </Attachment>
     );
   }
@@ -249,20 +251,23 @@ function FilePart({ part }: { part: FileUIPart }) {
         <AttachmentDescription>{part.mediaType}</AttachmentDescription>
       </AttachmentContent>
       <AttachmentActions>
-        <AttachmentAction asChild aria-hidden="true">
-          <span>
-            <ExternalLinkIcon />
-          </span>
-        </AttachmentAction>
+        <span
+          aria-hidden="true"
+          className={cn(buttonVariants({ variant: 'ghost', size: 'icon-xs' }))}
+        >
+          <ExternalLinkIcon />
+        </span>
       </AttachmentActions>
-      <AttachmentTrigger asChild>
-        <a
-          href={part.url}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`Open ${filename}`}
-        />
-      </AttachmentTrigger>
+      <AttachmentTrigger
+        render={
+          <a
+            href={part.url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Open ${filename}`}
+          />
+        }
+      />
     </Attachment>
   );
 }

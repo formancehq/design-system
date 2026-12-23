@@ -7,10 +7,7 @@ import { cn } from '@/lib/utils';
 import { Label } from '@/registry/default/ui/label';
 import { Separator } from '@/registry/default/ui/separator';
 
-function FieldSet({
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<'fieldset'>) {
+function FieldSet({ className, ...props }: React.ComponentProps<'fieldset'>) {
   return (
     <fieldset
       data-slot="field-set"
@@ -28,7 +25,7 @@ function FieldLegend({
   className,
   variant = 'legend',
   ...props
-}: React.ComponentPropsWithoutRef<'legend'> & {
+}: React.ComponentProps<'legend'> & {
   variant?: 'legend' | 'label';
 }) {
   return (
@@ -46,10 +43,7 @@ function FieldLegend({
   );
 }
 
-function FieldGroup({
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<'div'>) {
+function FieldGroup({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="field-group"
@@ -92,7 +86,7 @@ function Field({
   className,
   orientation = 'vertical',
   ...props
-}: React.ComponentPropsWithoutRef<'div'> & VariantProps<typeof fieldVariants>) {
+}: React.ComponentProps<'div'> & VariantProps<typeof fieldVariants>) {
   return (
     <div
       role="group"
@@ -104,10 +98,7 @@ function Field({
   );
 }
 
-function FieldContent({
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<'div'>) {
+function FieldContent({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="field-content"
@@ -123,14 +114,14 @@ function FieldContent({
 function FieldLabel({
   className,
   ...props
-}: React.ComponentPropsWithoutRef<typeof Label>) {
+}: React.ComponentProps<typeof Label>) {
   return (
     <Label
       data-slot="field-label"
       className={cn(
         'group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 ',
         'has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border [&>*]:data-[slot=field]:p-4',
-        'has-data-[state=checked]:bg-primary/5 has-data-[state=checked]:border-primary dark:has-data-[state=checked]:bg-primary/10',
+        'has-data-checked:bg-primary/5 has-data-checked:border-primary dark:has-data-checked:bg-primary/10',
         className
       )}
       {...props}
@@ -138,10 +129,7 @@ function FieldLabel({
   );
 }
 
-function FieldTitle({
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<'div'>) {
+function FieldTitle({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="field-label"
@@ -154,10 +142,7 @@ function FieldTitle({
   );
 }
 
-function FieldDescription({
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<'p'>) {
+function FieldDescription({ className, ...props }: React.ComponentProps<'p'>) {
   return (
     <p
       data-slot="field-description"
@@ -176,7 +161,7 @@ function FieldSeparator({
   children,
   className,
   ...props
-}: React.ComponentPropsWithoutRef<'div'> & {
+}: React.ComponentProps<'div'> & {
   children?: React.ReactNode;
 }) {
   return (
@@ -207,7 +192,7 @@ function FieldError({
   children,
   errors,
   ...props
-}: React.ComponentPropsWithoutRef<'div'> & {
+}: React.ComponentProps<'div'> & {
   errors?: Array<{ message?: string } | undefined>;
 }) {
   const content = useMemo(() => {
@@ -219,16 +204,19 @@ function FieldError({
       return null;
     }
 
-    if (errors?.length == 1) {
-      return errors[0]?.message;
+    const uniqueErrors = [
+      ...new Map(errors.map((error) => [error?.message, error])).values(),
+    ];
+
+    if (uniqueErrors?.length == 1) {
+      return uniqueErrors[0]?.message;
     }
 
     return (
       <ul className="ml-4 flex list-disc flex-col gap-1">
-        {errors.flatMap((error, index) =>
-          error?.message
-            ? [<li key={`${index}-${error.message}`}>{error.message}</li>]
-            : []
+        {uniqueErrors.map(
+          (error) =>
+            error?.message && <li key={error.message}>{error.message}</li>
         )}
       </ul>
     );

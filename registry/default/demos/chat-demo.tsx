@@ -200,19 +200,21 @@ export default function ChatDemo() {
               </div>
             </div>
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="icon-md"
-                  aria-label="Reset conversation"
-                  onClick={() => {
-                    setMessages(initialMessages);
-                    setDraft(null);
-                  }}
-                  disabled={busy}
-                >
-                  <RotateCwIcon />
-                </Button>
+              <TooltipTrigger
+                render={
+                  <Button
+                    variant="outline"
+                    size="icon-md"
+                    aria-label="Reset conversation"
+                    onClick={() => {
+                      setMessages(initialMessages);
+                      setDraft(null);
+                    }}
+                    disabled={busy}
+                  />
+                }
+              >
+                <RotateCwIcon />
               </TooltipTrigger>
               <TooltipContent>
                 <p>Reset</p>
@@ -317,15 +319,17 @@ export default function ChatDemo() {
                 />
                 <InputGroupAddon align="block-end" className="pt-1">
                   <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <InputGroupButton
-                        aria-label="Add context"
-                        type="button"
-                        size="icon-sm"
-                        variant="outline"
-                      >
-                        <PlusIcon />
-                      </InputGroupButton>
+                    <DropdownMenuTrigger
+                      render={
+                        <InputGroupButton
+                          aria-label="Add context"
+                          type="button"
+                          size="icon-sm"
+                          variant="outline"
+                        />
+                      }
+                    >
+                      <PlusIcon />
                     </DropdownMenuTrigger>
                     <DropdownMenuContent
                       align="start"

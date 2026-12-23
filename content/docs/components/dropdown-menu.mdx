@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/dropdown-menu
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install radix-ui lucide-react
+npm install @base-ui/react lucide-react
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -69,6 +69,8 @@ import {
 
 ### Checkboxes
 
+A click on a checkbox item or a radio item does not close the menu. Set `closeOnClick` on the item to close it.
+
 <ComponentPreview name="dropdown-menu-checkboxes" />
 
 ### Radio Group
@@ -77,9 +79,15 @@ import {
 
 ### Submenu
 
+Escape closes only the submenu. Set `closeParentOnEsc` on `DropdownMenuSub` to close the whole menu.
+
 <ComponentPreview name="dropdown-menu-submenu" />
 
 ### Plain Label
+
+A `DropdownMenuLabel` must be inside a `DropdownMenuGroup` or a
+`DropdownMenuRadioGroup`. It gives the group its accessible name, and it is hidden
+from screen readers. Do not put a link or a control in it.
 
 `DropdownMenuLabel` is a heading over a group of items by default
 (`variant="section"`): uppercase, with wide tracking. For other content in the

@@ -1,38 +1,36 @@
+'use client';
+
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Loader2 } from 'lucide-react';
-import { Slot as SlotPrimitive } from 'radix-ui';
-import React from 'react';
+
 import { cn } from '@/lib/utils';
 import { tabsListVariants } from '@/registry/default/ui/tabs';
 
-export interface NavTabsProps extends React.HTMLAttributes<HTMLDivElement> {
-  asChild?: boolean;
-  ref?: React.Ref<HTMLDivElement>;
+export type NavTabsProps = useRender.ComponentProps<'nav'>;
+
+function NavTabs({ className, render, ...props }: NavTabsProps) {
+  return useRender({
+    defaultTagName: 'nav',
+    props: mergeProps<'nav'>(
+      {
+        className: cn(
+          tabsListVariants({ variant: 'line' }),
+          'border-b border-border',
+          className
+        ),
+        role: 'tablist',
+      },
+      props
+    ),
+    render,
+    state: {
+      slot: 'nav-tabs',
+      variant: 'line',
+    },
+  });
 }
-
-const NavTabs = ({
-  className,
-  asChild = false,
-  ref,
-  ...props
-}: NavTabsProps) => {
-  const Comp = asChild ? SlotPrimitive.Slot : 'nav';
-
-  return (
-    <Comp
-      className={cn(
-        tabsListVariants({ variant: 'line' }),
-        'border-b border-border',
-        className
-      )}
-      data-variant="line"
-      ref={ref}
-      role="tablist"
-      {...props}
-    />
-  );
-};
-NavTabs.displayName = 'NavTabs';
 
 const navTabVariants = cva(
   'group/navLink relative duration-200 text-sm font-medium pt-4 pb-3 border-b-2 border-transparent transition-all text-foreground cursor-pointer font-mono uppercase',
@@ -51,45 +49,45 @@ const navTabVariants = cva(
   }
 );
 
-export interface NavTabProps
-  extends
-    React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof navTabVariants> {
-  asChild?: boolean;
-  isPending?: boolean;
-  ref?: React.Ref<HTMLButtonElement>;
-}
+export type NavTabProps = useRender.ComponentProps<'button'> &
+  VariantProps<typeof navTabVariants> & {
+    isPending?: boolean;
+  };
 
-const NavTab = ({
+function NavTab({
   className,
   variant,
-  asChild = false,
+  render,
   isPending,
-  ref,
+  children,
   ...props
-}: NavTabProps) => {
-  const Comp = asChild ? SlotPrimitive.Slot : 'button';
-
-  return (
-    <Comp
-      className={cn(navTabVariants({ variant, className }))}
-      role="tab"
-      ref={ref}
-      {...props}
-    >
-      <div className="flex items-center gap-2">
-        <span className="w-3"></span>
-        <span className="block">{props.children}</span>
-        <Loader2
-          className={cn(
-            'h-3 w-3 opacity-0',
-            isPending && 'animate-spin opacity-100'
-          )}
-        />
-      </div>
-    </Comp>
-  );
-};
-NavTab.displayName = 'NavTab';
+}: NavTabProps) {
+  return useRender({
+    defaultTagName: 'button',
+    props: mergeProps<'button'>(
+      {
+        className: cn(navTabVariants({ variant, className })),
+        role: 'tab',
+        children: (
+          <div className="flex items-center gap-2">
+            <span className="w-3"></span>
+            <span className="block">{children}</span>
+            <Loader2
+              className={cn(
+                'h-3 w-3 opacity-0',
+                isPending && 'animate-spin opacity-100'
+              )}
+            />
+          </div>
+        ),
+      },
+      props
+    ),
+    render,
+    state: {
+      slot: 'nav-tab',
+    },
+  });
+}
 
 export { NavTab, NavTabs };

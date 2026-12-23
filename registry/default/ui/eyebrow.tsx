@@ -1,5 +1,6 @@
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { Slot as SlotPrimitive } from 'radix-ui';
 
 import { cn } from '@/lib/utils';
 
@@ -26,27 +27,29 @@ const eyebrowVariants = cva(
   }
 );
 
-type TEyebrowProps = React.ComponentProps<'span'> &
-  VariantProps<typeof eyebrowVariants> & {
-    asChild?: boolean;
-  };
+type TEyebrowProps = useRender.ComponentProps<'span'> &
+  VariantProps<typeof eyebrowVariants>;
 
 function Eyebrow({
   className,
   variant,
   size,
-  asChild = false,
+  render,
   ...props
 }: TEyebrowProps) {
-  const Comp = asChild ? SlotPrimitive.Slot : 'span';
-
-  return (
-    <Comp
-      data-slot="eyebrow"
-      className={cn(eyebrowVariants({ variant, size }), className)}
-      {...props}
-    />
-  );
+  return useRender({
+    defaultTagName: 'span',
+    props: mergeProps<'span'>(
+      {
+        className: cn(eyebrowVariants({ variant, size }), className),
+      },
+      props
+    ),
+    render,
+    state: {
+      slot: 'eyebrow',
+    },
+  });
 }
 
 export { Eyebrow, eyebrowVariants, type TEyebrowProps };

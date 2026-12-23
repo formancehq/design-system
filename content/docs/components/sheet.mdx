@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/sheet
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install radix-ui lucide-react
+npm install @base-ui/react lucide-react
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -66,3 +66,12 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 >
   <ComponentPreview name="sheet-side" />
 </Section>
+
+## API Reference
+
+### SheetContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'right'` | The edge of the screen the sheet comes from. |
+| `showCloseButton` | `boolean` | `true` | Shows the close button in the top-right corner. |

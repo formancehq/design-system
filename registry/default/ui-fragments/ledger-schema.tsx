@@ -292,7 +292,7 @@ function FullSchemaView({
     <div className={cn(cardClass, className)}>
       <Tabs defaultValue={initialTab} className="gap-0">
         <div className="flex items-center border-b bg-muted/40 pr-2">
-          <TabsList variant="line" className="-ml-px px-2 pl-0">
+          <TabsList activateOnFocus variant="line" className="-ml-px px-2 pl-0">
             {shown.map((t) => (
               <TabsTrigger
                 key={t}
@@ -492,7 +492,7 @@ function SchemaCard({
     <Collapsible defaultOpen={defaultOpen} className={cardClassName}>
       <div className="flex items-start gap-2 px-2 pt-2">
         <CollapsibleTrigger className="group flex min-w-0 flex-1 items-start gap-2 text-left">
-          <ChevronRight className="mt-0.5 size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-90" />
+          <ChevronRight className="mt-0.5 size-3.5 shrink-0 text-muted-foreground transition-transform group-data-panel-open:rotate-90" />
           {titleColumn}
         </CollapsibleTrigger>
         {actionsCluster}

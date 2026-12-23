@@ -108,28 +108,33 @@ export function CopyPage({
         {label}
       </Button>
       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon-md"
-            aria-label="More copy options"
-            className="rounded-l-none"
-          >
-            <ChevronDown />
-          </Button>
+        <DropdownMenuTrigger
+          render={
+            <Button
+              variant="ghost"
+              size="icon-md"
+              aria-label="More copy options"
+              className="rounded-l-none"
+            />
+          }
+        >
+          <ChevronDown />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-52">
           {menuItems.map(({ label, href, icon }) => (
-            <DropdownMenuItem key={label} asChild>
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 [&>svg]:size-4 [&>svg]:text-muted-foreground"
-              >
-                {icon}
-                {label}
-              </a>
+            <DropdownMenuItem
+              key={label}
+              render={
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 [&>svg]:size-4 [&>svg]:text-muted-foreground"
+                />
+              }
+            >
+              {icon}
+              {label}
             </DropdownMenuItem>
           ))}
         </DropdownMenuContent>

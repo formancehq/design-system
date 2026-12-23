@@ -1,4 +1,5 @@
-import { Button } from '@/registry/default/ui/button';
+import { buttonVariants } from '@/registry/default/ui/button';
+import { cn } from '@/lib/utils';
 import { FormanceLogo } from '@/registry/default/ui/formance-logo';
 import { Separator } from '@/registry/default/ui/separator';
 
@@ -19,24 +20,22 @@ export function Footer() {
           </a>
         </div>
         <div className="flex items-center">
-          <Button variant="bracketed" size="sm" asChild>
-            <a
-              href="https://github.com/formancehq/design-system"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-            </a>
-          </Button>
-          <Button variant="bracketed" size="sm" asChild>
-            <a
-              href="https://www.formance.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Website
-            </a>
-          </Button>
+          <a
+            href="https://github.com/formancehq/design-system"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(buttonVariants({ variant: 'bracketed', size: 'sm' }))}
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.formance.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(buttonVariants({ variant: 'bracketed', size: 'sm' }))}
+          >
+            Website
+          </a>
         </div>
       </div>
     </footer>

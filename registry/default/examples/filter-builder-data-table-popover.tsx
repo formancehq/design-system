@@ -179,16 +179,17 @@ export default function FilterBuilderDataTablePopover() {
       toolbarLeft={
         <div className="flex items-center gap-2">
           <Popover>
-            <PopoverTrigger asChild>
-              <Button type="button" variant="outlineDashed" className="gap-2">
-                <Filter className="size-4" />
-                Filters
-                {count > 0 && <Badge variant="gold">{count}</Badge>}
-              </Button>
+            <PopoverTrigger
+              className="gap-2"
+              render={<Button type="button" variant="outlineDashed" />}
+            >
+              <Filter className="size-4" />
+              Filters
+              {count > 0 && <Badge variant="gold">{count}</Badge>}
             </PopoverTrigger>
             <PopoverContent
               align="start"
-              className="w-full max-w-(--radix-popover-content-available-width) p-4 sm:min-w-[560px]"
+              className="w-full max-w-(--available-width) p-4 sm:min-w-[560px]"
             >
               <FilterBuilder
                 fields={fields}
@@ -230,11 +231,12 @@ function InspectQuery({
         setOpen(next);
       }}
     >
-      <PopoverTrigger asChild>
-        <Button type="button" variant="outlineDashed" className="gap-2">
-          <Code className="size-4" />
-          Inspect query
-        </Button>
+      <PopoverTrigger
+        className="gap-2"
+        render={<Button type="button" variant="outlineDashed" />}
+      >
+        <Code className="size-4" />
+        Inspect query
       </PopoverTrigger>
       <PopoverContent align="start" className="flex w-120 flex-col gap-3 p-4">
         <p className="text-sm font-medium">Query (JSON)</p>

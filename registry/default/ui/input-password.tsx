@@ -1,12 +1,10 @@
 'use client';
 
-import * as React from 'react';
-
 import { cva, type VariantProps } from 'class-variance-authority';
 import { EyeIcon, EyeOffIcon } from 'lucide-react';
+import * as React from 'react';
 
 import { cn } from '@/lib/utils';
-
 import { Button } from '@/registry/default/ui/button';
 import { Input } from '@/registry/default/ui/input';
 
@@ -22,19 +20,19 @@ const inputPasswordMaxWidthVariants = cva('', {
   },
 });
 
-type InputPasswordProps = Omit<
-  React.InputHTMLAttributes<HTMLInputElement>,
-  'type' | 'size'
-> &
-  VariantProps<typeof inputPasswordMaxWidthVariants>;
-
-function InputPassword({ className, maxWidth, ...props }: InputPasswordProps) {
+function InputPassword({
+  className,
+  maxWidth,
+  ...props
+}: Omit<React.ComponentProps<typeof Input>, 'type' | 'size'> &
+  VariantProps<typeof inputPasswordMaxWidthVariants>) {
   const [showPassword, setShowPassword] = React.useState(false);
   const disabled =
     props.value === '' || props.value === undefined || props.disabled;
 
   return (
     <div
+      data-slot="input-password"
       className={cn('relative', inputPasswordMaxWidthVariants({ maxWidth }))}
     >
       <Input

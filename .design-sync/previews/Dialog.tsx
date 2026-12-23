@@ -12,8 +12,8 @@ import {
 export function Closed() {
   return (
     <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline">Delete ledger</Button>
+      <DialogTrigger render={<Button variant="outline" />}>
+        Delete ledger
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>

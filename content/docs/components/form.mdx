@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/form
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install react-hook-form radix-ui
+npm install react-hook-form @base-ui/react
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -62,9 +62,9 @@ import {
       render={({ field }) => (
         <FormItem>
           <FormLabel>Email</FormLabel>
-          <FormControl>
-            <Input placeholder="you@formance.com" {...field} />
-          </FormControl>
+          <FormControl
+            render={<Input placeholder="you@formance.com" {...field} />}
+          />
           <FormDescription>Your account email address.</FormDescription>
           <FormMessage />
         </FormItem>
@@ -72,4 +72,26 @@ import {
     />
   </form>
 </Form>
+```
+
+### Select and popover
+
+Put `FormControl` around the trigger, not in it. In the other direction, the id of the trigger replaces the id of the form, and the label does not work.
+
+Give the control a value that is never `undefined`. Without `?? null`, the select is uncontrolled, and `form.reset()` does not change it.
+
+```tsx
+<FormItem>
+  <FormLabel>Service</FormLabel>
+  <Select
+    items={services}
+    value={field.value ?? null}
+    onValueChange={field.onChange}
+  >
+    <FormControl render={<SelectTrigger />}>
+      <SelectValue placeholder="Select a service" />
+    </FormControl>
+    <SelectContent>…</SelectContent>
+  </Select>
+</FormItem>
 ```

@@ -1,7 +1,6 @@
+import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Loader2 } from 'lucide-react';
-import { Slot as SlotPrimitive } from 'radix-ui';
-import * as React from 'react';
 
 import { cn } from '@/lib/utils';
 
@@ -97,47 +96,33 @@ const buttonVariants = cva(
   }
 );
 
-export type TButtonProps = React.ComponentProps<'button'> &
+export type TButtonProps = ButtonPrimitive.Props &
   VariantProps<typeof buttonVariants> & {
-    asChild?: boolean;
     loading?: boolean;
   };
 
 function Button({
   className,
-  variant,
-  size,
-  notClickable,
-  wrap,
-  asChild = false,
+  variant = 'primary',
+  size = 'md',
+  notClickable = false,
+  wrap = false,
   loading = false,
+  children,
   ...props
 }: TButtonProps) {
-  const Comp = asChild ? SlotPrimitive.Slot : 'button';
-
   return (
-    <Comp
+    <ButtonPrimitive
       data-slot="button"
       className={cn(
-        buttonVariants({
-          variant,
-          size,
-          notClickable,
-          wrap,
-        }),
+        buttonVariants({ variant, size, notClickable, wrap }),
         className
       )}
       {...props}
     >
-      {asChild ? (
-        props.children
-      ) : (
-        <>
-          {props.children}
-          {loading && <Loader2 className="ml-2 h-4 w-4 animate-spin" />}
-        </>
-      )}
-    </Comp>
+      {children}
+      {loading && <Loader2 className="ml-2 h-4 w-4 animate-spin" />}
+    </ButtonPrimitive>
   );
 }
 

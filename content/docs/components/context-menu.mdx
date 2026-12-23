@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/context-menu
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install radix-ui lucide-react
+npm install @base-ui/react lucide-react
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -61,3 +61,5 @@ import {
   </ContextMenuContent>
 </ContextMenu>
 ```
+
+The text of the trigger can be selected. On a touch screen, a long press opens the menu and can also select this text. Add `select-none` to `ContextMenuTrigger` when nobody needs to copy it.

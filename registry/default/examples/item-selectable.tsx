@@ -24,17 +24,21 @@ export default function ItemSelectableExample() {
     <nav aria-label="Money movements" className="w-full max-w-xs">
       <ItemGroup className="gap-1">
         {movements.map((movement) => (
-          <Item key={movement.name} asChild size="sm">
-            <button
-              type="button"
-              aria-current={selected === movement.name ? 'true' : undefined}
-              onClick={() => setSelected(movement.name)}
-            >
-              <ItemContent>
-                <ItemTitle>{movement.name}</ItemTitle>
-                <ItemDescription>{movement.description}</ItemDescription>
-              </ItemContent>
-            </button>
+          <Item
+            key={movement.name}
+            render={
+              <button
+                type="button"
+                aria-current={selected === movement.name ? 'true' : undefined}
+                onClick={() => setSelected(movement.name)}
+              />
+            }
+            size="sm"
+          >
+            <ItemContent>
+              <ItemTitle>{movement.name}</ItemTitle>
+              <ItemDescription>{movement.description}</ItemDescription>
+            </ItemContent>
           </Item>
         ))}
       </ItemGroup>

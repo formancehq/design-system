@@ -59,7 +59,7 @@ npx shadcn@latest add @formance/stepper
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install lucide-react radix-ui
+npm install lucide-react @base-ui/react
 npx shadcn@latest add @formance/spinner
 ```
 
@@ -90,7 +90,7 @@ import {
   StepperSeparator,
   StepperTitle,
   StepperTrigger,
-} from '@/components/ui/stepper'
+} from '@/components/ui/stepper';
 ```
 
 ```tsx
@@ -147,7 +147,11 @@ The icons do not give the status to a screen reader. Write the status in text to
 For a vertical rail, put the indicator and the separator in one column, and the text in a second column. Put the time in the title row, after `StepperTitle`. Put `StepperDescription` below the title row. You do not need a new part for the time.
 
 ```tsx
-<StepperItem value="schema" status="running" className="flex-row items-start gap-3">
+<StepperItem
+  value="schema"
+  status="running"
+  className="flex-row items-start gap-3"
+>
   <div className="flex flex-col items-center self-stretch">
     <StepperTrigger>
       <StepperIndicator />
@@ -168,28 +172,28 @@ For a vertical rail, put the indicator and the separator in one column, and the 
 
 ### StepperItem
 
-| Prop        | Type                                 | Default | Description                                                                 |
-| ----------- | ------------------------------------ | ------- | --------------------------------------------------------------------------- |
-| `value`     | `string`                             | -       | The identifier of the step.                                                 |
-| `completed` | `boolean`                            | `false` | Marks the step as completed, also when it is after the current step.        |
-| `disabled`  | `boolean`                            | `false` | Prevents the selection of the step.                                         |
-| `status`    | `"running" \| "failed" \| "paused"` | -       | Overrides the state of the step. It wins over `completed` and over `value`. |
-| `asChild`   | `boolean`                            | `false` | Render the child as the item.                                               |
+| Prop        | Type                                | Default   | Description                                                                 |
+| ----------- | ----------------------------------- | --------- | --------------------------------------------------------------------------- |
+| `value`     | `string`                            | -         | The identifier of the step.                                                 |
+| `completed` | `boolean`                           | `false`   | Marks the step as completed, also when it is after the current step.        |
+| `disabled`  | `boolean`                           | `false`   | Prevents the selection of the step.                                         |
+| `status`    | `"running" \| "failed" \| "paused"` | -         | Overrides the state of the step. It wins over `completed` and over `value`. |
+| `render`    | `ReactElement`                      | `<div />` | The element to render as the item.                                          |
 
 ### StepperIndicator
 
-| Prop        | Type                                           | Default | Description                                                                              |
-| ----------- | ---------------------------------------------- | ------- | ---------------------------------------------------------------------------------------- |
+| Prop        | Type                                          | Default | Description                                                                              |
+| ----------- | --------------------------------------------- | ------- | ---------------------------------------------------------------------------------------- |
 | `children`  | `ReactNode \| ((state: string) => ReactNode)` | -       | Replaces the default content: the step number, a check, a spinner, an X or a pause icon. |
-| `className` | `string`                                       | -       | More classes for the indicator.                                                          |
+| `className` | `string`                                      | -       | More classes for the indicator.                                                          |
 
 ### data-state
 
-| Value       | When                                                         |
-| ----------- | ------------------------------------------------------------ |
-| `inactive`  | The step is after the current step.                          |
-| `active`    | The step is the current step. The separator is `inactive`.   |
-| `completed` | The step is before the current step, or it has `completed`.  |
-| `running`   | The step has `status="running"`.                             |
-| `failed`    | The step has `status="failed"`.                              |
-| `paused`    | The step has `status="paused"`.                              |
+| Value       | When                                                        |
+| ----------- | ----------------------------------------------------------- |
+| `inactive`  | The step is after the current step.                         |
+| `active`    | The step is the current step. The separator is `inactive`.  |
+| `completed` | The step is before the current step, or it has `completed`. |
+| `running`   | The step has `status="running"`.                            |
+| `failed`    | The step has `status="failed"`.                             |
+| `paused`    | The step has `status="paused"`.                             |

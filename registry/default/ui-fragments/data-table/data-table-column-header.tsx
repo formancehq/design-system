@@ -36,21 +36,23 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({
   return (
     <div className={cn('flex items-center gap-x-2', className)}>
       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            size="md"
-            className="-ms-1.5 gap-2 px-1.5 data-[state=open]:bg-accent"
-          >
-            <span>{title}</span>
-            {column.getIsSorted() === 'desc' ? (
-              <ArrowDown className="size-4" />
-            ) : column.getIsSorted() === 'asc' ? (
-              <ArrowUp className="size-4" />
-            ) : (
-              <ChevronDown className="size-4" />
-            )}
-          </Button>
+        <DropdownMenuTrigger
+          render={
+            <Button
+              variant="ghost"
+              size="md"
+              className="-ms-1.5 gap-2 px-1.5 data-popup-open:bg-accent"
+            />
+          }
+        >
+          <span>{title}</span>
+          {column.getIsSorted() === 'desc' ? (
+            <ArrowDown className="size-4" />
+          ) : column.getIsSorted() === 'asc' ? (
+            <ArrowUp className="size-4" />
+          ) : (
+            <ChevronDown className="size-4" />
+          )}
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start">
           <DropdownMenuItem onClick={() => column.toggleSorting(false)}>

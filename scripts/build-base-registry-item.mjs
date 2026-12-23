@@ -105,10 +105,10 @@ const baseItem = {
     },
     '@keyframes collapsible-down': {
       from: { height: '0' },
-      to: { height: 'var(--radix-collapsible-content-height)' },
+      to: { height: 'var(--collapsible-panel-height)' },
     },
     '@keyframes collapsible-up': {
-      from: { height: 'var(--radix-collapsible-content-height)' },
+      from: { height: 'var(--collapsible-panel-height)' },
       to: { height: '0' },
     },
   },

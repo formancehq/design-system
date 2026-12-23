@@ -9,7 +9,7 @@ import {
 
 export default function AccordionDemo() {
   return (
-    <Accordion type="single" collapsible className="w-full max-w-md">
+    <Accordion className="w-full max-w-md">
       <AccordionItem value="ledgers">
         <AccordionTrigger>What are Ledgers?</AccordionTrigger>
         <AccordionContent>
