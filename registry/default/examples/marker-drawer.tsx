@@ -25,13 +25,11 @@ const accounts = [
 export default function MarkerDrawer() {
   return (
     <div className="w-full max-w-sm">
-      <Drawer direction="right">
+      <Drawer swipeDirection="right">
         <Marker variant="separator">
-          <DrawerTrigger asChild>
-            <Button variant="outline" size="sm">
-              <SearchIcon className="size-4" />
-              Explored 4 accounts
-            </Button>
+          <DrawerTrigger render={<Button variant="outline" size="sm" />}>
+            <SearchIcon className="size-4" />
+            Explored 4 accounts
           </DrawerTrigger>
         </Marker>
         <DrawerContent>
@@ -53,8 +51,8 @@ export default function MarkerDrawer() {
             ))}
           </div>
           <DrawerFooter>
-            <DrawerClose asChild>
-              <Button variant="outline">Close</Button>
+            <DrawerClose render={<Button variant="outline" />}>
+              Close
             </DrawerClose>
           </DrawerFooter>
         </DrawerContent>
