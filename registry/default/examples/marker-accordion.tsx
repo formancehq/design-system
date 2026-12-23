@@ -14,7 +14,7 @@ import {
 
 export default function MarkerAccordion() {
   return (
-    <Accordion type="single" collapsible className="w-full max-w-sm">
+    <Accordion className="w-full max-w-sm">
       <AccordionItem value="run">
         <AccordionTrigger>
           <Marker>

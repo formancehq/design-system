@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/accordion
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install radix-ui lucide-react
+npm install @base-ui/react lucide-react
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -46,7 +46,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 ```
 
 ```tsx
-<Accordion type="single" collapsible>
+<Accordion>
   <AccordionItem value="ledgers">
     <AccordionTrigger>What are Ledgers?</AccordionTrigger>
     <AccordionContent>
@@ -70,3 +70,5 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
   </AccordionItem>
 </Accordion>
 ```
+
+One item is open at a time. Set `multiple` to let more than one open. `value` and `defaultValue` are always arrays.
