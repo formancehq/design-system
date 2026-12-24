@@ -41,7 +41,7 @@ const FEATURES = [
   },
   {
     title: 'Components',
-    description: '25+ components built on Radix UI primitives.',
+    description: '25+ components built on Base UI primitives.',
     href: '/docs/components/button',
     icon: Package,
   },

@@ -40,6 +40,7 @@ The parts, their order, their props and their types follow the `base-nova` files
 ## Behavior changes that TypeScript does not report
 
 - `CommandDialog` does not add `Command`: put `<Command>` around its children. Without it, `cmdk` throws.
+- Server components: a trigger loses its content when `render` gets a component without `'use client'`, for example `<TooltipTrigger render={<Button />}>Save</TooltipTrigger>`. The component arrives rendered, and its empty children replace the content of the trigger. Put `'use client'` in the file that writes the trigger. `Button` cannot have it, because server components call `buttonVariants()`.
 - `Badge` is a `span`, not a `div`.
 - `SidebarProvider` does not add a `TooltipProvider`.
 - `Button`: `type` is `"button"` by default. A submit button needs `type="submit"`.
@@ -59,7 +60,7 @@ The parts, their order, their props and their types follow the `base-nova` files
 
 ## Checks in the consumer
 
-- Typecheck with `--incremental false`. With `incremental: true`, TypeScript 7 used a stale `tsconfig.tsbuildinfo` in platform-ui, and hid most of the 776 errors.
+- Typecheck with `--incremental false`. With `incremental: true`, TypeScript 7 used a stale `tsconfig.tsbuildinfo` in a consumer, and hid most of the 776 errors.
 - Tests of tooltips: hover, or focus with the keyboard. A focus after a mouse click does not open them.
 - Tests of popups: wait for the popup to leave the DOM. It can still be there just after it closes.
 
