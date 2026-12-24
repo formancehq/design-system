@@ -481,7 +481,7 @@ export const componentMeta: Record<string, TComponentMeta> = {
   },
   'components/scroll-area': {
     registryName: 'scroll-area',
-    description: 'Custom scrollbar component built on Radix UI.',
+    description: 'Custom scrollbar component built on Base UI.',
     sourceFile: 'registry/default/ui/scroll-area.tsx',
     source: 'shadcn',
   },
@@ -541,7 +541,7 @@ export const componentMeta: Record<string, TComponentMeta> = {
   },
   'components/tabs': {
     registryName: 'tabs',
-    description: 'Tabbed navigation built on Radix UI.',
+    description: 'Tabbed navigation built on Base UI.',
     sourceFile: 'registry/default/ui/tabs.tsx',
     source: 'shadcn',
   },
