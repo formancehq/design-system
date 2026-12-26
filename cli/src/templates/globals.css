@@ -670,21 +670,24 @@
   }
 }
 
-@keyframes collapsible-down {
-  from {
-    height: 0;
+/* In @theme, so that they come after the Radix keyframes of tw-animate-css. */
+@theme inline {
+  @keyframes collapsible-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--collapsible-panel-height);
+    }
   }
-  to {
-    height: var(--collapsible-panel-height);
-  }
-}
 
-@keyframes collapsible-up {
-  from {
-    height: var(--collapsible-panel-height);
-  }
-  to {
-    height: 0;
+  @keyframes collapsible-up {
+    from {
+      height: var(--collapsible-panel-height);
+    }
+    to {
+      height: 0;
+    }
   }
 }
 
