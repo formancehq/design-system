@@ -5,20 +5,14 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const badgeVariants = cva(
-  'items-center flex whitespace-nowrap w-fit border border-transparent rounded-full font-medium text-[var(--tag-foreground)] transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 font-medium font-mono uppercase tracking-wide leading-none',
+  'items-center flex whitespace-nowrap w-fit border border-transparent rounded-full font-medium text-[var(--tag-foreground)] transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 font-medium font-mono uppercase tracking-wide leading-none [&_svg]:pointer-events-none [&_svg]:shrink-0',
   {
     variants: {
       variant: {
         primary: 'bg-primary text-primary-foreground',
         secondary: 'bg-secondary text-secondary-foreground',
         outline: 'border-border text-foreground',
-        emerald: 'bg-emerald-600 text-emerald-200',
         slate: 'bg-emerald-300 text-emerald-800',
-        lilac: 'bg-lilac-400 text-lilac-800',
-        gold: 'bg-gold-500 text-emerald-100',
-        cobalt: 'bg-cobalt-500 text-emerald-100',
-        cobaltDark: 'bg-cobalt-700 text-emerald-100',
-        mint: 'bg-mint-500 text-mint-900',
         valid: 'bg-valid text-valid-foreground',
         destructive: 'bg-destructive text-destructive-foreground',
         info: 'bg-info text-info-foreground',
@@ -43,9 +37,9 @@ const badgeVariants = cva(
         zinc: 'bg-zinc-background text-zinc-foreground',
       },
       size: {
-        sm: 'h-5 px-1.5 gap-1 text-[10px]/none',
-        md: 'h-6 px-2.5 gap-2 text-xs/none',
-        lg: 'h-7 px-3 gap-2 text-sm/none',
+        sm: "h-5 px-1.5 gap-1 text-[10px]/none [&_svg:not([class*='size-'])]:size-2.5",
+        md: "h-6 px-2.5 gap-2 has-[>svg]:gap-1 text-xs/none [&_svg:not([class*='size-'])]:size-3",
+        lg: "h-7 px-3 gap-2 has-[>svg]:gap-1.5 text-sm/none [&_svg:not([class*='size-'])]:size-3.5",
       },
       isDisabled: {
         true: 'cursor-not-allowed opacity-50',

@@ -185,7 +185,7 @@ export default function FilterBuilderDataTablePopover() {
             >
               <Filter className="size-4" />
               Filters
-              {count > 0 && <Badge variant="gold">{count}</Badge>}
+              {count > 0 && <Badge variant="secondary">{count}</Badge>}
             </PopoverTrigger>
             <PopoverContent
               align="start"
