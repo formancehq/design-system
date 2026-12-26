@@ -253,7 +253,8 @@ function ChartNode({
         <Badge
           variant="outline"
           size="sm"
-          className="font-mono normal-case text-muted-foreground"
+          casing="normal"
+          className="font-mono text-muted-foreground"
         >
           {pattern}
         </Badge>
