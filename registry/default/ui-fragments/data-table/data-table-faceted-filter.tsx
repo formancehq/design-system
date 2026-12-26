@@ -30,6 +30,8 @@ export type TFacetedFilterOption = {
   value: string;
   icon?: React.ComponentType<{ className?: string }>;
   variant?: TBadgeProps['variant'];
+  /** Replaces the icon and the label, in the list and in the trigger. */
+  content?: React.ReactNode;
 };
 
 export type TDataTableFacetedFilterProps<TData extends RowData, TValue> = {
@@ -75,12 +77,13 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
                 options.flatMap((option) =>
                   selectedValues.has(option.value)
                     ? [
-                        <Badge
-                          variant={option.variant ?? 'primary'}
-                          key={option.value}
-                        >
-                          {option.label}
-                        </Badge>,
+                        <React.Fragment key={option.value}>
+                          {option.content ?? (
+                            <Badge variant={option.variant ?? 'primary'}>
+                              {option.label}
+                            </Badge>
+                          )}
+                        </React.Fragment>,
                       ]
                     : []
                 )
@@ -128,10 +131,14 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
                     >
                       {isSelected && <Check className="size-4" />}
                     </div>
-                    {option.icon && (
-                      <option.icon className="me-2 size-4 shrink-0 text-muted-foreground" />
+                    {option.content ?? (
+                      <>
+                        {option.icon && (
+                          <option.icon className="me-2 size-4 shrink-0 text-muted-foreground" />
+                        )}
+                        <span className="min-w-0 truncate">{option.label}</span>
+                      </>
                     )}
-                    <span className="min-w-0 truncate">{option.label}</span>
                     {facets?.get(option.value) && (
                       <span className="ms-auto flex size-4 shrink-0 items-center justify-center font-mono text-xs">
                         {facets.get(option.value)}
