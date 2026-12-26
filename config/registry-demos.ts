@@ -1065,13 +1065,6 @@ const registryDemos: Record<string, TRegistryDemo> = {
         sourceFile: 'registry/default/examples/badge-states.tsx',
       },
       {
-        title: 'Brand Colors',
-        component: lazy(
-          () => import('@/registry/default/examples/badge-brand-colors')
-        ),
-        sourceFile: 'registry/default/examples/badge-brand-colors.tsx',
-      },
-      {
         title: 'Semantic Colors',
         component: lazy(
           () => import('@/registry/default/examples/badge-semantic-colors')
@@ -1084,6 +1077,13 @@ const registryDemos: Record<string, TRegistryDemo> = {
           () => import('@/registry/default/examples/badge-outline')
         ),
         sourceFile: 'registry/default/examples/badge-outline.tsx',
+      },
+      {
+        title: 'With Icon',
+        component: lazy(
+          () => import('@/registry/default/examples/badge-with-icon')
+        ),
+        sourceFile: 'registry/default/examples/badge-with-icon.tsx',
       },
       {
         title: 'Sizes',

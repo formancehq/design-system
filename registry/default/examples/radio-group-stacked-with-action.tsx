@@ -15,7 +15,7 @@ export default function RadioGroupStackedWithAction() {
         label="Sandbox"
         description="A safe environment for testing transactions and integrations."
         action={
-          <Badge variant="emerald" size="sm">
+          <Badge variant="teal" size="sm">
             Free
           </Badge>
         }
@@ -26,7 +26,7 @@ export default function RadioGroupStackedWithAction() {
         label="Staging"
         description="Pre-production environment mirroring your live setup."
         action={
-          <Badge variant="cobalt" size="sm">
+          <Badge variant="sky" size="sm">
             Pro
           </Badge>
         }
@@ -37,7 +37,7 @@ export default function RadioGroupStackedWithAction() {
         label="Production"
         description="Your live environment processing real transactions."
         action={
-          <Badge variant="lilac" size="sm">
+          <Badge variant="violet" size="sm">
             Enterprise
           </Badge>
         }
