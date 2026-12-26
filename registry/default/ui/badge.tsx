@@ -5,7 +5,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const badgeVariants = cva(
-  'items-center flex whitespace-nowrap w-fit border border-transparent rounded-full font-medium text-[var(--tag-foreground)] transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 font-medium font-mono uppercase tracking-wide leading-none [&_svg]:pointer-events-none [&_svg]:shrink-0',
+  'items-center flex whitespace-nowrap w-fit border border-transparent rounded-full font-medium text-[var(--tag-foreground)] transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 font-medium font-mono leading-none [&_svg]:pointer-events-none [&_svg]:shrink-0',
   {
     variants: {
       variant: {
@@ -41,6 +41,10 @@ const badgeVariants = cva(
         md: "h-6 px-2.5 gap-2 has-[>svg]:gap-1 text-xs/none [&_svg:not([class*='size-'])]:size-3",
         lg: "h-7 px-3 gap-2 has-[>svg]:gap-1.5 text-sm/none [&_svg:not([class*='size-'])]:size-3.5",
       },
+      casing: {
+        uppercase: 'uppercase tracking-wide',
+        normal: 'normal-case tracking-tight',
+      },
       isDisabled: {
         true: 'cursor-not-allowed opacity-50',
         false: '',
@@ -49,6 +53,7 @@ const badgeVariants = cva(
     defaultVariants: {
       variant: 'primary',
       size: 'md',
+      casing: 'uppercase',
     },
   }
 );
@@ -60,6 +65,7 @@ function Badge({
   className,
   variant = 'primary',
   size = 'md',
+  casing = 'uppercase',
   isDisabled,
   render,
   ...props
@@ -68,7 +74,10 @@ function Badge({
     defaultTagName: 'span',
     props: mergeProps<'span'>(
       {
-        className: cn(badgeVariants({ variant, size, isDisabled }), className),
+        className: cn(
+          badgeVariants({ variant, size, casing, isDisabled }),
+          className
+        ),
       },
       props
     ),

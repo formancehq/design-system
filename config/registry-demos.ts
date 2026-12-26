@@ -1092,6 +1092,13 @@ const registryDemos: Record<string, TRegistryDemo> = {
         ),
         sourceFile: 'registry/default/examples/badge-sizes.tsx',
       },
+      {
+        title: 'Casing',
+        component: lazy(
+          () => import('@/registry/default/examples/badge-casing')
+        ),
+        sourceFile: 'registry/default/examples/badge-casing.tsx',
+      },
     ],
   },
   breadcrumb: {

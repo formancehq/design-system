@@ -527,7 +527,7 @@ function ScriptTags({
         {interpreter}
       </Badge>
       {flags.map((f) => (
-        <Badge key={f} variant="violet" size="sm" className="normal-case">
+        <Badge key={f} variant="violet" size="sm">
           {flagShortName(f)}
         </Badge>
       ))}
