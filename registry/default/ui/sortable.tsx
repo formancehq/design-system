@@ -247,20 +247,6 @@ function SortableRoot<T>(props: SortableRootProps<T>) {
           activeIndex + 1
         } of ${value.length}.`;
       },
-      onDragMove({ active, over }) {
-        if (over) {
-          const overIndex = over.data.current?.sortable.index ?? 0;
-          const activeIndex = active.data.current?.sortable.index ?? 0;
-          const moveDirection = overIndex > activeIndex ? 'down' : 'up';
-          const activeValue = active.id.toString();
-
-          return `Sortable item "${activeValue}" is moving ${moveDirection} to position ${
-            overIndex + 1
-          } of ${value.length}.`;
-        }
-
-        return 'Sortable item is no longer over a droppable area. Press escape to cancel.';
-      },
     }),
     [value]
   );
