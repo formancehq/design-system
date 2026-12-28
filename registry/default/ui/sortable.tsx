@@ -198,9 +198,12 @@ function SortableRoot<T>(props: SortableRootProps<T>) {
     [sortableProps.onDragCancel]
   );
 
+  const hasLeftStartRef = React.useRef(false);
+
   const announcements: Announcements = React.useMemo(
     () => ({
       onDragStart({ active }) {
+        hasLeftStartRef.current = false;
         const activeValue = active.id.toString();
 
         return `Grabbed sortable item "${activeValue}". Current position is ${
@@ -208,6 +211,9 @@ function SortableRoot<T>(props: SortableRootProps<T>) {
         } of ${value.length}. Use arrow keys to move, space to drop.`;
       },
       onDragOver({ active, over }) {
+        if (over?.id !== active.id) hasLeftStartRef.current = true;
+        if (!hasLeftStartRef.current) return;
+
         if (over) {
           const overIndex = over.data.current?.sortable.index ?? 0;
           const activeIndex = active.data.current?.sortable.index ?? 0;
