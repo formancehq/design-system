@@ -160,8 +160,6 @@ function SortableRoot<T>(props: SortableRootProps<T>) {
     (event: DragStartEvent) => {
       sortableProps.onDragStart?.(event);
 
-      if (event.activatorEvent.defaultPrevented) return;
-
       setActiveId(event.active.id);
     },
     [sortableProps.onDragStart]
@@ -170,8 +168,6 @@ function SortableRoot<T>(props: SortableRootProps<T>) {
   const onDragEnd = React.useCallback(
     (event: DragEndEvent) => {
       sortableProps.onDragEnd?.(event);
-
-      if (event.activatorEvent.defaultPrevented) return;
 
       const { active, over } = event;
       if (over && active.id !== over?.id) {
@@ -197,16 +193,17 @@ function SortableRoot<T>(props: SortableRootProps<T>) {
     (event: DragEndEvent) => {
       sortableProps.onDragCancel?.(event);
 
-      if (event.activatorEvent.defaultPrevented) return;
-
       setActiveId(null);
     },
     [sortableProps.onDragCancel]
   );
 
+  const hasLeftStartRef = React.useRef(false);
+
   const announcements: Announcements = React.useMemo(
     () => ({
       onDragStart({ active }) {
+        hasLeftStartRef.current = false;
         const activeValue = active.id.toString();
 
         return `Grabbed sortable item "${activeValue}". Current position is ${
@@ -214,13 +211,14 @@ function SortableRoot<T>(props: SortableRootProps<T>) {
         } of ${value.length}. Use arrow keys to move, space to drop.`;
       },
       onDragOver({ active, over }) {
+        if (over?.id !== active.id) hasLeftStartRef.current = true;
+        if (!hasLeftStartRef.current) return;
+
         if (over) {
           const overIndex = over.data.current?.sortable.index ?? 0;
-          const activeIndex = active.data.current?.sortable.index ?? 0;
-          const moveDirection = overIndex > activeIndex ? 'down' : 'up';
           const activeValue = active.id.toString();
 
-          return `Sortable item "${activeValue}" moved ${moveDirection} to position ${
+          return `Sortable item "${activeValue}" moved to position ${
             overIndex + 1
           } of ${value.length}.`;
         }
@@ -246,20 +244,6 @@ function SortableRoot<T>(props: SortableRootProps<T>) {
         return `Sorting cancelled. Sortable item "${activeValue}" returned to position ${
           activeIndex + 1
         } of ${value.length}.`;
-      },
-      onDragMove({ active, over }) {
-        if (over) {
-          const overIndex = over.data.current?.sortable.index ?? 0;
-          const activeIndex = active.data.current?.sortable.index ?? 0;
-          const moveDirection = overIndex > activeIndex ? 'down' : 'up';
-          const activeValue = active.id.toString();
-
-          return `Sortable item "${activeValue}" is moving ${moveDirection} to position ${
-            overIndex + 1
-          } of ${value.length}.`;
-        }
-
-        return 'Sortable item is no longer over a droppable area. Press escape to cancel.';
       },
     }),
     [value]
