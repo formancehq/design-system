@@ -77,8 +77,8 @@ it('keeps the grab announcement until the item leaves its position', () => {
 
   announcements.onDragStart({ active });
   expect(over('b')).toBeUndefined();
-  expect(over('a')).toContain('to position 1 of 3');
-  expect(over('b')).toContain('to position 2 of 3');
+  expect(over('a')).toBe('Sortable item "b" moved to position 1 of 3.');
+  expect(over('b')).toBe('Sortable item "b" moved to position 2 of 3.');
 
   announcements.onDragStart({ active });
   expect(over('b')).toBeUndefined();

@@ -216,11 +216,9 @@ function SortableRoot<T>(props: SortableRootProps<T>) {
 
         if (over) {
           const overIndex = over.data.current?.sortable.index ?? 0;
-          const activeIndex = active.data.current?.sortable.index ?? 0;
-          const moveDirection = overIndex > activeIndex ? 'down' : 'up';
           const activeValue = active.id.toString();
 
-          return `Sortable item "${activeValue}" moved ${moveDirection} to position ${
+          return `Sortable item "${activeValue}" moved to position ${
             overIndex + 1
           } of ${value.length}.`;
         }
