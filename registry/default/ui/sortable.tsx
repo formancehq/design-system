@@ -160,8 +160,6 @@ function SortableRoot<T>(props: SortableRootProps<T>) {
     (event: DragStartEvent) => {
       sortableProps.onDragStart?.(event);
 
-      if (event.activatorEvent.defaultPrevented) return;
-
       setActiveId(event.active.id);
     },
     [sortableProps.onDragStart]
@@ -170,8 +168,6 @@ function SortableRoot<T>(props: SortableRootProps<T>) {
   const onDragEnd = React.useCallback(
     (event: DragEndEvent) => {
       sortableProps.onDragEnd?.(event);
-
-      if (event.activatorEvent.defaultPrevented) return;
 
       const { active, over } = event;
       if (over && active.id !== over?.id) {
@@ -196,8 +192,6 @@ function SortableRoot<T>(props: SortableRootProps<T>) {
   const onDragCancel = React.useCallback(
     (event: DragEndEvent) => {
       sortableProps.onDragCancel?.(event);
-
-      if (event.activatorEvent.defaultPrevented) return;
 
       setActiveId(null);
     },
