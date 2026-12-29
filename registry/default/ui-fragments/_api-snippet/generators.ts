@@ -103,7 +103,7 @@ export function generateCurl(op: TResolvedOperation): string {
   const url =
     usesDataUrlencode || !queryString
       ? `${op.baseUrl}${op.path}`
-      : `${op.baseUrl}${op.path}?${queryString}`;
+      : `${op.baseUrl}${op.path}${op.path.includes('?') ? '&' : '?'}${queryString}`;
   const parts = [
     usesDataUrlencode ? `curl -G "${url}"` : `curl -X ${op.method} "${url}"`,
   ];
@@ -137,7 +137,8 @@ export function generateHttpie(op: TResolvedOperation): string {
   else if (
     typeof op.body === 'object' &&
     op.body !== null &&
-    !Array.isArray(op.body)
+    !Array.isArray(op.body) &&
+    Object.keys(op.body).length > 0
   )
     for (const [k, v] of Object.entries(op.body))
       parts.push(

@@ -252,6 +252,16 @@ describe('a GET with a body', () => {
     );
   });
 
+  it('adds the query to a path that has one', () => {
+    expect(
+      generateCurl({ ...request, path: '/accounts?expand=volumes' })
+    ).toContain('"$FORMANCE_API_URL/accounts?expand=volumes&pageSize=15"');
+  });
+
+  it('sends an empty object with HTTPie', () => {
+    expect(generateHttpie({ ...request, body: {} })).toContain(`  --raw '{}'`);
+  });
+
   it('names the verb for HTTPie', () => {
     expect(generateHttpie(request)).toContain(
       'http GET "$FORMANCE_API_URL/api/ledger/v2/main/accounts"'
