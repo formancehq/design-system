@@ -103,8 +103,7 @@ This uses `shadcn add --overwrite` against the local registry. Import rewriting 
 - It replaces the `@/registry/<style>/ui` prefix without requiring a path
   separator, so `@/registry/default/ui-fragments/copy-button` comes out as
   `<uiAlias>-fragments/copy-button` — a path that resolves nowhere. Any fragment
-  importing a sibling fragment is affected; today that is `api-snippet` and
-  `ledger-schema`, both importing `copy-button`.
+  importing a sibling fragment is affected.
 - A registry `target` is alias-relative, so the file lands under the project's
   source root (`packages/ui/src/components/…` in a monorepo consumer). The
   repair pass therefore looks for `<cwd>/<target>` **and**

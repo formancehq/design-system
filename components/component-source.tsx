@@ -5,7 +5,7 @@ import { CollapsibleCode } from '@/components/collapsible-code';
 import { CodeSnippet } from '@/registry/default/ui/code/code-snippet';
 
 export async function ComponentSource({ name }: { name: string }) {
-  const filePath = ['ui', 'ui-fragments']
+  const filePath = ['ui', 'ui/code', 'ui-fragments']
     .map((folder) =>
       path.join(process.cwd(), 'registry/default', folder, `${name}.tsx`)
     )
