@@ -6,6 +6,7 @@ import {
   fetchRegistryIndex,
 } from '../lib/registry.js';
 import { ensureFragmentDependencies } from '../lib/ensure-fragment-deps.js';
+import { restoreHeaderComments } from '../lib/restore-header-comments.js';
 import { rewriteFragmentImports } from '../lib/rewrite-fragment-imports.js';
 import {
   ensureGlobalsImports,
@@ -118,6 +119,13 @@ export const addCommand = new Command('add')
       if (result.replacements > 0) {
         console.log(
           `✔ Rewrote ${result.replacements} fragment import${result.replacements === 1 ? '' : 's'} across ${result.filesChanged} file${result.filesChanged === 1 ? '' : 's'}`
+        );
+      }
+
+      const restored = await restoreHeaderComments(cwd, base, installed);
+      if (restored > 0) {
+        console.log(
+          `✔ Restored the header comment of ${restored} file${restored === 1 ? '' : 's'}`
         );
       }
 

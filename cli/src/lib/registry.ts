@@ -38,6 +38,7 @@ export function componentUrl(base: string, name: string): string {
 type TRegistryFile = {
   path: string;
   target?: string;
+  content?: string;
 };
 
 export type TRegistryItemDetail = {

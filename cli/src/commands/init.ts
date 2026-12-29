@@ -5,6 +5,7 @@ import {
   DEFAULT_REGISTRY,
   fetchRegistryIndex,
 } from '../lib/registry.js';
+import { restoreHeaderComments } from '../lib/restore-header-comments.js';
 import { rewriteFragmentImports } from '../lib/rewrite-fragment-imports.js';
 import {
   ensureShadcnDependency,
@@ -84,6 +85,13 @@ export const initCommand = new Command('init')
       if (fragmentResult.replacements > 0) {
         console.log(
           `✔ Rewrote ${fragmentResult.replacements} fragment import${fragmentResult.replacements === 1 ? '' : 's'} across ${fragmentResult.filesChanged} file${fragmentResult.filesChanged === 1 ? '' : 's'}`
+        );
+      }
+
+      const restored = await restoreHeaderComments(cwd, base, names);
+      if (restored > 0) {
+        console.log(
+          `✔ Restored the header comment of ${restored} file${restored === 1 ? '' : 's'}`
         );
       }
     }

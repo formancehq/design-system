@@ -52,7 +52,7 @@ const containedPath = (root: string, target: string): string | null => {
     : null;
 };
 
-const resolveTargetPath = (cwd: string, target: string): string | null =>
+export const resolveTargetPath = (cwd: string, target: string): string | null =>
   containedPath(cwd, target) ?? containedPath(join(cwd, 'src'), target);
 
 const resolveTargetImport = (
