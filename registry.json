@@ -1986,32 +1986,32 @@
       ]
     },
     {
-      "name": "parameter-list",
+      "name": "api-parameter-list",
       "type": "registry:component",
-      "title": "Parameter List",
+      "title": "API Parameter List",
       "description": "The parameters of an API operation, grouped by path, query, header and cookie, with their type, constraints and description.",
       "registryDependencies": [
         "https://ds.formance.com/r/openapi.json",
-        "https://ds.formance.com/r/schema-tree.json"
+        "https://ds.formance.com/r/api-schema-tree.json"
       ],
       "files": [
         {
-          "path": "registry/default/ui-fragments/parameter-list.tsx",
+          "path": "registry/default/ui-fragments/api-parameter-list.tsx",
           "type": "registry:component",
-          "target": "components/ui-fragments/parameter-list.tsx"
+          "target": "components/ui-fragments/api-parameter-list.tsx"
         }
       ]
     },
     {
-      "name": "request-form",
+      "name": "api-request-form",
       "type": "registry:component",
-      "title": "Request Form",
+      "title": "API Request Form",
       "description": "A form generated from an API operation: a field for each parameter and a JSON editor for the body.",
       "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://ds.formance.com/r/openapi.json",
         "https://ds.formance.com/r/json-text.json",
-        "https://ds.formance.com/r/schema-tree.json",
+        "https://ds.formance.com/r/api-schema-tree.json",
         "https://ds.formance.com/r/badge.json",
         "https://ds.formance.com/r/button.json",
         "https://ds.formance.com/r/code-editor.json",
@@ -2024,43 +2024,43 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui-fragments/request-form.tsx",
+          "path": "registry/default/ui-fragments/api-request-form.tsx",
           "type": "registry:component",
-          "target": "components/ui-fragments/request-form.tsx"
+          "target": "components/ui-fragments/api-request-form.tsx"
         },
         {
-          "path": "registry/default/ui-fragments/_request-form/value.ts",
+          "path": "registry/default/ui-fragments/_api-request-form/value.ts",
           "type": "registry:component",
-          "target": "components/ui-fragments/_request-form/value.ts"
+          "target": "components/ui-fragments/_api-request-form/value.ts"
         }
       ]
     },
     {
-      "name": "response-list",
+      "name": "api-response-list",
       "type": "registry:component",
-      "title": "Response List",
+      "title": "API Response List",
       "description": "The documented responses of an API operation by status code, with their headers, body schema and example.",
       "registryDependencies": [
         "https://ds.formance.com/r/openapi.json",
         "https://ds.formance.com/r/json-text.json",
         "https://ds.formance.com/r/endpoint.json",
-        "https://ds.formance.com/r/schema-tree.json",
+        "https://ds.formance.com/r/api-schema-tree.json",
         "https://ds.formance.com/r/accordion.json",
         "https://ds.formance.com/r/code-snippet.json",
         "https://ds.formance.com/r/tabs.json"
       ],
       "files": [
         {
-          "path": "registry/default/ui-fragments/response-list.tsx",
+          "path": "registry/default/ui-fragments/api-response-list.tsx",
           "type": "registry:component",
-          "target": "components/ui-fragments/response-list.tsx"
+          "target": "components/ui-fragments/api-response-list.tsx"
         }
       ]
     },
     {
-      "name": "response-viewer",
+      "name": "api-response-viewer",
       "type": "registry:component",
-      "title": "Response Viewer",
+      "title": "API Response Viewer",
       "description": "The result of an API call: status, duration, size, body and headers, with loading, empty and network error states.",
       "registryDependencies": [
         "https://ds.formance.com/r/json-text.json",
@@ -2073,21 +2073,21 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui-fragments/response-viewer.tsx",
+          "path": "registry/default/ui-fragments/api-response-viewer.tsx",
           "type": "registry:component",
-          "target": "components/ui-fragments/response-viewer.tsx"
+          "target": "components/ui-fragments/api-response-viewer.tsx"
         },
         {
-          "path": "registry/default/ui-fragments/_response-viewer/format.ts",
+          "path": "registry/default/ui-fragments/_api-response-viewer/format.ts",
           "type": "registry:component",
-          "target": "components/ui-fragments/_response-viewer/format.ts"
+          "target": "components/ui-fragments/_api-response-viewer/format.ts"
         }
       ]
     },
     {
-      "name": "schema-tree",
+      "name": "api-schema-tree",
       "type": "registry:component",
-      "title": "Schema Tree",
+      "title": "API Schema Tree",
       "description": "An expandable tree of an OpenAPI schema: properties, types, constraints, nested objects, maps, unions and recursive schemas.",
       "dependencies": ["lucide-react"],
       "registryDependencies": [
@@ -2101,9 +2101,9 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui-fragments/schema-tree.tsx",
+          "path": "registry/default/ui-fragments/api-schema-tree.tsx",
           "type": "registry:component",
-          "target": "components/ui-fragments/schema-tree.tsx"
+          "target": "components/ui-fragments/api-schema-tree.tsx"
         }
       ]
     },

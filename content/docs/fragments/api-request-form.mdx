@@ -1,0 +1,115 @@
+<ComponentPreview name="api-request-form" peekCode />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @formance/api-request-form
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the components that the form uses:</Step>
+
+```bash
+npx shadcn@latest add @formance/openapi @formance/json-text @formance/api-schema-tree @formance/badge @formance/button @formance/code-editor @formance/collapsible @formance/field @formance/input @formance/kbd @formance/section-label @formance/select
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="api-request-form" />
+
+<Step>
+  Copy `_api-request-form/value.ts` next to it. It holds the type and the functions
+  of the form value.
+</Step>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { getInitialApiRequestFormValue } from '@/components/ui-fragments/_api-request-form/value';
+import { ApiRequestForm } from '@/components/ui-fragments/api-request-form';
+```
+
+```tsx
+const [value, setValue] = useState(() =>
+  getInitialApiRequestFormValue(operation, schemas)
+)
+
+<ApiRequestForm
+  operation={operation}
+  schemas={schemas}
+  value={value}
+  onValueChange={setValue}
+  onSubmit={sendRequest}
+/>
+```
+
+The form does not send the request. `onSubmit` receives the value when all the required parameters have a value and the JSON body is valid.
+
+- `value.parameters` has one text for each parameter. The key is the location and the name, such as `query:pageSize`. An empty text means that the parameter is not set, so do not send it.
+- Numbers stay text, so a 64-bit integer keeps all its digits. The Format button keeps them in the body too.
+- `getInitialApiRequestFormValue` is a pure function. You can call it on the server. Call it again when the operation changes.
+- Ctrl+Enter or Cmd+Enter sends the form from any field, and from the body editor.
+
+## Examples
+
+<Section
+  title="Query Parameters"
+  level={3}
+  description="When a group has more than four optional parameters, they are in a closed section. This operation is a GET with a body, and the body works as for any other method."
+>
+  <ComponentPreview name="api-request-form-query-parameters" />
+</Section>
+
+<Section
+  title="Enum and Boolean"
+  level={3}
+  description="An enum and a boolean are selects. An optional one has a Not set choice, because not set and false are different. Send the form without a format to see the error."
+>
+  <ComponentPreview name="api-request-form-enum-boolean" />
+</Section>
+
+<Section
+  title="Media Types"
+  level={3}
+  description="A select shows when the body has several media types. A new media type loads its own example, but it keeps a body that you edited. Reset loads the example again."
+>
+  <ComponentPreview name="api-request-form-media-types" />
+</Section>
+
+<Section
+  title="Pending"
+  level={3}
+  description="Set isPending while the request runs. The form cannot be sent again until it ends."
+>
+  <ComponentPreview name="api-request-form-pending" />
+</Section>
+
+<Section
+  title="Wide"
+  level={3}
+  description="In a wide container, each control moves to the right of its label."
+>
+  <ComponentPreview name="api-request-form-wide" />
+</Section>

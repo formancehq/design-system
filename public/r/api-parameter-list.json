@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "api-parameter-list",
+  "title": "API Parameter List",
+  "description": "The parameters of an API operation, grouped by path, query, header and cookie, with their type, constraints and description.",
+  "registryDependencies": [
+    "https://ds.formance.com/r/openapi.json",
+    "https://ds.formance.com/r/api-schema-tree.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui-fragments/api-parameter-list.tsx",
+      "content": "import { cn } from '@/lib/utils';\nimport {\n  groupParameters,\n  type TApiParameter,\n  type TApiSchemas,\n} from '@/registry/default/lib/openapi';\nimport { ApiSchemaFieldGroup } from '@/registry/default/ui-fragments/api-schema-tree';\n\ntype TApiParameterListProps = {\n  parameters: TApiParameter[];\n  schemas: TApiSchemas;\n  className?: string;\n};\n\nfunction ApiParameterList({\n  parameters,\n  schemas,\n  className,\n}: TApiParameterListProps) {\n  if (parameters.length === 0) {\n    return null;\n  }\n\n  return (\n    <div\n      data-slot=\"api-parameter-list\"\n      className={cn('flex w-full min-w-0 flex-col gap-6', className)}\n    >\n      {groupParameters(parameters).map((group) => (\n        <ApiSchemaFieldGroup\n          key={group.location}\n          title={group.title}\n          fields={group.parameters}\n          schemas={schemas}\n        />\n      ))}\n    </div>\n  );\n}\n\nexport { ApiParameterList, type TApiParameterListProps };\n",
+      "type": "registry:component",
+      "target": "components/ui-fragments/api-parameter-list.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

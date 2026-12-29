@@ -1052,39 +1052,39 @@ export const componentMeta: Record<string, TComponentMeta> = {
     sourceFile: 'registry/default/ui-fragments/ledger-schema.tsx',
     source: 'custom',
   },
-  'fragments/parameter-list': {
-    registryName: 'parameter-list',
+  'fragments/api-parameter-list': {
+    registryName: 'api-parameter-list',
     description:
       'The parameters of an API operation, grouped by path, query, header and cookie, with their type, constraints and description.',
-    sourceFile: 'registry/default/ui-fragments/parameter-list.tsx',
+    sourceFile: 'registry/default/ui-fragments/api-parameter-list.tsx',
     source: 'custom',
   },
-  'fragments/request-form': {
-    registryName: 'request-form',
+  'fragments/api-request-form': {
+    registryName: 'api-request-form',
     description:
       'A form generated from an API operation: a field for each parameter and a JSON editor for the body.',
-    sourceFile: 'registry/default/ui-fragments/request-form.tsx',
+    sourceFile: 'registry/default/ui-fragments/api-request-form.tsx',
     source: 'custom',
   },
-  'fragments/response-list': {
-    registryName: 'response-list',
+  'fragments/api-response-list': {
+    registryName: 'api-response-list',
     description:
       'The documented responses of an API operation by status code, with their headers, body schema and example.',
-    sourceFile: 'registry/default/ui-fragments/response-list.tsx',
+    sourceFile: 'registry/default/ui-fragments/api-response-list.tsx',
     source: 'custom',
   },
-  'fragments/response-viewer': {
-    registryName: 'response-viewer',
+  'fragments/api-response-viewer': {
+    registryName: 'api-response-viewer',
     description:
       'The result of an API call: status, duration, size, body and headers, with loading, empty and network error states.',
-    sourceFile: 'registry/default/ui-fragments/response-viewer.tsx',
+    sourceFile: 'registry/default/ui-fragments/api-response-viewer.tsx',
     source: 'custom',
   },
-  'fragments/schema-tree': {
-    registryName: 'schema-tree',
+  'fragments/api-schema-tree': {
+    registryName: 'api-schema-tree',
     description:
       'An expandable tree of an OpenAPI schema: properties, types, constraints, nested objects, maps, unions and recursive schemas.',
-    sourceFile: 'registry/default/ui-fragments/schema-tree.tsx',
+    sourceFile: 'registry/default/ui-fragments/api-schema-tree.tsx',
     source: 'custom',
   },
   'fragments/markdown': {
@@ -1374,12 +1374,21 @@ export const docsConfig: TDocsConfig = {
           href: '/docs/fragments/introduction',
           priority: true,
         },
+        {
+          title: 'API Parameter List',
+          href: '/docs/fragments/api-parameter-list',
+        },
+        { title: 'API Request Form', href: '/docs/fragments/api-request-form' },
+        {
+          title: 'API Response List',
+          href: '/docs/fragments/api-response-list',
+        },
+        {
+          title: 'API Response Viewer',
+          href: '/docs/fragments/api-response-viewer',
+        },
+        { title: 'API Schema Tree', href: '/docs/fragments/api-schema-tree' },
         { title: 'API Snippet', href: '/docs/fragments/api-snippet' },
-        { title: 'Parameter List', href: '/docs/fragments/parameter-list' },
-        { title: 'Request Form', href: '/docs/fragments/request-form' },
-        { title: 'Response List', href: '/docs/fragments/response-list' },
-        { title: 'Response Viewer', href: '/docs/fragments/response-viewer' },
-        { title: 'Schema Tree', href: '/docs/fragments/schema-tree' },
         { title: 'App Card', href: '/docs/fragments/app-card' },
         {
           title: 'Ledger Schema',

@@ -13,18 +13,18 @@ import {
   type TResolvedOperation,
 } from '@/components/ui-fragments/_api-snippet/generators';
 import { Markdown } from '@/components/ui-fragments/markdown';
-import { ParameterList } from '@/components/ui-fragments/parameter-list';
+import { ApiParameterList } from '@/components/ui-fragments/api-parameter-list';
 import {
-  getInitialRequestFormValue,
-  type TRequestFormValue,
-} from '@/components/ui-fragments/_request-form/value';
-import { RequestForm } from '@/components/ui-fragments/request-form';
-import { ResponseList } from '@/components/ui-fragments/response-list';
+  getInitialApiRequestFormValue,
+  type TApiRequestFormValue,
+} from '@/components/ui-fragments/_api-request-form/value';
+import { ApiRequestForm } from '@/components/ui-fragments/api-request-form';
+import { ApiResponseList } from '@/components/ui-fragments/api-response-list';
 import {
-  ResponseViewer,
+  ApiResponseViewer,
   type TApiResult,
-} from '@/components/ui-fragments/response-viewer';
-import { SchemaTree } from '@/components/ui-fragments/schema-tree';
+} from '@/components/ui-fragments/api-response-viewer';
+import { ApiSchemaTree } from '@/components/ui-fragments/api-schema-tree';
 import operationsData from '@/registry/default/demos/_data/api-operations.json';
 import {
   buildExample,
@@ -40,18 +40,9 @@ type TOperationEntry = { operation: TApiOperation; schemas: TApiSchemas };
 const ENTRIES = operationsData as Record<string, TOperationEntry>;
 const BASE_URL = '$FORMANCE_API_URL';
 
-function parseBody(body: string): unknown {
-  try {
-    return JSON.parse(body);
-  } catch {
-    // The snippet shows the text as it is while the person types.
-    return body;
-  }
-}
-
 function toRequest(
   { operation }: TOperationEntry,
-  { parameters, body }: TRequestFormValue
+  { parameters, body }: TApiRequestFormValue
 ): TResolvedOperation {
   const valuesIn = (location: string) =>
     operation.parameters
@@ -71,7 +62,7 @@ function toRequest(
     ),
     query: valuesIn('query'),
     headers: Object.fromEntries(valuesIn('header')),
-    body: body.trim() ? parseBody(body) : undefined,
+    body: body.trim() || undefined,
   };
 }
 
@@ -146,19 +137,19 @@ function OperationDocs({ operation, schemas }: TOperationEntry) {
   return (
     <div className="flex min-w-0 flex-col gap-8 p-4 @4xl:p-6">
       <OperationHeader operation={operation} />
-      <ParameterList parameters={operation.parameters} schemas={schemas} />
+      <ApiParameterList parameters={operation.parameters} schemas={schemas} />
       {bodySchema && (
         <section className="flex min-w-0 flex-col gap-3">
           <SectionLabel render={<h3 />}>Request body</SectionLabel>
           {operation.requestBody?.description && (
             <Markdown>{operation.requestBody.description}</Markdown>
           )}
-          <SchemaTree schema={bodySchema} schemas={schemas} />
+          <ApiSchemaTree schema={bodySchema} schemas={schemas} />
         </section>
       )}
       <section className="flex min-w-0 flex-col gap-3">
         <SectionLabel render={<h3 />}>Responses</SectionLabel>
-        <ResponseList responses={operation.responses} schemas={schemas} />
+        <ApiResponseList responses={operation.responses} schemas={schemas} />
       </section>
     </div>
   );
@@ -166,7 +157,7 @@ function OperationDocs({ operation, schemas }: TOperationEntry) {
 
 function OperationPlayground({ entry }: { entry: TOperationEntry }) {
   const [value, setValue] = useState(() =>
-    getInitialRequestFormValue(entry.operation, entry.schemas)
+    getInitialApiRequestFormValue(entry.operation, entry.schemas)
   );
   const [result, setResult] = useState<TApiResult>();
   const request = toRequest(entry, value);
@@ -187,14 +178,14 @@ function OperationPlayground({ entry }: { entry: TOperationEntry }) {
           code={generateHttpie(request)}
         />
       </ApiSnippet>
-      <RequestForm
+      <ApiRequestForm
         operation={entry.operation}
         schemas={entry.schemas}
         value={value}
         onValueChange={setValue}
         onSubmit={() => setResult(simulateResult(entry))}
       />
-      <ResponseViewer result={result} />
+      <ApiResponseViewer result={result} />
     </div>
   );
 }

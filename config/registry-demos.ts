@@ -3028,195 +3028,214 @@ const registryDemos: Record<string, TRegistryDemo> = {
       },
     ],
   },
-  'parameter-list': {
+  'api-parameter-list': {
     component: lazy(
-      () => import('@/registry/default/demos/parameter-list-demo')
+      () => import('@/registry/default/demos/api-parameter-list-demo')
     ),
-    sourceFile: 'registry/default/demos/parameter-list-demo.tsx',
+    sourceFile: 'registry/default/demos/api-parameter-list-demo.tsx',
     examples: [
       {
         title: 'Constraints',
         component: lazy(
-          () => import('@/registry/default/examples/parameter-list-constraints')
+          () =>
+            import('@/registry/default/examples/api-parameter-list-constraints')
         ),
-        sourceFile: 'registry/default/examples/parameter-list-constraints.tsx',
+        sourceFile:
+          'registry/default/examples/api-parameter-list-constraints.tsx',
       },
       {
         title: 'All locations',
         component: lazy(
-          () => import('@/registry/default/examples/parameter-list-locations')
+          () =>
+            import('@/registry/default/examples/api-parameter-list-locations')
         ),
-        sourceFile: 'registry/default/examples/parameter-list-locations.tsx',
+        sourceFile:
+          'registry/default/examples/api-parameter-list-locations.tsx',
       },
       {
         title: 'Single group',
         component: lazy(
           () =>
-            import('@/registry/default/examples/parameter-list-single-group')
+            import('@/registry/default/examples/api-parameter-list-single-group')
         ),
-        sourceFile: 'registry/default/examples/parameter-list-single-group.tsx',
+        sourceFile:
+          'registry/default/examples/api-parameter-list-single-group.tsx',
       },
     ],
   },
-  'request-form': {
-    component: lazy(() => import('@/registry/default/demos/request-form-demo')),
-    sourceFile: 'registry/default/demos/request-form-demo.tsx',
+  'api-request-form': {
+    component: lazy(
+      () => import('@/registry/default/demos/api-request-form-demo')
+    ),
+    sourceFile: 'registry/default/demos/api-request-form-demo.tsx',
     examples: [
       {
         title: 'Query Parameters',
         component: lazy(
           () =>
-            import('@/registry/default/examples/request-form-query-parameters')
+            import('@/registry/default/examples/api-request-form-query-parameters')
         ),
         sourceFile:
-          'registry/default/examples/request-form-query-parameters.tsx',
+          'registry/default/examples/api-request-form-query-parameters.tsx',
       },
       {
         title: 'Enum and Boolean',
         component: lazy(
-          () => import('@/registry/default/examples/request-form-enum-boolean')
+          () =>
+            import('@/registry/default/examples/api-request-form-enum-boolean')
         ),
-        sourceFile: 'registry/default/examples/request-form-enum-boolean.tsx',
+        sourceFile:
+          'registry/default/examples/api-request-form-enum-boolean.tsx',
       },
       {
         title: 'Media Types',
         component: lazy(
-          () => import('@/registry/default/examples/request-form-media-types')
+          () =>
+            import('@/registry/default/examples/api-request-form-media-types')
         ),
-        sourceFile: 'registry/default/examples/request-form-media-types.tsx',
+        sourceFile:
+          'registry/default/examples/api-request-form-media-types.tsx',
       },
       {
         title: 'Pending',
         component: lazy(
-          () => import('@/registry/default/examples/request-form-pending')
+          () => import('@/registry/default/examples/api-request-form-pending')
         ),
-        sourceFile: 'registry/default/examples/request-form-pending.tsx',
+        sourceFile: 'registry/default/examples/api-request-form-pending.tsx',
       },
       {
         title: 'Wide',
         component: lazy(
-          () => import('@/registry/default/examples/request-form-wide')
+          () => import('@/registry/default/examples/api-request-form-wide')
         ),
-        sourceFile: 'registry/default/examples/request-form-wide.tsx',
+        sourceFile: 'registry/default/examples/api-request-form-wide.tsx',
       },
     ],
   },
-  'response-list': {
+  'api-response-list': {
     component: lazy(
-      () => import('@/registry/default/demos/response-list-demo')
+      () => import('@/registry/default/demos/api-response-list-demo')
     ),
-    sourceFile: 'registry/default/demos/response-list-demo.tsx',
+    sourceFile: 'registry/default/demos/api-response-list-demo.tsx',
     examples: [
       {
         title: 'No content',
         component: lazy(
-          () => import('@/registry/default/examples/response-list-no-content')
+          () =>
+            import('@/registry/default/examples/api-response-list-no-content')
         ),
-        sourceFile: 'registry/default/examples/response-list-no-content.tsx',
+        sourceFile:
+          'registry/default/examples/api-response-list-no-content.tsx',
       },
       {
         title: 'Union',
         component: lazy(
-          () => import('@/registry/default/examples/response-list-union')
+          () => import('@/registry/default/examples/api-response-list-union')
         ),
-        sourceFile: 'registry/default/examples/response-list-union.tsx',
+        sourceFile: 'registry/default/examples/api-response-list-union.tsx',
       },
       {
         title: 'All statuses',
         component: lazy(
-          () => import('@/registry/default/examples/response-list-statuses')
+          () => import('@/registry/default/examples/api-response-list-statuses')
         ),
-        sourceFile: 'registry/default/examples/response-list-statuses.tsx',
+        sourceFile: 'registry/default/examples/api-response-list-statuses.tsx',
       },
     ],
   },
-  'response-viewer': {
+  'api-response-viewer': {
     component: lazy(
-      () => import('@/registry/default/demos/response-viewer-demo')
+      () => import('@/registry/default/demos/api-response-viewer-demo')
     ),
-    sourceFile: 'registry/default/demos/response-viewer-demo.tsx',
+    sourceFile: 'registry/default/demos/api-response-viewer-demo.tsx',
     examples: [
       {
         title: 'Error Status',
         component: lazy(
           () =>
-            import('@/registry/default/examples/response-viewer-error-status')
+            import('@/registry/default/examples/api-response-viewer-error-status')
         ),
         sourceFile:
-          'registry/default/examples/response-viewer-error-status.tsx',
+          'registry/default/examples/api-response-viewer-error-status.tsx',
       },
       {
         title: 'Empty Body',
         component: lazy(
-          () => import('@/registry/default/examples/response-viewer-empty-body')
+          () =>
+            import('@/registry/default/examples/api-response-viewer-empty-body')
         ),
-        sourceFile: 'registry/default/examples/response-viewer-empty-body.tsx',
+        sourceFile:
+          'registry/default/examples/api-response-viewer-empty-body.tsx',
       },
       {
         title: 'Network Error',
         component: lazy(
           () =>
-            import('@/registry/default/examples/response-viewer-network-error')
+            import('@/registry/default/examples/api-response-viewer-network-error')
         ),
         sourceFile:
-          'registry/default/examples/response-viewer-network-error.tsx',
+          'registry/default/examples/api-response-viewer-network-error.tsx',
       },
       {
         title: 'Pending',
         component: lazy(
-          () => import('@/registry/default/examples/response-viewer-pending')
+          () =>
+            import('@/registry/default/examples/api-response-viewer-pending')
         ),
-        sourceFile: 'registry/default/examples/response-viewer-pending.tsx',
+        sourceFile: 'registry/default/examples/api-response-viewer-pending.tsx',
       },
       {
         title: 'Text and Large Body',
         component: lazy(
           () =>
-            import('@/registry/default/examples/response-viewer-text-and-large-body')
+            import('@/registry/default/examples/api-response-viewer-text-and-large-body')
         ),
         sourceFile:
-          'registry/default/examples/response-viewer-text-and-large-body.tsx',
+          'registry/default/examples/api-response-viewer-text-and-large-body.tsx',
       },
     ],
   },
-  'schema-tree': {
-    component: lazy(() => import('@/registry/default/demos/schema-tree-demo')),
-    sourceFile: 'registry/default/demos/schema-tree-demo.tsx',
+  'api-schema-tree': {
+    component: lazy(
+      () => import('@/registry/default/demos/api-schema-tree-demo')
+    ),
+    sourceFile: 'registry/default/demos/api-schema-tree-demo.tsx',
     examples: [
       {
         title: 'Union',
         component: lazy(
-          () => import('@/registry/default/examples/schema-tree-union')
+          () => import('@/registry/default/examples/api-schema-tree-union')
         ),
-        sourceFile: 'registry/default/examples/schema-tree-union.tsx',
+        sourceFile: 'registry/default/examples/api-schema-tree-union.tsx',
       },
       {
         title: 'Recursive',
         component: lazy(
-          () => import('@/registry/default/examples/schema-tree-recursive')
+          () => import('@/registry/default/examples/api-schema-tree-recursive')
         ),
-        sourceFile: 'registry/default/examples/schema-tree-recursive.tsx',
+        sourceFile: 'registry/default/examples/api-schema-tree-recursive.tsx',
       },
       {
         title: 'Constraints and enums',
         component: lazy(
-          () => import('@/registry/default/examples/schema-tree-constraints')
+          () =>
+            import('@/registry/default/examples/api-schema-tree-constraints')
         ),
-        sourceFile: 'registry/default/examples/schema-tree-constraints.tsx',
+        sourceFile: 'registry/default/examples/api-schema-tree-constraints.tsx',
       },
       {
         title: 'Response',
         component: lazy(
-          () => import('@/registry/default/examples/schema-tree-response')
+          () => import('@/registry/default/examples/api-schema-tree-response')
         ),
-        sourceFile: 'registry/default/examples/schema-tree-response.tsx',
+        sourceFile: 'registry/default/examples/api-schema-tree-response.tsx',
       },
       {
         title: 'Root types',
         component: lazy(
-          () => import('@/registry/default/examples/schema-tree-roots')
+          () => import('@/registry/default/examples/api-schema-tree-roots')
         ),
-        sourceFile: 'registry/default/examples/schema-tree-roots.tsx',
+        sourceFile: 'registry/default/examples/api-schema-tree-roots.tsx',
       },
     ],
   },
