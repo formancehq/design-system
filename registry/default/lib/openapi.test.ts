@@ -219,3 +219,42 @@ describe('buildExample', () => {
     expect(buildExample(body, schemas, 'response')).toMatchObject({ id: 0 });
   });
 });
+
+describe('a schema with the name of an object method', () => {
+  it('keeps its properties', () => {
+    const result = readOperation(
+      {
+        paths: {
+          '/entries': {
+            post: {
+              operationId: 'create',
+              requestBody: {
+                content: {
+                  'application/json': {
+                    schema: { $ref: '#/components/schemas/constructor' },
+                  },
+                },
+              },
+            },
+          },
+        },
+        components: {
+          schemas: {
+            constructor: {
+              type: 'object',
+              properties: { name: { type: 'string' } },
+            },
+          },
+        },
+      },
+      'create'
+    )!;
+
+    expect(
+      resolveSchema(
+        result.operation.requestBody!.contents[0]!.schema!,
+        result.schemas
+      ).properties?.map(({ name }) => name)
+    ).toEqual(['name']);
+  });
+});

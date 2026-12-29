@@ -258,3 +258,19 @@ describe('a GET with a body', () => {
     );
   });
 });
+
+describe('a body that is JSON text', () => {
+  const request: TResolvedOperation = {
+    ...createTransaction,
+    body: '{"amount": 9007199254740993}',
+  };
+
+  it('keeps the digits of a 64-bit integer', () => {
+    expect(generateCurl(request)).toContain(
+      `  -d '{"amount": 9007199254740993}'`
+    );
+    expect(generateHttpie(request)).toContain(
+      `  --raw '{"amount": 9007199254740993}'`
+    );
+  });
+});

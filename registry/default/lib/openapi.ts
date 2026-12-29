@@ -255,7 +255,7 @@ function createReader(document: TJson) {
   function readReference(key: string, siblings: TJson): TApiSchema {
     const target = toObject(components[key]);
 
-    if (!(key in schemas)) {
+    if (!Object.hasOwn(schemas, key)) {
       // The entry exists before its fields are read, so a cycle ends here.
       schemas[key] = {};
       schemas[key] = readInline(target);
