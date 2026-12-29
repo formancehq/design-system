@@ -12,10 +12,8 @@ import type { TApiOperationEntry } from '@/registry/default/lib/openapi';
 import { CodeSnippet } from '@/registry/default/ui/code/code-snippet';
 import { SectionLabel } from '@/registry/default/ui/section-label';
 
-const { operation, schemas } = operations.v2CreateTransaction as {
-  operation: TApiOperation;
-  schemas: TApiSchemas;
-};
+const { operation, schemas } =
+  operations.v2CreateTransaction as TApiOperationEntry;
 
 export default function ApiRequestFormDemo() {
   const [value, setValue] = useState(() =>

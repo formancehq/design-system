@@ -64,7 +64,10 @@ function toRequest(
   };
 }
 
-function simulateResult({ operation, schemas }: TOperationEntry): TApiResult {
+function simulateResult({
+  operation,
+  schemas,
+}: TApiOperationEntry): TApiResult {
   const response = operation.responses[0]!;
   const content = response.contents[0];
 

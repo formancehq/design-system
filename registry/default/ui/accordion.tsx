@@ -90,12 +90,7 @@ function AccordionContent({
       className="h-(--accordion-panel-height) overflow-hidden text-sm transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0"
       {...props}
     >
-      <div
-        className={cn(
-          'pt-0 pb-4 group-data-[variant=outline]/accordion:px-4 group-data-[variant=outline]/accordion:pt-1',
-          className
-        )}
-      >
+      <div className={cn('pt-0 pb-4', isOutline && 'px-4 pt-1', className)}>
         {children}
       </div>
     </AccordionPrimitive.Panel>
