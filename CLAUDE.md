@@ -81,7 +81,7 @@ When copying components from the product UI, adapt its `ui` package imports:
 - `<ui package>/lib/utils` → `@/lib/utils`
 - `<ui package>/components/X` → `@/registry/default/ui/X`
 
-Put a file's header comment **below its imports**, never above the first statement: `shadcn add` drops the comment above a file's first statement, so the installed copy no longer matches the registry and a consumer's drift check fails.
+Put a file's header comment **below its imports**, never above the first statement: `shadcn add` drops the comment above a file's first statement. `@formance/ds` puts it back (`cli/src/lib/restore-header-comments.ts`), but a project that runs `shadcn add` directly does not get it.
 
 ## Syncing Components to Consumer Projects
 
