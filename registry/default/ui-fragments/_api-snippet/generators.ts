@@ -87,8 +87,13 @@ function formatValue(label: string, value: unknown): string {
   return `${label}${JSON.stringify(value, null, 2).replace(/\n/g, '\n  ')}`;
 }
 
+function hasBody(op: TResolvedOperation): boolean {
+  return op.body !== undefined || op.bodyFile !== undefined;
+}
+
 export function generateCurl(op: TResolvedOperation): string {
-  const isGet = op.method === 'GET';
+  // `-G` moves the data of `-d` to the URL, so a GET with a body cannot use it.
+  const usesDataUrlencode = op.method === 'GET' && !hasBody(op);
   const queryString = op.query
     .map(
       ([k, v]) =>
@@ -96,11 +101,13 @@ export function generateCurl(op: TResolvedOperation): string {
     )
     .join('&');
   const url =
-    isGet || !queryString
+    usesDataUrlencode || !queryString
       ? `${op.baseUrl}${op.path}`
       : `${op.baseUrl}${op.path}?${queryString}`;
-  const parts = [isGet ? `curl -G "${url}"` : `curl -X ${op.method} "${url}"`];
-  if (isGet)
+  const parts = [
+    usesDataUrlencode ? `curl -G "${url}"` : `curl -X ${op.method} "${url}"`,
+  ];
+  if (usesDataUrlencode)
     for (const [k, v] of op.query)
       parts.push(
         `  --data-urlencode ${shellSingleQuote(formatValue(`${k}=`, v))}`
@@ -120,7 +127,8 @@ export function generateCurl(op: TResolvedOperation): string {
 }
 
 export function generateHttpie(op: TResolvedOperation): string {
-  const verb = op.method === 'GET' ? '' : `${op.method} `;
+  // HTTPie sends a request with a body as a POST when it has no verb.
+  const verb = op.method === 'GET' && !hasBody(op) ? '' : `${op.method} `;
   const parts = [`http ${verb}"${op.baseUrl}${op.path}"`];
   for (const [k, v] of op.query)
     parts.push(`  ${shellSingleQuote(formatValue(`${k}==`, v))}`);

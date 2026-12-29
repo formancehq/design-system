@@ -233,3 +233,28 @@ describe('generateSdk', () => {
     expect(generateSdk({ ...listAccounts, sdk: undefined })).toBe('');
   });
 });
+
+describe('a GET with a body', () => {
+  const request: TResolvedOperation = {
+    ...listAccounts,
+    query: [['pageSize', 15]],
+    headers: {},
+    body: { $match: { address: 'users:' } },
+  };
+
+  it('keeps the query in the URL and the body in the body for curl', () => {
+    expect(generateCurl(request)).toBe(
+      [
+        `curl -X GET "$FORMANCE_API_URL/api/ledger/v2/main/accounts?pageSize=15" \\`,
+        `  -H "Content-Type: application/json" \\`,
+        `  -d '{"$match":{"address":"users:"}}'`,
+      ].join('\n')
+    );
+  });
+
+  it('names the verb for HTTPie', () => {
+    expect(generateHttpie(request)).toContain(
+      'http GET "$FORMANCE_API_URL/api/ledger/v2/main/accounts"'
+    );
+  });
+});
