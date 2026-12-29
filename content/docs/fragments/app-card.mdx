@@ -32,13 +32,21 @@ For empty states, see [`Empty`](/docs/components/empty) and its `muted` variant.
   <ComponentPreview name="app-card-grid-aligned" />
 </Section>
 
+<Section
+  title="Link"
+  description="Set href to make the whole card a link. An http(s) URL opens in a new tab and shows an icon. The links and buttons in the card stay usable. The card has no content area when it has no children."
+>
+  <ComponentPreview name="app-card-link" />
+</Section>
+
 ## API reference
 
 ### AppCard
 
 | Prop            | Type                   | Default   | Description                                                                 |
 | --------------- | ---------------------- | --------- | --------------------------------------------------------------------------- |
-| `title`         | `string`               | -         | The card title.                                                             |
+| `title`         | `string`               | -         | The card title. It is required with `href`, because it names the link.      |
+| `href`          | `string`               | -         | Makes the whole card a link.                                                |
 | `description`   | `string`               | -         | The text below the title.                                                   |
 | `appIcon`       | `LucideIcon`           | -         | The icon before the title.                                                  |
 | `iconVariant`   | `TButtonProps['variant']` | -      | The colour of the icon.                                                     |

@@ -1,0 +1,86 @@
+<ComponentPreview name="code-group" peekCode />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @formance/code-group
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the components that it uses:</Step>
+
+```bash
+npx shadcn@latest add @formance/copy-button @formance/code-snippet @formance/tabs
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="code-group" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { CodeGroup } from '@/components/ui-fragments/code-group';
+```
+
+```tsx
+<CodeGroup
+  files={[
+    { title: 'payment.num', language: 'numscript', code: script },
+    { title: 'postings.json', language: 'json', code: postings },
+  ]}
+/>
+```
+
+The files are data, not children, so the component works the same from a Server Component and from a Client Component. The copy button copies the file that is open.
+
+For the code of an API call, use [`ApiSnippet`](/docs/fragments/api-snippet).
+
+## Examples
+
+<Section
+  title="Many Files"
+  level={3}
+  description="The list of files scrolls, and the copy button stays visible."
+>
+  <ComponentPreview name="code-group-scroll" />
+</Section>
+
+## API reference
+
+### CodeGroup
+
+| Prop        | Type             | Default | Description                          |
+| ----------- | ---------------- | ------- | ------------------------------------ |
+| `files`     | `TCodeFile[]` | -       | The files, in the order of the tabs. |
+| `className` | `string`         | -       | More classes for the frame.          |
+
+### TCodeFile
+
+| Prop       | Type            | Default | Description                                   |
+| ---------- | --------------- | ------- | --------------------------------------------- |
+| `title`    | `string`        | -       | The text of the tab, for example a file name. |
+| `language` | `TCodeLanguage` | -       | The language of the code.                     |
+| `code`     | `string`        | -       | The code to show and to copy.                 |

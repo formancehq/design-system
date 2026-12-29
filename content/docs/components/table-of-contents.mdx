@@ -1,0 +1,79 @@
+<ComponentPreview name="table-of-contents" peekCode />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @formance/table-of-contents
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the components that it uses:</Step>
+
+```bash
+npx shadcn@latest add @formance/collapsible @formance/eyebrow
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="table-of-contents" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { TableOfContents } from '@/components/ui/table-of-contents';
+```
+
+```tsx
+<TableOfContents
+  headings={[
+    { id: 'accounts', title: 'Accounts', level: 2 },
+    { id: 'account-names', title: 'Account names', level: 3 },
+  ]}
+/>
+```
+
+Each `id` is the `id` of a heading in the page. The `sidebar` variant marks the heading that the reader is at. The component shows nothing when there are no headings.
+
+## Examples
+
+<Section
+  title="Inline"
+  level={3}
+  description="Set variant to inline to put the links in a frame that opens and closes, inside the content of a page."
+>
+  <ComponentPreview name="table-of-contents-inline" />
+</Section>
+
+## API reference
+
+### TableOfContents
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `headings` | `{ id: string; title: string; level: number }[]` | - | The headings, in the order of the page. |
+| `title` | `string` | `"On This Page"` | The text above the links. |
+| `variant` | `"sidebar" \| "inline"` | `"sidebar"` | The place of the links: a side column, or the content of the page. |
+| `defaultOpen` | `boolean` | `true` | Opens the links at first. For the `inline` variant only. |
+| `className` | `string` | - | More classes for the root. |

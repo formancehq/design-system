@@ -1,6 +1,8 @@
-import { LucideIcon } from 'lucide-react';
+import { ExternalLink, LucideIcon } from 'lucide-react';
+import { Children } from 'react';
 
 import { cn } from '@/lib/utils';
+import { getLinkProps, isExternalUrl } from '@/registry/default/lib/link-props';
 import { Button, TButtonProps } from '@/registry/default/ui/button';
 import {
   Card,
@@ -11,8 +13,14 @@ import {
   CardTitle,
 } from '@/registry/default/ui/card';
 
+type TAppCardLink =
+  | {
+      href: string;
+      title: string;
+    }
+  | { href?: undefined; title?: string };
+
 export type TAppCardProps = {
-  title?: string;
   description?: string;
   iconVariant?: TButtonProps['variant'];
   appIcon?: LucideIcon;
@@ -21,11 +29,13 @@ export type TAppCardProps = {
   headerContent?: React.ReactNode;
   isEmpty?: boolean;
   contentAlign?: 'start' | 'end';
-} & React.ComponentProps<typeof Card>;
+} & TAppCardLink &
+  Omit<React.ComponentProps<typeof Card>, 'title'>;
 
 export function AppCard({
   title,
   description,
+  href,
   appIcon,
   iconVariant,
   children,
@@ -40,14 +50,36 @@ export function AppCard({
   const Icon = appIcon;
   const hasHeader =
     title || description || appIcon || headerAction || headerContent;
+  const hasContent = Children.toArray(children).length > 0;
+  const isExternal = href !== undefined && isExternalUrl(href);
 
   return (
     <Card
-      className={cn(contentAlign === 'end' && 'flex flex-col', className)}
+      className={cn(
+        contentAlign === 'end' && 'flex flex-col',
+        href !== undefined && [
+          'transition-[border-color] hover:border-primary/40',
+          '[&_:is(a,button):not([data-slot=app-card-link])]:relative [&_:is(a,button):not([data-slot=app-card-link])]:z-2',
+        ],
+        className
+      )}
       {...cardProps}
     >
+      {href !== undefined && (
+        <a
+          {...getLinkProps(href)}
+          data-slot="app-card-link"
+          aria-label={isExternal ? `${title} (opens in a new tab)` : title}
+          className="absolute inset-0 z-1 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+        />
+      )}
       {hasHeader && (
-        <CardHeader>
+        <CardHeader
+          className={cn(
+            !hasContent && 'pb-6',
+            !hasContent && contentAlign === 'end' && 'mb-auto'
+          )}
+        >
           <div className="flex items-center gap-2">
             {Icon && (
               <Button variant={iconVariant} size="icon-md" notClickable>
@@ -58,14 +90,22 @@ export function AppCard({
               <CardTitle>{title}</CardTitle>
               {headerContent}
             </div>
+            {isExternal && (
+              <ExternalLink
+                aria-hidden
+                className="size-3.5 shrink-0 text-muted-foreground"
+              />
+            )}
           </div>
           <CardDescription>{description}</CardDescription>
           {headerAction && !isEmpty && <CardAction>{headerAction}</CardAction>}
         </CardHeader>
       )}
-      <CardContent className={cn(contentAlign === 'end' && 'mt-auto')}>
-        {children}
-      </CardContent>
+      {hasContent && (
+        <CardContent className={cn(contentAlign === 'end' && 'mt-auto')}>
+          {children}
+        </CardContent>
+      )}
       {footer}
     </Card>
   );

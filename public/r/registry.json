@@ -572,10 +572,31 @@
       "type": "registry:ui",
       "title": "Accordion",
       "description": "An accordion component built on Base UI.",
-      "dependencies": ["@base-ui/react", "lucide-react"],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "class-variance-authority"
+      ],
       "files": [
         {
           "path": "registry/default/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table-of-contents",
+      "type": "registry:ui",
+      "title": "Table of Contents",
+      "description": "The links to the headings of a page, in a side column or inside the content.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://ds.formance.com/r/collapsible.json",
+        "https://ds.formance.com/r/eyebrow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/table-of-contents.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1608,6 +1629,7 @@
       "description": "A card layout for app sections with optional icon, header action, separator, and footer.",
       "dependencies": ["lucide-react"],
       "registryDependencies": [
+        "https://ds.formance.com/r/link-props.json",
         "https://ds.formance.com/r/button.json",
         "https://ds.formance.com/r/card.json"
       ],
@@ -2108,47 +2130,6 @@
       ]
     },
     {
-      "name": "doc-accordion",
-      "type": "registry:component",
-      "title": "Doc Accordion",
-      "description": "One framed section of a documentation page that opens and closes.",
-      "registryDependencies": [
-        "https://ds.formance.com/r/doc-body.json",
-        "https://ds.formance.com/r/accordion.json"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui-fragments/doc-accordion.tsx",
-          "type": "registry:component",
-          "target": "components/ui-fragments/doc-accordion.tsx"
-        }
-      ]
-    },
-    {
-      "name": "doc-banner",
-      "type": "registry:component",
-      "title": "Doc Banner",
-      "description": "A full-width notice for a documentation page, which the reader can dismiss.",
-      "dependencies": ["lucide-react"],
-      "registryDependencies": [
-        "https://ds.formance.com/r/doc-body.json",
-        "https://ds.formance.com/r/alert.json",
-        "https://ds.formance.com/r/button.json"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui-fragments/doc-banner.tsx",
-          "type": "registry:component",
-          "target": "components/ui-fragments/doc-banner.tsx"
-        },
-        {
-          "path": "registry/default/ui-fragments/_doc-banner/dismissal.ts",
-          "type": "registry:component",
-          "target": "components/ui-fragments/_doc-banner/dismissal.ts"
-        }
-      ]
-    },
-    {
       "name": "doc-body",
       "type": "registry:component",
       "title": "Doc Body",
@@ -2162,10 +2143,10 @@
       ]
     },
     {
-      "name": "doc-callout",
+      "name": "callout",
       "type": "registry:component",
-      "title": "Doc Callout",
-      "description": "A short note, tip or warning in the text of a documentation page.",
+      "title": "Callout",
+      "description": "A short note, tip or warning next to the content that it is about.",
       "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://ds.formance.com/r/doc-body.json",
@@ -2173,36 +2154,16 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui-fragments/doc-callout.tsx",
+          "path": "registry/default/ui-fragments/callout.tsx",
           "type": "registry:component",
-          "target": "components/ui-fragments/doc-callout.tsx"
+          "target": "components/ui-fragments/callout.tsx"
         }
       ]
     },
     {
-      "name": "doc-card",
+      "name": "code-group",
       "type": "registry:component",
-      "title": "Doc Card",
-      "description": "A card for a documentation page, with an optional icon and link, and a responsive group of cards.",
-      "dependencies": ["lucide-react"],
-      "registryDependencies": [
-        "https://ds.formance.com/r/link-props.json",
-        "https://ds.formance.com/r/doc-body.json",
-        "https://ds.formance.com/r/button.json",
-        "https://ds.formance.com/r/card.json"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui-fragments/doc-card.tsx",
-          "type": "registry:component",
-          "target": "components/ui-fragments/doc-card.tsx"
-        }
-      ]
-    },
-    {
-      "name": "doc-code-group",
-      "type": "registry:component",
-      "title": "Doc Code Group",
+      "title": "Code Group",
       "description": "Several code files in one frame, with a tab for each file and a copy button.",
       "registryDependencies": [
         "https://ds.formance.com/r/copy-button.json",
@@ -2211,9 +2172,9 @@
       ],
       "files": [
         {
-          "path": "registry/default/ui-fragments/doc-code-group.tsx",
+          "path": "registry/default/ui-fragments/code-group.tsx",
           "type": "registry:component",
-          "target": "components/ui-fragments/doc-code-group.tsx"
+          "target": "components/ui-fragments/code-group.tsx"
         }
       ]
     },
@@ -2235,32 +2196,17 @@
       ]
     },
     {
-      "name": "doc-files",
+      "name": "file-tree",
       "type": "registry:component",
-      "title": "Doc Files",
+      "title": "File Tree",
       "description": "A tree of files and folders. Each folder opens and closes.",
       "dependencies": ["lucide-react"],
       "registryDependencies": ["https://ds.formance.com/r/collapsible.json"],
       "files": [
         {
-          "path": "registry/default/ui-fragments/doc-files.tsx",
+          "path": "registry/default/ui-fragments/file-tree.tsx",
           "type": "registry:component",
-          "target": "components/ui-fragments/doc-files.tsx"
-        }
-      ]
-    },
-    {
-      "name": "doc-inline-toc",
-      "type": "registry:component",
-      "title": "Doc Inline TOC",
-      "description": "A collapsible table of contents inside the content of a page.",
-      "dependencies": ["lucide-react"],
-      "registryDependencies": ["https://ds.formance.com/r/collapsible.json"],
-      "files": [
-        {
-          "path": "registry/default/ui-fragments/doc-inline-toc.tsx",
-          "type": "registry:component",
-          "target": "components/ui-fragments/doc-inline-toc.tsx"
+          "target": "components/ui-fragments/file-tree.tsx"
         }
       ]
     },
@@ -2280,26 +2226,6 @@
       ]
     },
     {
-      "name": "doc-prerequisites",
-      "type": "registry:component",
-      "title": "Doc Prerequisites",
-      "description": "A framed list of what the reader needs before a guide.",
-      "dependencies": ["lucide-react"],
-      "registryDependencies": [
-        "https://ds.formance.com/r/link-props.json",
-        "https://ds.formance.com/r/doc-body.json",
-        "https://ds.formance.com/r/item.json",
-        "https://ds.formance.com/r/section-label.json"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui-fragments/doc-prerequisites.tsx",
-          "type": "registry:component",
-          "target": "components/ui-fragments/doc-prerequisites.tsx"
-        }
-      ]
-    },
-    {
       "name": "doc-screenshot",
       "type": "registry:component",
       "title": "Doc Screenshot",
@@ -2313,33 +2239,16 @@
       ]
     },
     {
-      "name": "doc-steps",
+      "name": "steps",
       "type": "registry:component",
-      "title": "Doc Steps",
-      "description": "Numbered steps for a guide, joined by a line.",
+      "title": "Steps",
+      "description": "Numbered steps to read from top to bottom, joined by a line.",
       "registryDependencies": ["https://ds.formance.com/r/doc-body.json"],
       "files": [
         {
-          "path": "registry/default/ui-fragments/doc-steps.tsx",
+          "path": "registry/default/ui-fragments/steps.tsx",
           "type": "registry:component",
-          "target": "components/ui-fragments/doc-steps.tsx"
-        }
-      ]
-    },
-    {
-      "name": "doc-tabs",
-      "type": "registry:component",
-      "title": "Doc Tabs",
-      "description": "Tabbed content for a documentation page, written as a list of labelled tabs.",
-      "registryDependencies": [
-        "https://ds.formance.com/r/doc-body.json",
-        "https://ds.formance.com/r/tabs.json"
-      ],
-      "files": [
-        {
-          "path": "registry/default/ui-fragments/doc-tabs.tsx",
-          "type": "registry:component",
-          "target": "components/ui-fragments/doc-tabs.tsx"
+          "target": "components/ui-fragments/steps.tsx"
         }
       ]
     },

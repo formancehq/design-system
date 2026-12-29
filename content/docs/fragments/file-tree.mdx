@@ -1,0 +1,105 @@
+<ComponentPreview name="file-tree" peekCode />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @formance/file-tree
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the components that it uses:</Step>
+
+```bash
+npx shadcn@latest add @formance/collapsible
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="file-tree" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  FileTreeFile,
+  FileTree,
+  FileTreeFolder,
+} from '@/components/ui-fragments/file-tree';
+```
+
+```tsx
+<FileTree>
+  <FileTreeFolder name="numscript" defaultOpen>
+    <FileTreeFile name="transfer.num" />
+  </FileTreeFolder>
+  <FileTreeFile name="README.md" />
+</FileTree>
+```
+
+The tree is a nested list. A folder is a button: use Tab to move to it, and Enter or Space to open it.
+
+## Examples
+
+<Section
+  title="Icons"
+  level={3}
+  description="Set icon to show the kind of a file."
+>
+  <ComponentPreview name="file-tree-icons" />
+</Section>
+
+<Section
+  title="Selectable"
+  level={3}
+  description="Set onSelect to make a file a button, and isSelected on the file that is open."
+>
+  <ComponentPreview name="file-tree-selectable" />
+</Section>
+
+## API reference
+
+### FileTree
+
+| Prop        | Type        | Default | Description                             |
+| ----------- | ----------- | ------- | --------------------------------------- |
+| `children`  | `ReactNode` | -       | The `FileTreeFolder` and `FileTreeFile` elements. |
+| `className` | `string`    | -       | More classes for the frame.             |
+
+### FileTreeFolder
+
+| Prop          | Type        | Default | Description                          |
+| ------------- | ----------- | ------- | ------------------------------------ |
+| `name`        | `string`    | -       | The name of the folder.              |
+| `defaultOpen` | `boolean`   | `false` | Opens the folder at first.           |
+| `children`    | `ReactNode` | -       | The files and folders in the folder. |
+
+### FileTreeFile
+
+| Prop   | Type         | Default    | Description               |
+| ------ | ------------ | ---------- | ------------------------- |
+| `name` | `string`     | -          | The name of the file.     |
+| `icon` | `LucideIcon` | `FileIcon` | The icon before the name. |
+| `isSelected` | `boolean` | `false` | Marks the file that is open. Use it with `onSelect`. |
+| `onSelect` | `() => void` | - | Makes the file a button, and runs when the user selects it. |

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-group",
+  "title": "Code Group",
+  "description": "Several code files in one frame, with a tab for each file and a copy button.",
+  "registryDependencies": [
+    "https://ds.formance.com/r/copy-button.json",
+    "https://ds.formance.com/r/code-snippet.json",
+    "https://ds.formance.com/r/tabs.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui-fragments/code-group.tsx",
+      "content": "'use client';\n\nimport { useState, type ComponentProps } from 'react';\n\nimport { cn } from '@/lib/utils';\nimport { CopyButton } from '@/registry/default/ui-fragments/copy-button';\nimport {\n  CodeSnippet,\n  type TCodeSnippetProps,\n} from '@/registry/default/ui/code/code-snippet';\nimport {\n  Tabs,\n  TabsContent,\n  TabsList,\n  TabsTrigger,\n} from '@/registry/default/ui/tabs';\n\nexport type TCodeFile = {\n  title: string;\n  language: NonNullable<TCodeSnippetProps['language']>;\n  code: string;\n};\n\nexport type TCodeGroupProps = Omit<\n  ComponentProps<'div'>,\n  'children' | 'defaultValue'\n> & {\n  files: TCodeFile[];\n};\n\nexport function CodeGroup({ files, className, ...props }: TCodeGroupProps) {\n  const [selectedIndex, setSelectedIndex] = useState(0);\n  const activeIndex = selectedIndex < files.length ? selectedIndex : 0;\n  const activeFile = files[activeIndex];\n\n  if (!activeFile) return null;\n\n  return (\n    <Tabs\n      data-slot=\"code-group\"\n      value={activeIndex}\n      onValueChange={setSelectedIndex}\n      className={cn(\n        'min-w-0 gap-0 overflow-hidden rounded-md border bg-card text-card-foreground',\n        className\n      )}\n      {...props}\n    >\n      <div className=\"flex items-center gap-2 border-b bg-muted/40 pr-2\">\n        <TabsList activateOnFocus variant=\"line\" scroll>\n          {files.map(({ title }, index) => (\n            <TabsTrigger key={index} value={index}>\n              {title}\n            </TabsTrigger>\n          ))}\n        </TabsList>\n        <CopyButton\n          key={activeIndex}\n          text={activeFile.code}\n          className=\"ml-auto shrink-0\"\n        />\n      </div>\n      {files.map(({ code, language }, index) => (\n        <TabsContent key={index} value={index} className=\"min-w-0\">\n          <CodeSnippet\n            code={code}\n            language={language}\n            bordered={false}\n            canCopy={false}\n          />\n        </TabsContent>\n      ))}\n    </Tabs>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/ui-fragments/code-group.tsx"
+    }
+  ],
+  "type": "registry:component"
+}
