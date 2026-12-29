@@ -3,10 +3,11 @@
 import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { ChevronDownIcon } from 'lucide-react';
+import { createContext, useContext } from 'react';
 
 import { cn } from '@/lib/utils';
 
-const accordionVariants = cva('group/accordion flex w-full flex-col', {
+const accordionVariants = cva('flex w-full flex-col', {
   variants: {
     variant: {
       default: '',
@@ -18,18 +19,25 @@ const accordionVariants = cva('group/accordion flex w-full flex-col', {
   },
 });
 
+type TAccordionVariantProps = VariantProps<typeof accordionVariants>;
+
+const AccordionVariantContext =
+  createContext<TAccordionVariantProps['variant']>('default');
+
 function Accordion({
   className,
   variant = 'default',
   ...props
-}: AccordionPrimitive.Root.Props & VariantProps<typeof accordionVariants>) {
+}: AccordionPrimitive.Root.Props & TAccordionVariantProps) {
   return (
-    <AccordionPrimitive.Root
-      data-slot="accordion"
-      data-variant={variant}
-      className={cn(accordionVariants({ variant }), className)}
-      {...props}
-    />
+    <AccordionVariantContext value={variant}>
+      <AccordionPrimitive.Root
+        data-slot="accordion"
+        data-variant={variant}
+        className={cn(accordionVariants({ variant }), className)}
+        {...props}
+      />
+    </AccordionVariantContext>
   );
 }
 
@@ -48,13 +56,16 @@ function AccordionTrigger({
   children,
   ...props
 }: AccordionPrimitive.Trigger.Props) {
+  const isOutline = useContext(AccordionVariantContext) === 'outline';
+
   return (
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
           'focus-visible:border-ring focus-visible:ring-ring/50 flex flex-1 items-start justify-between gap-4 rounded-md py-4 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:ring-[3px] data-disabled:pointer-events-none data-disabled:opacity-50 [&[data-panel-open]>svg]:rotate-180',
-          'group-data-[variant=outline]/accordion:rounded-none group-data-[variant=outline]/accordion:px-4 group-data-[variant=outline]/accordion:py-3 group-data-[variant=outline]/accordion:hover:bg-muted/40 group-data-[variant=outline]/accordion:hover:no-underline group-data-[variant=outline]/accordion:focus-visible:ring-inset',
+          isOutline &&
+            'rounded-none px-4 py-3 hover:bg-muted/40 hover:no-underline focus-visible:ring-inset',
           className
         )}
         {...props}
@@ -71,6 +82,8 @@ function AccordionContent({
   children,
   ...props
 }: AccordionPrimitive.Panel.Props) {
+  const isOutline = useContext(AccordionVariantContext) === 'outline';
+
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
