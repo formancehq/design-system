@@ -1018,6 +1018,13 @@ export const componentMeta: Record<string, TComponentMeta> = {
       },
     ],
   },
+  'examples/api-reference': {
+    registryName: 'api-reference',
+    description:
+      'An API reference page: documentation, request and result of an operation.',
+    sourceFile: 'registry/default/demos/api-reference-demo.tsx',
+    source: 'custom',
+  },
   'examples/code': {
     registryName: 'code-themes',
     description:
@@ -1043,6 +1050,41 @@ export const componentMeta: Record<string, TComponentMeta> = {
     description:
       'Interactive viewer for a Formance ledger schema — chart of accounts, transactions (Numscript), and queries — with a tabbed full view and props to show a single section, transaction, or chart subtree.',
     sourceFile: 'registry/default/ui-fragments/ledger-schema.tsx',
+    source: 'custom',
+  },
+  'fragments/parameter-list': {
+    registryName: 'parameter-list',
+    description:
+      'The parameters of an API operation, grouped by path, query, header and cookie, with their type, constraints and description.',
+    sourceFile: 'registry/default/ui-fragments/parameter-list.tsx',
+    source: 'custom',
+  },
+  'fragments/request-form': {
+    registryName: 'request-form',
+    description:
+      'A form generated from an API operation: a field for each parameter and a JSON editor for the body.',
+    sourceFile: 'registry/default/ui-fragments/request-form.tsx',
+    source: 'custom',
+  },
+  'fragments/response-list': {
+    registryName: 'response-list',
+    description:
+      'The documented responses of an API operation by status code, with their headers, body schema and example.',
+    sourceFile: 'registry/default/ui-fragments/response-list.tsx',
+    source: 'custom',
+  },
+  'fragments/response-viewer': {
+    registryName: 'response-viewer',
+    description:
+      'The result of an API call: status, duration, size, body and headers, with loading, empty and network error states.',
+    sourceFile: 'registry/default/ui-fragments/response-viewer.tsx',
+    source: 'custom',
+  },
+  'fragments/schema-tree': {
+    registryName: 'schema-tree',
+    description:
+      'An expandable tree of an OpenAPI schema: properties, types, constraints, nested objects, maps, unions and recursive schemas.',
+    sourceFile: 'registry/default/ui-fragments/schema-tree.tsx',
     source: 'custom',
   },
   'fragments/markdown': {
@@ -1333,6 +1375,11 @@ export const docsConfig: TDocsConfig = {
           priority: true,
         },
         { title: 'API Snippet', href: '/docs/fragments/api-snippet' },
+        { title: 'Parameter List', href: '/docs/fragments/parameter-list' },
+        { title: 'Request Form', href: '/docs/fragments/request-form' },
+        { title: 'Response List', href: '/docs/fragments/response-list' },
+        { title: 'Response Viewer', href: '/docs/fragments/response-viewer' },
+        { title: 'Schema Tree', href: '/docs/fragments/schema-tree' },
         { title: 'App Card', href: '/docs/fragments/app-card' },
         {
           title: 'Ledger Schema',
@@ -1406,6 +1453,7 @@ export const docsConfig: TDocsConfig = {
       title: 'Examples',
       sortOrder: 'alphabetical',
       items: [
+        { title: 'API Reference', href: '/docs/examples/api-reference' },
         { title: 'Code', href: '/docs/examples/code' },
         { title: 'Forms', href: '/docs/examples/forms' },
       ],

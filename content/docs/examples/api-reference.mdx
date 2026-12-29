@@ -1,0 +1,26 @@
+An API reference page made only of design-system components, with real operations of the Formance ledger and payments APIs. Choose an operation, change the request and see the command change with it. The result is simulated from the schema of the response: the example calls no API.
+
+<ComponentPreview name="api-reference" peekCode />
+
+## Parts
+
+| Part            | Component                                          |
+| --------------- | -------------------------------------------------- |
+| Method and path | [Endpoint](/docs/components/endpoint)              |
+| Parameters      | [Parameter List](/docs/fragments/parameter-list)   |
+| Request body    | [Schema Tree](/docs/fragments/schema-tree)         |
+| Responses       | [Response List](/docs/fragments/response-list)     |
+| Commands        | [API Snippet](/docs/fragments/api-snippet)         |
+| Request         | [Request Form](/docs/fragments/request-form)       |
+| Result          | [Response Viewer](/docs/fragments/response-viewer) |
+
+## Read a spec
+
+`readOperation` reads one operation of an OpenAPI document, with only the schemas that this operation can reach. Call it on the server, and send the result to the components.
+
+```tsx
+import { listOperations, readOperation } from '@/lib/openapi';
+
+const operations = listOperations(document);
+const entry = readOperation(document, 'v2CreateTransaction');
+```

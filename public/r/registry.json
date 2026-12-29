@@ -1960,6 +1960,154 @@
       ]
     },
     {
+      "name": "json-text",
+      "type": "registry:lib",
+      "title": "JSON Text",
+      "description": "Indents a JSON text without a parse, so that 64-bit integers keep all their digits.",
+      "files": [
+        {
+          "path": "registry/default/lib/json-text.ts",
+          "type": "registry:lib",
+          "target": "lib/json-text.ts"
+        }
+      ]
+    },
+    {
+      "name": "openapi",
+      "type": "registry:lib",
+      "title": "OpenAPI",
+      "description": "Reads one operation of an OpenAPI 3 document into a typed model, and builds example values from its schemas.",
+      "files": [
+        {
+          "path": "registry/default/lib/openapi.ts",
+          "type": "registry:lib",
+          "target": "lib/openapi.ts"
+        }
+      ]
+    },
+    {
+      "name": "parameter-list",
+      "type": "registry:component",
+      "title": "Parameter List",
+      "description": "The parameters of an API operation, grouped by path, query, header and cookie, with their type, constraints and description.",
+      "registryDependencies": [
+        "https://ds.formance.com/r/openapi.json",
+        "https://ds.formance.com/r/schema-tree.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui-fragments/parameter-list.tsx",
+          "type": "registry:component",
+          "target": "components/ui-fragments/parameter-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "request-form",
+      "type": "registry:component",
+      "title": "Request Form",
+      "description": "A form generated from an API operation: a field for each parameter and a JSON editor for the body.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://ds.formance.com/r/openapi.json",
+        "https://ds.formance.com/r/json-text.json",
+        "https://ds.formance.com/r/schema-tree.json",
+        "https://ds.formance.com/r/badge.json",
+        "https://ds.formance.com/r/button.json",
+        "https://ds.formance.com/r/code-editor.json",
+        "https://ds.formance.com/r/collapsible.json",
+        "https://ds.formance.com/r/field.json",
+        "https://ds.formance.com/r/input.json",
+        "https://ds.formance.com/r/kbd.json",
+        "https://ds.formance.com/r/section-label.json",
+        "https://ds.formance.com/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui-fragments/request-form.tsx",
+          "type": "registry:component",
+          "target": "components/ui-fragments/request-form.tsx"
+        },
+        {
+          "path": "registry/default/ui-fragments/_request-form/value.ts",
+          "type": "registry:component",
+          "target": "components/ui-fragments/_request-form/value.ts"
+        }
+      ]
+    },
+    {
+      "name": "response-list",
+      "type": "registry:component",
+      "title": "Response List",
+      "description": "The documented responses of an API operation by status code, with their headers, body schema and example.",
+      "registryDependencies": [
+        "https://ds.formance.com/r/openapi.json",
+        "https://ds.formance.com/r/json-text.json",
+        "https://ds.formance.com/r/endpoint.json",
+        "https://ds.formance.com/r/schema-tree.json",
+        "https://ds.formance.com/r/accordion.json",
+        "https://ds.formance.com/r/code-snippet.json",
+        "https://ds.formance.com/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui-fragments/response-list.tsx",
+          "type": "registry:component",
+          "target": "components/ui-fragments/response-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "response-viewer",
+      "type": "registry:component",
+      "title": "Response Viewer",
+      "description": "The result of an API call: status, duration, size, body and headers, with loading, empty and network error states.",
+      "registryDependencies": [
+        "https://ds.formance.com/r/json-text.json",
+        "https://ds.formance.com/r/endpoint.json",
+        "https://ds.formance.com/r/badge.json",
+        "https://ds.formance.com/r/code-block.json",
+        "https://ds.formance.com/r/code-snippet.json",
+        "https://ds.formance.com/r/skeleton.json",
+        "https://ds.formance.com/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui-fragments/response-viewer.tsx",
+          "type": "registry:component",
+          "target": "components/ui-fragments/response-viewer.tsx"
+        },
+        {
+          "path": "registry/default/ui-fragments/_response-viewer/format.ts",
+          "type": "registry:component",
+          "target": "components/ui-fragments/_response-viewer/format.ts"
+        }
+      ]
+    },
+    {
+      "name": "schema-tree",
+      "type": "registry:component",
+      "title": "Schema Tree",
+      "description": "An expandable tree of an OpenAPI schema: properties, types, constraints, nested objects, maps, unions and recursive schemas.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://ds.formance.com/r/openapi.json",
+        "https://ds.formance.com/r/button.json",
+        "https://ds.formance.com/r/section-label.json",
+        "https://ds.formance.com/r/badge.json",
+        "https://ds.formance.com/r/collapsible.json",
+        "https://ds.formance.com/r/markdown.json",
+        "https://ds.formance.com/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui-fragments/schema-tree.tsx",
+          "type": "registry:component",
+          "target": "components/ui-fragments/schema-tree.tsx"
+        }
+      ]
+    },
+    {
       "name": "markdown",
       "type": "registry:component",
       "title": "Markdown",

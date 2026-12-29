@@ -48,6 +48,7 @@ import {
 import {
   Tabs,
   TabsContent,
+  TabsCount,
   TabsList,
   TabsTrigger,
 } from '@/registry/default/ui/tabs';
@@ -300,11 +301,7 @@ function FullSchemaView({
                 className={isSingleTab ? 'after:hidden' : undefined}
               >
                 {t}
-                {counts[t] != null && (
-                  <span className="rounded-full bg-foreground/10 px-1.5 text-[10px] font-normal tabular-nums">
-                    {counts[t]}
-                  </span>
-                )}
+                {counts[t] != null && <TabsCount>{counts[t]}</TabsCount>}
               </TabsTrigger>
             ))}
           </TabsList>

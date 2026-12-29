@@ -1,0 +1,613 @@
+type TJson = Record<string, unknown>;
+
+/**
+ * A schema of a spec, ready to show. A schema with `ref` is a pointer to
+ * `schemas[ref]`: its other fields win over the fields of the target.
+ */
+export type TApiSchema = {
+  ref?: string;
+  /** The display name of a schema that the spec names. */
+  name?: string;
+  type?: string;
+  format?: string;
+  description?: string;
+  deprecated?: boolean;
+  nullable?: boolean;
+  readOnly?: boolean;
+  writeOnly?: boolean;
+  enum?: unknown[];
+  default?: unknown;
+  example?: unknown;
+  pattern?: string;
+  minimum?: number;
+  maximum?: number;
+  minLength?: number;
+  maxLength?: number;
+  minItems?: number;
+  maxItems?: number;
+  properties?: TApiField[];
+  items?: TApiSchema;
+  /** The schema of the values of a map, whose keys are free. */
+  additionalProperties?: TApiSchema;
+  /** The schemas of a `oneOf` or an `anyOf`. */
+  variants?: TApiSchema[];
+};
+
+export type TApiDirection = 'request' | 'response';
+
+export type TApiSchemas = Record<string, TApiSchema>;
+
+export type TApiField = {
+  name: string;
+  required?: boolean;
+  schema: TApiSchema;
+};
+
+export type TApiParameterLocation = 'path' | 'query' | 'header' | 'cookie';
+
+export type TApiParameter = TApiField & { in: TApiParameterLocation };
+
+export type TApiExample = { name: string; value: unknown };
+
+export type TApiContent = {
+  mediaType: string;
+  schema?: TApiSchema;
+  examples: TApiExample[];
+};
+
+export type TApiRequestBody = {
+  description?: string;
+  required?: boolean;
+  contents: TApiContent[];
+};
+
+export type TApiResponse = {
+  /** A status code, a range such as `4XX`, or `default`. */
+  status: string;
+  description?: string;
+  headers: TApiField[];
+  contents: TApiContent[];
+};
+
+export type TApiOperationSummary = {
+  id: string;
+  method: string;
+  path: string;
+  summary?: string;
+  tags: string[];
+  deprecated?: boolean;
+};
+
+export type TApiOperation = TApiOperationSummary & {
+  description?: string;
+  /** The OAuth scopes that the operation needs. */
+  scopes: string[];
+  parameters: TApiParameter[];
+  requestBody?: TApiRequestBody;
+  responses: TApiResponse[];
+};
+
+const METHODS = [
+  'get',
+  'put',
+  'post',
+  'delete',
+  'options',
+  'head',
+  'patch',
+  'trace',
+];
+
+const COPIED_KEYS = [
+  'format',
+  'description',
+  'deprecated',
+  'nullable',
+  'readOnly',
+  'writeOnly',
+  'enum',
+  'default',
+  'example',
+  'pattern',
+  'minimum',
+  'maximum',
+  'minLength',
+  'maxLength',
+  'minItems',
+  'maxItems',
+] as const;
+
+const SCHEMA_REF_PREFIX = '#/components/schemas/';
+
+function isObject(value: unknown): value is TJson {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function toObject(value: unknown): TJson {
+  return isObject(value) ? value : {};
+}
+
+function toObjects(value: unknown): TJson[] {
+  return Array.isArray(value) ? value.filter(isObject) : [];
+}
+
+function toStrings(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.filter((item) => typeof item === 'string')
+    : [];
+}
+
+function toText(value: unknown): string | undefined {
+  return typeof value === 'string' && value.trim() ? value.trim() : undefined;
+}
+
+function decodePointer(segment: string): string {
+  return segment.replace(/~1/g, '/').replace(/~0/g, '~');
+}
+
+/** Follows the `$ref` of a node. The fields next to the `$ref` win. */
+function dereference(document: TJson, node: TJson, seen: string[] = []): TJson {
+  const { $ref: ref, ...siblings } = node;
+
+  if (typeof ref !== 'string' || !ref.startsWith('#/') || seen.includes(ref)) {
+    return node;
+  }
+
+  const target = ref
+    .slice(2)
+    .split('/')
+    .map(decodePointer)
+    .reduce<unknown>((value, key) => toObject(value)[key], document);
+
+  return {
+    ...dereference(document, toObject(target), [...seen, ref]),
+    ...siblings,
+  };
+}
+
+function getSchemaKey(node: TJson): string | undefined {
+  return typeof node.$ref === 'string' &&
+    node.$ref.startsWith(SCHEMA_REF_PREFIX)
+    ? decodePointer(node.$ref.slice(SCHEMA_REF_PREFIX.length))
+    : undefined;
+}
+
+/** Merges the parts of an `allOf`, at any depth, into one schema. */
+function mergeAllOf(document: TJson, node: TJson, seen: string[] = []): TJson {
+  const ref = typeof node.$ref === 'string' ? node.$ref : undefined;
+
+  if (ref && seen.includes(ref)) {
+    return {};
+  }
+
+  const nextSeen = ref ? [...seen, ref] : seen;
+  const { allOf, ...own } = dereference(document, node);
+
+  return [
+    ...toObjects(allOf).map((part) => mergeAllOf(document, part, nextSeen)),
+    own,
+  ].reduce<TJson>(
+    (merged, part) => ({
+      ...merged,
+      ...part,
+      ...(merged.properties || part.properties
+        ? {
+            properties: {
+              ...toObject(merged.properties),
+              ...toObject(part.properties),
+            },
+          }
+        : {}),
+      ...(merged.required || part.required
+        ? {
+            required: [
+              ...toStrings(merged.required),
+              ...toStrings(part.required),
+            ],
+          }
+        : {}),
+    }),
+    {}
+  );
+}
+
+function copyFacts(node: TJson): TApiSchema {
+  const facts: TJson = {};
+
+  for (const key of COPIED_KEYS) {
+    if (node[key] !== undefined) {
+      facts[key] = node[key];
+    }
+  }
+
+  if (facts.example === undefined && Array.isArray(node.examples)) {
+    facts.example = node.examples[0];
+  }
+
+  return facts as TApiSchema;
+}
+
+function readType(node: TJson): Pick<TApiSchema, 'type' | 'nullable'> {
+  if (Array.isArray(node.type)) {
+    const types = toStrings(node.type).filter((type) => type !== 'null');
+
+    return {
+      type: types.join(' | '),
+      ...(node.type.includes('null') && { nullable: true }),
+    };
+  }
+
+  if (typeof node.type === 'string') {
+    return { type: node.type };
+  }
+
+  if (node.properties || node.additionalProperties) {
+    return { type: 'object' };
+  }
+
+  return node.items ? { type: 'array' } : {};
+}
+
+function createReader(document: TJson) {
+  const schemas: TApiSchemas = {};
+  const components = toObject(toObject(document.components).schemas);
+
+  function readReference(key: string, siblings: TJson): TApiSchema {
+    const target = toObject(components[key]);
+
+    if (!(key in schemas)) {
+      // The entry exists before its fields are read, so a cycle ends here.
+      schemas[key] = {};
+      schemas[key] = readInline(target);
+    }
+
+    return {
+      ref: key,
+      name: toText(target['x-speakeasy-name-override']) ?? key,
+      ...copyFacts(siblings),
+    };
+  }
+
+  function readSchema(node: TJson): TApiSchema {
+    const key = getSchemaKey(node);
+
+    if (key !== undefined) {
+      return readReference(key, node);
+    }
+
+    const parts = toObjects(node.allOf);
+    const onlyKey = parts.length === 1 && getSchemaKey(parts[0]!);
+
+    // The usual way to add a description to a `$ref` in OpenAPI 3.0.
+    if (onlyKey && !node.properties) {
+      return readReference(onlyKey, node);
+    }
+
+    return readInline(node);
+  }
+
+  function readFields(node: TJson): TApiField[] {
+    const required = toStrings(node.required);
+
+    return Object.entries(toObject(node.properties)).map(([name, value]) => ({
+      name,
+      ...(required.includes(name) && { required: true }),
+      schema: readSchema(toObject(value)),
+    }));
+  }
+
+  function readInline(raw: TJson): TApiSchema {
+    const node = mergeAllOf(document, raw);
+    const properties = readFields(node);
+    const variants = toObjects(node.oneOf ?? node.anyOf);
+    const values = node.additionalProperties;
+
+    return {
+      ...copyFacts(node),
+      ...readType(node),
+      ...(properties.length > 0 && { properties }),
+      ...(isObject(node.items) && { items: readSchema(node.items) }),
+      ...(isObject(values) && { additionalProperties: readSchema(values) }),
+      ...(values === true && { additionalProperties: {} }),
+      ...(variants.length > 0 && { variants: variants.map(readSchema) }),
+    };
+  }
+
+  function readContents(value: unknown): TApiContent[] {
+    return Object.entries(toObject(value)).map(([mediaType, raw]) => {
+      const content = toObject(raw);
+      const examples = Object.entries(toObject(content.examples)).map(
+        ([name, example]) => ({
+          name: toText(toObject(example).summary) ?? name,
+          value: dereference(document, toObject(example)).value,
+        })
+      );
+
+      return {
+        mediaType,
+        ...(isObject(content.schema) && { schema: readSchema(content.schema) }),
+        examples:
+          content.example === undefined
+            ? examples
+            : [{ name: 'Example', value: content.example }, ...examples],
+      };
+    });
+  }
+
+  /** Reads a parameter or a header: its own facts win over its schema. */
+  function readField(name: string, node: TJson): TApiField {
+    return {
+      name,
+      ...(node.required === true && { required: true }),
+      schema: {
+        ...readSchema(toObject(node.schema)),
+        ...copyFacts({
+          description: node.description,
+          deprecated: node.deprecated,
+          example: node.example,
+        }),
+      },
+    };
+  }
+
+  function readParameters(pathItem: TJson, operation: TJson): TApiParameter[] {
+    const parameters = new Map<string, TApiParameter>();
+
+    for (const raw of [
+      ...toObjects(pathItem.parameters),
+      ...toObjects(operation.parameters),
+    ]) {
+      const node = dereference(document, raw);
+      const location = node.in as TApiParameterLocation;
+      const name = String(node.name);
+
+      parameters.set(`${location}:${name}`, {
+        ...readField(name, node),
+        in: location,
+      });
+    }
+
+    return [...parameters.values()];
+  }
+
+  function readRequestBody(value: unknown): TApiRequestBody | undefined {
+    if (!isObject(value)) {
+      return undefined;
+    }
+
+    const body = dereference(document, value);
+
+    return {
+      description: toText(body.description),
+      required: body.required === true,
+      contents: readContents(body.content),
+    };
+  }
+
+  function readResponses(value: unknown): TApiResponse[] {
+    return Object.entries(toObject(value)).map(([status, raw]) => {
+      const response = dereference(document, toObject(raw));
+
+      return {
+        status,
+        description: toText(response.description),
+        headers: Object.entries(toObject(response.headers)).map(
+          ([name, header]) =>
+            readField(name, dereference(document, toObject(header)))
+        ),
+        contents: readContents(response.content),
+      };
+    });
+  }
+
+  return { schemas, readParameters, readRequestBody, readResponses };
+}
+
+function* iterateOperations(document: TJson) {
+  for (const [path, rawPathItem] of Object.entries(toObject(document.paths))) {
+    const pathItem = dereference(document, toObject(rawPathItem));
+
+    for (const method of METHODS) {
+      const operation = pathItem[method];
+
+      if (isObject(operation) && typeof operation.operationId === 'string') {
+        const summary: TApiOperationSummary = {
+          id: operation.operationId,
+          method: method.toUpperCase(),
+          path,
+          summary: toText(operation.summary),
+          tags: toStrings(operation.tags),
+          ...(operation.deprecated === true && { deprecated: true }),
+        };
+
+        yield { summary, operation, pathItem };
+      }
+    }
+  }
+}
+
+/** Lists the operations of an OpenAPI document that have an `operationId`. */
+export function listOperations(document: object): TApiOperationSummary[] {
+  return Array.from(
+    iterateOperations(document as TJson),
+    ({ summary }) => summary
+  );
+}
+
+/**
+ * Reads one operation, with only the schemas that it can reach, so the result
+ * is small enough to send to a client component.
+ */
+export function readOperation(
+  document: object,
+  operationId: string
+): { operation: TApiOperation; schemas: TApiSchemas } | null {
+  const root = document as TJson;
+
+  for (const { summary, operation, pathItem } of iterateOperations(root)) {
+    if (summary.id !== operationId) {
+      continue;
+    }
+
+    const reader = createReader(root);
+    const security = toObjects(operation.security ?? root.security);
+
+    return {
+      operation: {
+        ...summary,
+        description: toText(operation.description),
+        scopes: [
+          ...new Set(
+            security.flatMap((scheme) =>
+              Object.values(scheme).flatMap(toStrings)
+            )
+          ),
+        ],
+        parameters: reader.readParameters(pathItem, operation),
+        requestBody: reader.readRequestBody(operation.requestBody),
+        responses: reader.readResponses(operation.responses),
+      },
+      schemas: reader.schemas,
+    };
+  }
+
+  return null;
+}
+
+const PARAMETER_GROUPS: { location: TApiParameterLocation; title: string }[] = [
+  { location: 'path', title: 'Path parameters' },
+  { location: 'query', title: 'Query parameters' },
+  { location: 'header', title: 'Header parameters' },
+  { location: 'cookie', title: 'Cookie parameters' },
+];
+
+/** Groups parameters by location, without the empty groups. */
+export function groupParameters(parameters: TApiParameter[]) {
+  return PARAMETER_GROUPS.map(({ location, title }) => ({
+    location,
+    title,
+    parameters: parameters.filter((parameter) => parameter.in === location),
+  })).filter((group) => group.parameters.length > 0);
+}
+
+/** Gives the schema that a `ref` points to. The fields of the pointer win. */
+export function resolveSchema(
+  schema: TApiSchema,
+  schemas: TApiSchemas
+): TApiSchema {
+  return schema.ref === undefined
+    ? schema
+    : { ...schemas[schema.ref], ...schema };
+}
+
+/** Gives a short name for the type: `V2Posting[]`, `string (date-time)`. */
+export function getSchemaLabel(
+  schema: TApiSchema,
+  schemas: TApiSchemas
+): string {
+  if (schema.name) {
+    return schema.name;
+  }
+
+  const { type, format, items, variants, additionalProperties, properties } =
+    resolveSchema(schema, schemas);
+
+  if (items) {
+    return `${getSchemaLabel(items, schemas)}[]`;
+  }
+
+  if (variants) {
+    return 'one of';
+  }
+
+  if (additionalProperties && !properties) {
+    return `map of ${getSchemaLabel(additionalProperties, schemas)}`;
+  }
+
+  return format ? `${type} (${format})` : (type ?? 'any');
+}
+
+function buildScalarExample({ type, format, minimum }: TApiSchema): unknown {
+  switch (type) {
+    case 'integer':
+    case 'number':
+      return minimum ?? 0;
+    case 'boolean':
+      return false;
+    case 'object':
+      return {};
+    case 'array':
+      return [];
+    case 'string':
+      return format === 'date-time' ? '2026-01-01T00:00:00Z' : 'string';
+    default:
+      return null;
+  }
+}
+
+/**
+ * Builds a value that follows a schema, from its examples and its defaults.
+ * It leaves out the deprecated properties, the read-only properties of a
+ * request and the write-only properties of a response.
+ */
+export function buildExample(
+  schema: TApiSchema,
+  schemas: TApiSchemas,
+  direction: TApiDirection = 'request',
+  parents: string[] = []
+): unknown {
+  const resolved = resolveSchema(schema, schemas);
+  const { ref } = schema;
+  const isCycle = ref !== undefined && parents.includes(ref);
+  const nextParents = ref === undefined ? parents : [...parents, ref];
+
+  if (resolved.example !== undefined) {
+    return resolved.example;
+  }
+
+  if (resolved.default !== undefined) {
+    return resolved.default;
+  }
+
+  if (resolved.enum) {
+    return resolved.enum[0];
+  }
+
+  if (isCycle) {
+    return buildScalarExample(resolved);
+  }
+
+  if (resolved.properties) {
+    return Object.fromEntries(
+      resolved.properties
+        .map((field) => ({
+          ...field,
+          resolved: resolveSchema(field.schema, schemas),
+        }))
+        .filter(
+          ({ resolved: { deprecated, readOnly, writeOnly } }) =>
+            !deprecated && !(direction === 'request' ? readOnly : writeOnly)
+        )
+        .map((field) => [
+          field.name,
+          buildExample(field.schema, schemas, direction, nextParents),
+        ])
+    );
+  }
+
+  if (resolved.variants) {
+    return buildExample(resolved.variants[0]!, schemas, direction, nextParents);
+  }
+
+  if (resolved.items) {
+    const isItemCycle =
+      resolved.items.ref !== undefined &&
+      nextParents.includes(resolved.items.ref);
+
+    return isItemCycle
+      ? []
+      : [buildExample(resolved.items, schemas, direction, nextParents)];
+  }
+
+  return buildScalarExample(resolved);
+}

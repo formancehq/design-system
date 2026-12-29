@@ -1,0 +1,78 @@
+<ComponentPreview name="response-list" peekCode />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @formance/response-list
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the components that it uses:</Step>
+
+```bash
+npx shadcn@latest add @formance/openapi @formance/schema-tree @formance/accordion @formance/badge @formance/code-snippet @formance/section-label @formance/tabs
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="response-list" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { ResponseList } from '@/components/ui-fragments/response-list';
+```
+
+```tsx
+<ResponseList responses={operation.responses} schemas={schemas} />
+```
+
+Success responses come first, and the first response is open. The Example tab shows the documented examples. When there are none, it shows an example built from the schema.
+
+## Examples
+
+<Section
+  title="No Content"
+  level={3}
+  description="A 204 response has no body. The row says so, and you can still open it to see its headers."
+>
+  <ComponentPreview name="response-list-no-content" />
+</Section>
+
+<Section
+  title="Union"
+  level={3}
+  description="The body of a bulk response is an array of variants."
+>
+  <ComponentPreview name="response-list-union" />
+</Section>
+
+<Section
+  title="All Statuses"
+  level={3}
+  description="The status is an Endpoint: amber for a 4xx code, red for a 5xx code, and neutral for the others. A response can have several media types and several examples."
+>
+  <ComponentPreview name="response-list-statuses" />
+</Section>
