@@ -4,7 +4,22 @@ export type TEndpointProps = {
   method?: string;
   statusCode?: number | string;
   path?: string;
+  colorMethod?: boolean;
   className?: string;
+};
+
+const NEUTRAL_METHOD_COLOR =
+  'bg-muted text-muted-foreground dark:bg-background';
+const WARNING_METHOD_COLOR =
+  'border-warning-foreground/30 bg-warning text-warning-foreground dark:border-border dark:bg-background';
+
+const METHOD_COLORS: Record<string, string> = {
+  GET: 'border-info-foreground/30 bg-info text-info-foreground dark:border-border dark:bg-background',
+  POST: 'border-success-foreground/30 bg-success text-success-foreground dark:border-border dark:bg-background',
+  PUT: WARNING_METHOD_COLOR,
+  PATCH: WARNING_METHOD_COLOR,
+  DELETE:
+    'border-destructive-foreground/30 bg-destructive text-destructive-foreground dark:border-border dark:bg-background',
 };
 
 function getStatusColor(
@@ -70,7 +85,13 @@ function getStatusColor(
   }
 }
 
-function Endpoint({ method, statusCode, path, className }: TEndpointProps) {
+function Endpoint({
+  method,
+  statusCode,
+  path,
+  colorMethod = false,
+  className,
+}: TEndpointProps) {
   const colors = getStatusColor(statusCode, method);
   const hasStatus = statusCode !== undefined;
   const hasPath = path !== undefined && path !== '';
@@ -91,7 +112,9 @@ function Endpoint({ method, statusCode, path, className }: TEndpointProps) {
         <span
           className={cn(
             'inline-flex items-center select-text leading-none py-1 px-2 rounded-l-xs bg-background text-foreground border uppercase tracking-wide',
-            methodIsLast ? 'rounded-r-xs' : 'border-r-0'
+            methodIsLast ? 'rounded-r-xs' : 'border-r-0',
+            colorMethod &&
+              (METHOD_COLORS[method.toUpperCase()] ?? NEUTRAL_METHOD_COLOR)
           )}
         >
           {method}

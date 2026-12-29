@@ -2380,6 +2380,13 @@ const registryDemos: Record<string, TRegistryDemo> = {
         ),
         sourceFile: 'registry/default/examples/endpoint-states.tsx',
       },
+      {
+        title: 'Method Colors',
+        component: lazy(
+          () => import('@/registry/default/examples/endpoint-method-colors')
+        ),
+        sourceFile: 'registry/default/examples/endpoint-method-colors.tsx',
+      },
     ],
   },
   'button-group': {
