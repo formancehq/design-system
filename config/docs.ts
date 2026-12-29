@@ -3,6 +3,13 @@ type TSidebarItem = {
   href: string;
   label?: string;
   priority?: boolean;
+  category?: 'API Reference' | 'Documentation';
+};
+
+type TSidebarGroup = {
+  /** Empty for the items that have no category. */
+  category: NonNullable<TSidebarItem['category']> | '';
+  items: TSidebarItem[];
 };
 
 type TSidebarSection = {
@@ -1472,18 +1479,33 @@ export const docsConfig: TDocsConfig = {
         {
           title: 'API Parameter List',
           href: '/docs/fragments/api-parameter-list',
+          category: 'API Reference',
         },
-        { title: 'API Request Form', href: '/docs/fragments/api-request-form' },
+        {
+          title: 'API Request Form',
+          href: '/docs/fragments/api-request-form',
+          category: 'API Reference',
+        },
         {
           title: 'API Response List',
           href: '/docs/fragments/api-response-list',
+          category: 'API Reference',
         },
         {
           title: 'API Response Viewer',
           href: '/docs/fragments/api-response-viewer',
+          category: 'API Reference',
         },
-        { title: 'API Schema Tree', href: '/docs/fragments/api-schema-tree' },
-        { title: 'API Snippet', href: '/docs/fragments/api-snippet' },
+        {
+          title: 'API Schema Tree',
+          href: '/docs/fragments/api-schema-tree',
+          category: 'API Reference',
+        },
+        {
+          title: 'API Snippet',
+          href: '/docs/fragments/api-snippet',
+          category: 'API Reference',
+        },
         { title: 'App Card', href: '/docs/fragments/app-card' },
         {
           title: 'Ledger Schema',
@@ -1496,23 +1518,76 @@ export const docsConfig: TDocsConfig = {
         { title: 'Copy Button', href: '/docs/fragments/copy-button' },
         { title: 'Copy Page', href: '/docs/fragments/copy-page' },
         { title: 'Data Table', href: '/docs/fragments/data-table' },
-        { title: 'Doc Accordion', href: '/docs/fragments/doc-accordion' },
-        { title: 'Doc Banner', href: '/docs/fragments/doc-banner' },
-        { title: 'Doc Callout', href: '/docs/fragments/doc-callout' },
-        { title: 'Doc Card', href: '/docs/fragments/doc-card' },
-        { title: 'Doc Code Group', href: '/docs/fragments/doc-code-group' },
-        { title: 'Doc Config', href: '/docs/fragments/doc-config' },
-        { title: 'Doc Files', href: '/docs/fragments/doc-files' },
-        { title: 'Doc Inline TOC', href: '/docs/fragments/doc-inline-toc' },
-        { title: 'Doc Page Nav', href: '/docs/fragments/doc-page-nav' },
+        {
+          title: 'Doc Accordion',
+          href: '/docs/fragments/doc-accordion',
+          category: 'Documentation',
+        },
+        {
+          title: 'Doc Banner',
+          href: '/docs/fragments/doc-banner',
+          category: 'Documentation',
+        },
+        {
+          title: 'Doc Callout',
+          href: '/docs/fragments/doc-callout',
+          category: 'Documentation',
+        },
+        {
+          title: 'Doc Card',
+          href: '/docs/fragments/doc-card',
+          category: 'Documentation',
+        },
+        {
+          title: 'Doc Code Group',
+          href: '/docs/fragments/doc-code-group',
+          category: 'Documentation',
+        },
+        {
+          title: 'Doc Config',
+          href: '/docs/fragments/doc-config',
+          category: 'Documentation',
+        },
+        {
+          title: 'Doc Files',
+          href: '/docs/fragments/doc-files',
+          category: 'Documentation',
+        },
+        {
+          title: 'Doc Inline TOC',
+          href: '/docs/fragments/doc-inline-toc',
+          category: 'Documentation',
+        },
+        {
+          title: 'Doc Page Nav',
+          href: '/docs/fragments/doc-page-nav',
+          category: 'Documentation',
+        },
         {
           title: 'Doc Prerequisites',
           href: '/docs/fragments/doc-prerequisites',
+          category: 'Documentation',
         },
-        { title: 'Doc Screenshot', href: '/docs/fragments/doc-screenshot' },
-        { title: 'Doc Steps', href: '/docs/fragments/doc-steps' },
-        { title: 'Doc Tabs', href: '/docs/fragments/doc-tabs' },
-        { title: 'Doc Type Table', href: '/docs/fragments/doc-type-table' },
+        {
+          title: 'Doc Screenshot',
+          href: '/docs/fragments/doc-screenshot',
+          category: 'Documentation',
+        },
+        {
+          title: 'Doc Steps',
+          href: '/docs/fragments/doc-steps',
+          category: 'Documentation',
+        },
+        {
+          title: 'Doc Tabs',
+          href: '/docs/fragments/doc-tabs',
+          category: 'Documentation',
+        },
+        {
+          title: 'Doc Type Table',
+          href: '/docs/fragments/doc-type-table',
+          category: 'Documentation',
+        },
         { title: 'Filter Builder', href: '/docs/fragments/filter-builder' },
         { title: 'Markdown', href: '/docs/fragments/markdown' },
         { title: 'Mode Toggle', href: '/docs/fragments/mode-toggle' },
@@ -1598,29 +1673,37 @@ type TFlatNavItem = {
   section: string;
 };
 
+/** A section's items in display order: without a category first, then by category. */
+export function groupSidebarItems(section: TSidebarSection): TSidebarGroup[] {
+  const items =
+    section.sortOrder === 'alphabetical'
+      ? [...section.items].sort((a, b) =>
+          a.priority && !b.priority
+            ? -1
+            : !a.priority && b.priority
+              ? 1
+              : a.title.localeCompare(b.title)
+        )
+      : section.items;
+  // '' and not undefined, which `sort` always puts last.
+  const categories = [
+    ...new Set(items.map((item) => item.category ?? '')),
+  ].sort();
+
+  return categories.map((category) => ({
+    category,
+    items: items.filter((item) => (item.category ?? '') === category),
+  }));
+}
+
 export function flattenNav(): TFlatNavItem[] {
-  const items: TFlatNavItem[] = [];
-
-  for (const section of docsConfig.sidebarNav) {
-    const sectionItems =
-      section.sortOrder === 'alphabetical'
-        ? [...section.items].sort((a, b) =>
-            a.priority && !b.priority
-              ? -1
-              : !a.priority && b.priority
-                ? 1
-                : a.title.localeCompare(b.title)
-          )
-        : section.items;
-
-    for (const item of sectionItems) {
-      items.push({
+  return docsConfig.sidebarNav.flatMap((section) =>
+    groupSidebarItems(section).flatMap(({ items }) =>
+      items.map((item) => ({
         title: item.title,
         href: item.href,
         section: section.title,
-      });
-    }
-  }
-
-  return items;
+      }))
+    )
+  );
 }

@@ -4,12 +4,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Fragment } from 'react';
 
-import { docsConfig } from '@/config/docs';
+import { docsConfig, groupSidebarItems } from '@/config/docs';
 import {
   Sidebar,
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
+  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuBadge,
   SidebarMenuButton,
@@ -48,25 +49,17 @@ export function SideNavigation() {
     <SidebarProvider className="min-h-0 h-full">
       <Sidebar collapsible="none" className="w-full">
         <SidebarContent>
-          {docsConfig.sidebarNav.map((section, i) => {
-            const items =
-              section.sortOrder === 'alphabetical'
-                ? [...section.items].sort((a, b) =>
-                    a.priority && !b.priority
-                      ? -1
-                      : !a.priority && b.priority
-                        ? 1
-                        : a.title.localeCompare(b.title)
-                  )
-                : section.items;
-
-            return (
-              <Fragment key={section.title}>
-                {i > 0 && <SidebarSeparator />}
-                <SidebarSectionLabel variant="gold">
-                  {section.title}
-                </SidebarSectionLabel>
-                <SidebarGroup>
+          {docsConfig.sidebarNav.map((section, i) => (
+            <Fragment key={section.title}>
+              {i > 0 && <SidebarSeparator />}
+              <SidebarSectionLabel variant="gold">
+                {section.title}
+              </SidebarSectionLabel>
+              {groupSidebarItems(section).map(({ category, items }) => (
+                <SidebarGroup key={category}>
+                  {category && (
+                    <SidebarGroupLabel>{category}</SidebarGroupLabel>
+                  )}
                   <SidebarGroupContent>
                     <SidebarMenu>
                       {items.map((item) => (
@@ -80,9 +73,9 @@ export function SideNavigation() {
                     </SidebarMenu>
                   </SidebarGroupContent>
                 </SidebarGroup>
-              </Fragment>
-            );
-          })}
+              ))}
+            </Fragment>
+          ))}
         </SidebarContent>
       </Sidebar>
     </SidebarProvider>
