@@ -13,6 +13,7 @@ type TResolvedOperation = {
   headers: Record<string, string>;
   body?: unknown;
   bodyFile?: string;
+  contentType?: string; // the media type of the body, JSON by default
   rawArgs?: string;
   pathParams?: Record<string, string>; // SDK arguments
   sdk?: { module: string; method: string }; // SDK call, e.g. ledgerV2.listAccounts
@@ -24,14 +25,17 @@ generateSdk(request); // await sdk.ledger.v2.listAccounts({ … }), or '' withou
 ```
 
 - A GET sends each query parameter with `--data-urlencode` (curl) or `name==value` (HTTPie).
+- A GET with a body puts its query in the URL for curl, because `-G` would also move the body to the URL.
 - A JSON value (an object or array query value, or the body) is compact when `name=<json>` fits in 80 characters. Otherwise it is indented over several lines inside the single quotes.
 - A single quote in a value is escaped for a POSIX shell (`'\''`).
-- A body gives `-H "Content-Type: application/json"` and `-d '<json>'` (curl). In HTTPie, each top-level field of an object body is a request item: `'name=value'` for a string, `'name:=<json>'` for anything else; a body that is not an object falls back to `--raw '<json>'`. `bodyFile` gives `-d @file` or `< file`. `rawArgs` is appended as is.
+- A header value is escaped too, but the shell still reads a variable with an uppercase name, such as `$AUTH_TOKEN`.
+- A HEAD without a body uses `curl --head`, because `curl -X HEAD` waits for a body.
+- A body gives `-H "Content-Type: application/json"` and `-d '<json>'` (curl). `contentType` changes the media type in both commands. In HTTPie, each top-level field of an object body is a request item: `'name=value'` for a string, `'name:=<json>'` for anything else; a body that is not an object falls back to `--raw '<json>'`. `bodyFile` gives `-d @file` or `< file`. `rawArgs` is appended as is.
 - The SDK snippet uses the public `@formance/formance-sdk` shape: `sdk.<module>.<version>.<method>`.
 
 ## Operations index
 
-`resolveOperation(operation, { params, query, body, bodyFile, rawArgs, baseUrl, headers })` turns an entry of an operations index into a `TResolvedOperation`. The stack index ships as `lib/stack-operations.json` (registry item `stack-operations`, re-generated with `pnpm extract:operations`). A membership/cloud index ships as `lib/membership-operations.json` (`membership-operations`, `pnpm extract:membership-operations`); its entries declare no SDK.
+`resolveOperation(operation, { params, query, body, bodyFile, contentType, rawArgs, baseUrl, headers })` turns an entry of an operations index into a `TResolvedOperation`. It encodes the values of `params` for the path. The stack index ships as `lib/stack-operations.json` (registry item `stack-operations`, re-generated with `pnpm extract:operations`). A membership/cloud index ships as `lib/membership-operations.json` (`membership-operations`, `pnpm extract:membership-operations`); its entries declare no SDK.
 
 ```tsx
 const { operations } = stackOperationsData as TStackOperationsIndex;

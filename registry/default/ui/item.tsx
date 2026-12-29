@@ -6,16 +6,34 @@ import * as React from 'react';
 import { Separator } from '@/registry/default/ui/separator';
 import { cn } from '@/lib/utils';
 
+const itemGroupVariants = cva('group/item-group flex flex-col', {
+  variants: {
+    variant: {
+      default: '',
+      outline:
+        'overflow-hidden rounded-lg border bg-card text-card-foreground [&>*:not(:last-child)]:border-b [&>*:not(:last-child)]:border-b-border **:data-[slot=item]:rounded-none **:data-[slot=item]:focus-visible:ring-inset',
+    },
+  },
+  defaultVariants: {
+    variant: 'default',
+  },
+});
+
 // Stays a `div` with an explicit `role`: `Item` and `ItemSeparator` render
 // divs, and a `ul` may only contain `li`, so a real `ul` here is invalid HTML
 // and browsers drop the list semantics it was reached for. `Item` is also used
 // standalone (4 call sites), where an `li` would be just as wrong.
-function ItemGroup({ className, ...props }: React.ComponentProps<'div'>) {
+function ItemGroup({
+  className,
+  variant = 'default',
+  ...props
+}: React.ComponentProps<'div'> & VariantProps<typeof itemGroupVariants>) {
   return (
     <div
       role="list"
       data-slot="item-group"
-      className={cn('group/item-group flex flex-col', className)}
+      data-variant={variant}
+      className={cn(itemGroupVariants({ variant }), className)}
       {...props}
     />
   );

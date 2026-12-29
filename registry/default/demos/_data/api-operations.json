@@ -1,0 +1,2622 @@
+{
+  "v2ListTransactions": {
+    "operation": {
+      "id": "v2ListTransactions",
+      "method": "GET",
+      "path": "/api/ledger/v2/{ledger}/transactions",
+      "summary": "List transactions from a ledger",
+      "tags": ["ledger.v2"],
+      "description": "List transactions from a ledger, sorted by id in descending order.",
+      "scopes": ["ledger:read"],
+      "parameters": [
+        {
+          "name": "ledger",
+          "required": true,
+          "schema": {
+            "example": "ledger001",
+            "type": "string",
+            "description": "Name of the ledger."
+          },
+          "in": "path"
+        },
+        {
+          "name": "pageSize",
+          "schema": {
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 1000,
+            "type": "integer",
+            "description": "The maximum number of results to return per page.\n",
+            "example": 100
+          },
+          "in": "query"
+        },
+        {
+          "name": "cursor",
+          "schema": {
+            "example": "aHR0cHM6Ly9nLnBhZ2UvTmVrby1SYW1lbj9zaGFyZQ==",
+            "type": "string",
+            "description": "Parameter used in pagination requests. Maximum page size is set to 15.\nSet to the value of next for the next page of results.\nSet to the value of previous for the previous page of results.\nNo other parameters can be set when this parameter is set.\n"
+          },
+          "in": "query"
+        },
+        {
+          "name": "expand",
+          "schema": {
+            "type": "string",
+            "items": {
+              "type": "string"
+            }
+          },
+          "in": "query"
+        },
+        {
+          "name": "pit",
+          "schema": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "in": "query"
+        },
+        {
+          "name": "order",
+          "schema": {
+            "enum": ["effective"],
+            "type": "string",
+            "description": "Deprecated: Use sort param",
+            "deprecated": true
+          },
+          "in": "query"
+        },
+        {
+          "name": "reverse",
+          "schema": {
+            "type": "boolean"
+          },
+          "in": "query"
+        },
+        {
+          "name": "sort",
+          "schema": {
+            "example": "id:desc",
+            "type": "string",
+            "description": "Sort results using a field name and order (ascending or descending).\nFormat: `<field>:<order>`, where `<field>` is the field name and `<order>` is either `asc` or `desc`.\n"
+          },
+          "in": "query"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "contents": [
+          {
+            "mediaType": "application/json",
+            "schema": {
+              "type": "object",
+              "additionalProperties": {}
+            },
+            "examples": []
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "headers": [],
+          "contents": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "ref": "ledger_V2TransactionsCursorResponse",
+                "name": "V2TransactionsCursorResponse"
+              },
+              "examples": []
+            }
+          ]
+        },
+        {
+          "status": "default",
+          "description": "Error",
+          "headers": [],
+          "contents": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "ref": "ledger_V2ErrorResponse",
+                "name": "V2ErrorResponse"
+              },
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    "schemas": {
+      "ledger_V2TransactionsCursorResponse": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "resource",
+            "schema": {
+              "enum": ["transactions"],
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": [
+                {
+                  "name": "pageSize",
+                  "required": true,
+                  "schema": {
+                    "format": "int64",
+                    "example": 15,
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "type": "integer"
+                  }
+                },
+                {
+                  "name": "hasMore",
+                  "required": true,
+                  "schema": {
+                    "example": false,
+                    "type": "boolean"
+                  }
+                },
+                {
+                  "name": "previous",
+                  "schema": {
+                    "example": "YXVsdCBhbmQgYSBtYXhpbXVtIG1heF9yZXN1bHRzLol=",
+                    "type": "string"
+                  }
+                },
+                {
+                  "name": "next",
+                  "schema": {
+                    "example": "aW0gdmVuaWFtLCBxdWlzIG5vc3RydWQ=",
+                    "type": "string"
+                  }
+                },
+                {
+                  "name": "data",
+                  "required": true,
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "ref": "ledger_V2Transaction",
+                      "name": "V2Transaction"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "ledger_V2Transaction": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "insertedAt",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "timestamp",
+            "required": true,
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "postings",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "ref": "ledger_V2Posting",
+                "name": "V2Posting"
+              }
+            }
+          },
+          {
+            "name": "reference",
+            "schema": {
+              "example": "ref:001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "metadata",
+            "required": true,
+            "schema": {
+              "ref": "ledger_V2Metadata",
+              "name": "V2Metadata"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "bigint",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "reverted",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "revertedAt",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "preCommitVolumes",
+            "schema": {
+              "ref": "ledger_V2AggregatedVolumes",
+              "name": "V2AggregatedVolumes"
+            }
+          },
+          {
+            "name": "postCommitVolumes",
+            "schema": {
+              "ref": "ledger_V2AggregatedVolumes",
+              "name": "V2AggregatedVolumes"
+            }
+          },
+          {
+            "name": "preCommitEffectiveVolumes",
+            "schema": {
+              "ref": "ledger_V2AggregatedVolumes",
+              "name": "V2AggregatedVolumes"
+            }
+          },
+          {
+            "name": "postCommitEffectiveVolumes",
+            "schema": {
+              "ref": "ledger_V2AggregatedVolumes",
+              "name": "V2AggregatedVolumes"
+            }
+          },
+          {
+            "name": "template",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "ledger_V2Posting": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "amount",
+            "required": true,
+            "schema": {
+              "format": "bigint",
+              "example": 100,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "asset",
+            "required": true,
+            "schema": {
+              "example": "COIN",
+              "type": "string"
+            }
+          },
+          {
+            "name": "destination",
+            "required": true,
+            "schema": {
+              "example": "users:002",
+              "type": "string"
+            }
+          },
+          {
+            "name": "source",
+            "required": true,
+            "schema": {
+              "example": "users:001",
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "ledger_V2Metadata": {
+        "example": {
+          "admin": "true"
+        },
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "ledger_V2AggregatedVolumes": {
+        "example": {
+          "orders:1": {
+            "USD": {
+              "input": 100,
+              "output": 10,
+              "balance": 90
+            }
+          },
+          "orders:2": {
+            "USD": {
+              "input": 100,
+              "output": 10,
+              "balance": 90
+            }
+          }
+        },
+        "type": "object",
+        "additionalProperties": {
+          "ref": "ledger_V2Volumes",
+          "name": "V2Volumes"
+        }
+      },
+      "ledger_V2Volumes": {
+        "example": {
+          "USD": {
+            "input": 100,
+            "output": 10,
+            "balance": 90
+          },
+          "EUR": {
+            "input": 100,
+            "output": 10,
+            "balance": 90
+          }
+        },
+        "type": "object",
+        "additionalProperties": {
+          "ref": "ledger_V2Volume",
+          "name": "V2Volume"
+        }
+      },
+      "ledger_V2Volume": {
+        "example": {
+          "input": 100,
+          "output": 20,
+          "balance": 80
+        },
+        "type": "object",
+        "properties": [
+          {
+            "name": "input",
+            "required": true,
+            "schema": {
+              "format": "bigint",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "output",
+            "required": true,
+            "schema": {
+              "format": "bigint",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "balance",
+            "schema": {
+              "format": "bigint",
+              "type": "integer"
+            }
+          }
+        ]
+      },
+      "ledger_V2ErrorResponse": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "errorCode",
+            "required": true,
+            "schema": {
+              "ref": "ledger_V2ErrorsEnum",
+              "name": "V2ErrorsEnum"
+            }
+          },
+          {
+            "name": "errorMessage",
+            "required": true,
+            "schema": {
+              "example": "[VALIDATION] invalid 'cursor' query param",
+              "type": "string"
+            }
+          },
+          {
+            "name": "details",
+            "schema": {
+              "example": "https://play.numscript.org/?payload=eyJlcnJvciI6ImFjY291bnQgaGFkIGluc3VmZmljaWVudCBmdW5kcyJ9",
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "ledger_V2ErrorsEnum": {
+        "enum": [
+          "INTERNAL",
+          "INSUFFICIENT_FUND",
+          "VALIDATION",
+          "CONFLICT",
+          "COMPILATION_FAILED",
+          "METADATA_OVERRIDE",
+          "NOT_FOUND",
+          "REVERT_OCCURRING",
+          "ALREADY_REVERT",
+          "NO_POSTINGS",
+          "LEDGER_NOT_FOUND",
+          "IMPORT",
+          "TIMEOUT",
+          "BULK_SIZE_EXCEEDED",
+          "INTERPRETER_PARSE",
+          "INTERPRETER_RUNTIME",
+          "LEDGER_ALREADY_EXISTS",
+          "SCHEMA_ALREADY_EXISTS",
+          "SCHEMA_NOT_SPECIFIED",
+          "OUTDATED_SCHEMA"
+        ],
+        "example": "VALIDATION",
+        "type": "string"
+      }
+    }
+  },
+  "v2CreateTransaction": {
+    "operation": {
+      "id": "v2CreateTransaction",
+      "method": "POST",
+      "path": "/api/ledger/v2/{ledger}/transactions",
+      "summary": "Create a new transaction to a ledger",
+      "tags": ["ledger.v2"],
+      "scopes": ["ledger:write"],
+      "parameters": [
+        {
+          "name": "ledger",
+          "required": true,
+          "schema": {
+            "example": "ledger001",
+            "type": "string",
+            "description": "Name of the ledger."
+          },
+          "in": "path"
+        },
+        {
+          "name": "dryRun",
+          "schema": {
+            "example": true,
+            "type": "boolean",
+            "description": "Set the dryRun mode. dry run mode doesn't add the logs to the database or publish a message to the message broker."
+          },
+          "in": "query"
+        },
+        {
+          "name": "Idempotency-Key",
+          "schema": {
+            "type": "string",
+            "description": "Use an idempotency key"
+          },
+          "in": "header"
+        },
+        {
+          "name": "force",
+          "schema": {
+            "example": true,
+            "type": "boolean",
+            "description": "Disable balance checks when passing postings"
+          },
+          "in": "query"
+        },
+        {
+          "name": "schemaVersion",
+          "schema": {
+            "example": "v1.0.0",
+            "type": "string",
+            "description": "Schema version to use for validation"
+          },
+          "in": "query"
+        }
+      ],
+      "requestBody": {
+        "description": "The request body must contain at least one of the following objects:\n  - `postings`: suitable for simple transactions\n  - `script`: enabling more complex transactions with Numscript",
+        "required": true,
+        "contents": [
+          {
+            "mediaType": "application/json",
+            "schema": {
+              "ref": "ledger_V2PostTransaction",
+              "name": "V2PostTransaction"
+            },
+            "examples": []
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "headers": [
+            {
+              "name": "Idempotency-Hit",
+              "schema": {
+                "example": "true",
+                "type": "string",
+                "description": "Indicates that the request was processed using an idempotency key that was already used"
+              }
+            }
+          ],
+          "contents": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "ref": "ledger_V2CreateTransactionResponse",
+                "name": "V2CreateTransactionResponse"
+              },
+              "examples": []
+            }
+          ]
+        },
+        {
+          "status": "default",
+          "description": "Error",
+          "headers": [],
+          "contents": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "ref": "ledger_V2ErrorResponse",
+                "name": "V2ErrorResponse"
+              },
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    "schemas": {
+      "ledger_V2PostTransaction": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "timestamp",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "postings",
+            "schema": {
+              "type": "array",
+              "items": {
+                "ref": "ledger_V2Posting",
+                "name": "V2Posting"
+              }
+            }
+          },
+          {
+            "name": "script",
+            "schema": {
+              "type": "object",
+              "properties": [
+                {
+                  "name": "template",
+                  "schema": {
+                    "example": "CUSTOMER_DEPOSIT",
+                    "type": "string"
+                  }
+                },
+                {
+                  "name": "plain",
+                  "schema": {
+                    "example": "vars {\naccount $user\n}\nsend [COIN 10] (\n\tsource = @world\n\tdestination = $user\n)\n",
+                    "type": "string"
+                  }
+                },
+                {
+                  "name": "vars",
+                  "schema": {
+                    "example": {
+                      "user": "users:042"
+                    },
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "runtime",
+            "schema": {
+              "ref": "ledger_Runtime",
+              "name": "Runtime"
+            }
+          },
+          {
+            "name": "reference",
+            "schema": {
+              "example": "ref:001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "metadata",
+            "required": true,
+            "schema": {
+              "ref": "ledger_V2Metadata",
+              "name": "V2Metadata"
+            }
+          },
+          {
+            "name": "accountMetadata",
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "ref": "ledger_V2Metadata",
+                "name": "V2Metadata"
+              }
+            }
+          },
+          {
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      "ledger_V2Posting": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "amount",
+            "required": true,
+            "schema": {
+              "format": "bigint",
+              "example": 100,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "asset",
+            "required": true,
+            "schema": {
+              "example": "COIN",
+              "type": "string"
+            }
+          },
+          {
+            "name": "destination",
+            "required": true,
+            "schema": {
+              "example": "users:002",
+              "type": "string"
+            }
+          },
+          {
+            "name": "source",
+            "required": true,
+            "schema": {
+              "example": "users:001",
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "ledger_Runtime": {
+        "description": "The numscript runtime used to execute the script. Uses \"machine\" by default, unless the \"--experimental-numscript-interpreter\" feature flag is passed.",
+        "enum": ["experimental-interpreter", "machine"],
+        "type": "string"
+      },
+      "ledger_V2Metadata": {
+        "example": {
+          "admin": "true"
+        },
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "ledger_V2CreateTransactionResponse": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "data",
+            "required": true,
+            "schema": {
+              "ref": "ledger_V2Transaction",
+              "name": "V2Transaction"
+            }
+          }
+        ]
+      },
+      "ledger_V2Transaction": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "insertedAt",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "timestamp",
+            "required": true,
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "postings",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "ref": "ledger_V2Posting",
+                "name": "V2Posting"
+              }
+            }
+          },
+          {
+            "name": "reference",
+            "schema": {
+              "example": "ref:001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "metadata",
+            "required": true,
+            "schema": {
+              "ref": "ledger_V2Metadata",
+              "name": "V2Metadata"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "bigint",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "reverted",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "revertedAt",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "preCommitVolumes",
+            "schema": {
+              "ref": "ledger_V2AggregatedVolumes",
+              "name": "V2AggregatedVolumes"
+            }
+          },
+          {
+            "name": "postCommitVolumes",
+            "schema": {
+              "ref": "ledger_V2AggregatedVolumes",
+              "name": "V2AggregatedVolumes"
+            }
+          },
+          {
+            "name": "preCommitEffectiveVolumes",
+            "schema": {
+              "ref": "ledger_V2AggregatedVolumes",
+              "name": "V2AggregatedVolumes"
+            }
+          },
+          {
+            "name": "postCommitEffectiveVolumes",
+            "schema": {
+              "ref": "ledger_V2AggregatedVolumes",
+              "name": "V2AggregatedVolumes"
+            }
+          },
+          {
+            "name": "template",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "ledger_V2AggregatedVolumes": {
+        "example": {
+          "orders:1": {
+            "USD": {
+              "input": 100,
+              "output": 10,
+              "balance": 90
+            }
+          },
+          "orders:2": {
+            "USD": {
+              "input": 100,
+              "output": 10,
+              "balance": 90
+            }
+          }
+        },
+        "type": "object",
+        "additionalProperties": {
+          "ref": "ledger_V2Volumes",
+          "name": "V2Volumes"
+        }
+      },
+      "ledger_V2Volumes": {
+        "example": {
+          "USD": {
+            "input": 100,
+            "output": 10,
+            "balance": 90
+          },
+          "EUR": {
+            "input": 100,
+            "output": 10,
+            "balance": 90
+          }
+        },
+        "type": "object",
+        "additionalProperties": {
+          "ref": "ledger_V2Volume",
+          "name": "V2Volume"
+        }
+      },
+      "ledger_V2Volume": {
+        "example": {
+          "input": 100,
+          "output": 20,
+          "balance": 80
+        },
+        "type": "object",
+        "properties": [
+          {
+            "name": "input",
+            "required": true,
+            "schema": {
+              "format": "bigint",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "output",
+            "required": true,
+            "schema": {
+              "format": "bigint",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "balance",
+            "schema": {
+              "format": "bigint",
+              "type": "integer"
+            }
+          }
+        ]
+      },
+      "ledger_V2ErrorResponse": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "errorCode",
+            "required": true,
+            "schema": {
+              "ref": "ledger_V2ErrorsEnum",
+              "name": "V2ErrorsEnum"
+            }
+          },
+          {
+            "name": "errorMessage",
+            "required": true,
+            "schema": {
+              "example": "[VALIDATION] invalid 'cursor' query param",
+              "type": "string"
+            }
+          },
+          {
+            "name": "details",
+            "schema": {
+              "example": "https://play.numscript.org/?payload=eyJlcnJvciI6ImFjY291bnQgaGFkIGluc3VmZmljaWVudCBmdW5kcyJ9",
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "ledger_V2ErrorsEnum": {
+        "enum": [
+          "INTERNAL",
+          "INSUFFICIENT_FUND",
+          "VALIDATION",
+          "CONFLICT",
+          "COMPILATION_FAILED",
+          "METADATA_OVERRIDE",
+          "NOT_FOUND",
+          "REVERT_OCCURRING",
+          "ALREADY_REVERT",
+          "NO_POSTINGS",
+          "LEDGER_NOT_FOUND",
+          "IMPORT",
+          "TIMEOUT",
+          "BULK_SIZE_EXCEEDED",
+          "INTERPRETER_PARSE",
+          "INTERPRETER_RUNTIME",
+          "LEDGER_ALREADY_EXISTS",
+          "SCHEMA_ALREADY_EXISTS",
+          "SCHEMA_NOT_SPECIFIED",
+          "OUTDATED_SCHEMA"
+        ],
+        "example": "VALIDATION",
+        "type": "string"
+      }
+    }
+  },
+  "v2CreateBulk": {
+    "operation": {
+      "id": "v2CreateBulk",
+      "method": "POST",
+      "path": "/api/ledger/v2/{ledger}/_bulk",
+      "summary": "Bulk request",
+      "tags": ["ledger.v2"],
+      "scopes": ["ledger:write"],
+      "parameters": [
+        {
+          "name": "ledger",
+          "required": true,
+          "schema": {
+            "example": "ledger001",
+            "type": "string",
+            "description": "Name of the ledger."
+          },
+          "in": "path"
+        },
+        {
+          "name": "continueOnFailure",
+          "schema": {
+            "example": true,
+            "type": "boolean",
+            "description": "Continue on failure"
+          },
+          "in": "query"
+        },
+        {
+          "name": "atomic",
+          "schema": {
+            "example": true,
+            "type": "boolean",
+            "description": "Make bulk atomic"
+          },
+          "in": "query"
+        },
+        {
+          "name": "parallel",
+          "schema": {
+            "example": true,
+            "type": "boolean",
+            "description": "Process bulk elements in parallel"
+          },
+          "in": "query"
+        },
+        {
+          "name": "schemaVersion",
+          "schema": {
+            "example": "v1.0.0",
+            "type": "string",
+            "description": "Default schema version to use for validation (can be overridden per element)"
+          },
+          "in": "query"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "contents": [
+          {
+            "mediaType": "application/json",
+            "schema": {
+              "ref": "ledger_V2Bulk",
+              "name": "V2Bulk"
+            },
+            "examples": []
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "headers": [],
+          "contents": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "ref": "ledger_V2BulkResponse",
+                "name": "V2BulkResponse"
+              },
+              "examples": []
+            }
+          ]
+        },
+        {
+          "status": "400",
+          "description": "OK",
+          "headers": [],
+          "contents": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "ref": "ledger_V2BulkResponse",
+                "name": "V2BulkResponse"
+              },
+              "examples": []
+            }
+          ]
+        },
+        {
+          "status": "default",
+          "description": "Error",
+          "headers": [],
+          "contents": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "ref": "ledger_V2ErrorResponse",
+                "name": "V2ErrorResponse"
+              },
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    "schemas": {
+      "ledger_V2Bulk": {
+        "type": "array",
+        "items": {
+          "ref": "ledger_V2BulkElement",
+          "name": "V2BulkElement"
+        }
+      },
+      "ledger_V2BulkElement": {
+        "type": "object",
+        "variants": [
+          {
+            "ref": "ledger_V2BulkElementCreateTransaction",
+            "name": "V2BulkElementCreateTransaction"
+          },
+          {
+            "ref": "ledger_V2BulkElementAddMetadata",
+            "name": "V2BulkElementAddMetadata"
+          },
+          {
+            "ref": "ledger_V2BulkElementRevertTransaction",
+            "name": "V2BulkElementRevertTransaction"
+          },
+          {
+            "ref": "ledger_V2BulkElementDeleteMetadata",
+            "name": "V2BulkElementDeleteMetadata"
+          }
+        ]
+      },
+      "ledger_V2BulkElementCreateTransaction": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "action",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ik",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data",
+            "schema": {
+              "ref": "ledger_V2PostTransaction",
+              "name": "V2PostTransaction"
+            }
+          }
+        ]
+      },
+      "ledger_V2PostTransaction": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "timestamp",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "postings",
+            "schema": {
+              "type": "array",
+              "items": {
+                "ref": "ledger_V2Posting",
+                "name": "V2Posting"
+              }
+            }
+          },
+          {
+            "name": "script",
+            "schema": {
+              "type": "object",
+              "properties": [
+                {
+                  "name": "template",
+                  "schema": {
+                    "example": "CUSTOMER_DEPOSIT",
+                    "type": "string"
+                  }
+                },
+                {
+                  "name": "plain",
+                  "schema": {
+                    "example": "vars {\naccount $user\n}\nsend [COIN 10] (\n\tsource = @world\n\tdestination = $user\n)\n",
+                    "type": "string"
+                  }
+                },
+                {
+                  "name": "vars",
+                  "schema": {
+                    "example": {
+                      "user": "users:042"
+                    },
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "runtime",
+            "schema": {
+              "ref": "ledger_Runtime",
+              "name": "Runtime"
+            }
+          },
+          {
+            "name": "reference",
+            "schema": {
+              "example": "ref:001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "metadata",
+            "required": true,
+            "schema": {
+              "ref": "ledger_V2Metadata",
+              "name": "V2Metadata"
+            }
+          },
+          {
+            "name": "accountMetadata",
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "ref": "ledger_V2Metadata",
+                "name": "V2Metadata"
+              }
+            }
+          },
+          {
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      "ledger_V2Posting": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "amount",
+            "required": true,
+            "schema": {
+              "format": "bigint",
+              "example": 100,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "asset",
+            "required": true,
+            "schema": {
+              "example": "COIN",
+              "type": "string"
+            }
+          },
+          {
+            "name": "destination",
+            "required": true,
+            "schema": {
+              "example": "users:002",
+              "type": "string"
+            }
+          },
+          {
+            "name": "source",
+            "required": true,
+            "schema": {
+              "example": "users:001",
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "ledger_Runtime": {
+        "description": "The numscript runtime used to execute the script. Uses \"machine\" by default, unless the \"--experimental-numscript-interpreter\" feature flag is passed.",
+        "enum": ["experimental-interpreter", "machine"],
+        "type": "string"
+      },
+      "ledger_V2Metadata": {
+        "example": {
+          "admin": "true"
+        },
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "ledger_V2BulkElementAddMetadata": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "action",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ik",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data",
+            "schema": {
+              "type": "object",
+              "properties": [
+                {
+                  "name": "targetId",
+                  "required": true,
+                  "schema": {
+                    "ref": "ledger_V2TargetId",
+                    "name": "V2TargetId"
+                  }
+                },
+                {
+                  "name": "targetType",
+                  "required": true,
+                  "schema": {
+                    "ref": "ledger_V2TargetType",
+                    "name": "V2TargetType"
+                  }
+                },
+                {
+                  "name": "metadata",
+                  "required": true,
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "ledger_V2TargetId": {
+        "variants": [
+          {
+            "type": "string"
+          },
+          {
+            "format": "bigint",
+            "type": "integer"
+          }
+        ]
+      },
+      "ledger_V2TargetType": {
+        "enum": ["TRANSACTION", "ACCOUNT"],
+        "type": "string"
+      },
+      "ledger_V2BulkElementRevertTransaction": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "action",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ik",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data",
+            "schema": {
+              "type": "object",
+              "properties": [
+                {
+                  "name": "id",
+                  "required": true,
+                  "schema": {
+                    "format": "bigint",
+                    "type": "integer"
+                  }
+                },
+                {
+                  "name": "force",
+                  "schema": {
+                    "type": "boolean"
+                  }
+                },
+                {
+                  "name": "atEffectiveDate",
+                  "schema": {
+                    "type": "boolean"
+                  }
+                },
+                {
+                  "name": "metadata",
+                  "schema": {
+                    "ref": "ledger_V2Metadata",
+                    "name": "V2Metadata"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "ledger_V2BulkElementDeleteMetadata": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "action",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ik",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data",
+            "schema": {
+              "type": "object",
+              "properties": [
+                {
+                  "name": "targetId",
+                  "required": true,
+                  "schema": {
+                    "ref": "ledger_V2TargetId",
+                    "name": "V2TargetId"
+                  }
+                },
+                {
+                  "name": "targetType",
+                  "required": true,
+                  "schema": {
+                    "ref": "ledger_V2TargetType",
+                    "name": "V2TargetType"
+                  }
+                },
+                {
+                  "name": "key",
+                  "required": true,
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "ledger_V2BulkResponse": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "data",
+            "schema": {
+              "type": "array",
+              "items": {
+                "ref": "ledger_V2BulkElementResult",
+                "name": "V2BulkElementResult"
+              }
+            }
+          },
+          {
+            "name": "errorCode",
+            "schema": {
+              "ref": "ledger_V2ErrorsEnum",
+              "name": "V2ErrorsEnum"
+            }
+          },
+          {
+            "name": "errorMessage",
+            "schema": {
+              "example": "[VALIDATION] invalid 'cursor' query param",
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "ledger_V2BulkElementResult": {
+        "type": "object",
+        "variants": [
+          {
+            "ref": "ledger_V2BulkElementResultCreateTransaction",
+            "name": "V2BulkElementResultCreateTransaction"
+          },
+          {
+            "ref": "ledger_V2BulkElementResultAddMetadata",
+            "name": "V2BulkElementResultAddMetadata"
+          },
+          {
+            "ref": "ledger_V2BulkElementResultRevertTransaction",
+            "name": "V2BulkElementResultRevertTransaction"
+          },
+          {
+            "ref": "ledger_V2BulkElementResultDeleteMetadata",
+            "name": "V2BulkElementResultDeleteMetadata"
+          },
+          {
+            "ref": "ledger_V2BulkElementResultError",
+            "name": "V2BulkElementResultError"
+          }
+        ]
+      },
+      "ledger_V2BulkElementResultCreateTransaction": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "responseType",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "logID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "data",
+            "required": true,
+            "schema": {
+              "ref": "ledger_V2Transaction",
+              "name": "V2Transaction"
+            }
+          }
+        ]
+      },
+      "ledger_V2Transaction": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "insertedAt",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "updatedAt",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "timestamp",
+            "required": true,
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "postings",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "ref": "ledger_V2Posting",
+                "name": "V2Posting"
+              }
+            }
+          },
+          {
+            "name": "reference",
+            "schema": {
+              "example": "ref:001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "metadata",
+            "required": true,
+            "schema": {
+              "ref": "ledger_V2Metadata",
+              "name": "V2Metadata"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "bigint",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "reverted",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "revertedAt",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "preCommitVolumes",
+            "schema": {
+              "ref": "ledger_V2AggregatedVolumes",
+              "name": "V2AggregatedVolumes"
+            }
+          },
+          {
+            "name": "postCommitVolumes",
+            "schema": {
+              "ref": "ledger_V2AggregatedVolumes",
+              "name": "V2AggregatedVolumes"
+            }
+          },
+          {
+            "name": "preCommitEffectiveVolumes",
+            "schema": {
+              "ref": "ledger_V2AggregatedVolumes",
+              "name": "V2AggregatedVolumes"
+            }
+          },
+          {
+            "name": "postCommitEffectiveVolumes",
+            "schema": {
+              "ref": "ledger_V2AggregatedVolumes",
+              "name": "V2AggregatedVolumes"
+            }
+          },
+          {
+            "name": "template",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "ledger_V2AggregatedVolumes": {
+        "example": {
+          "orders:1": {
+            "USD": {
+              "input": 100,
+              "output": 10,
+              "balance": 90
+            }
+          },
+          "orders:2": {
+            "USD": {
+              "input": 100,
+              "output": 10,
+              "balance": 90
+            }
+          }
+        },
+        "type": "object",
+        "additionalProperties": {
+          "ref": "ledger_V2Volumes",
+          "name": "V2Volumes"
+        }
+      },
+      "ledger_V2Volumes": {
+        "example": {
+          "USD": {
+            "input": 100,
+            "output": 10,
+            "balance": 90
+          },
+          "EUR": {
+            "input": 100,
+            "output": 10,
+            "balance": 90
+          }
+        },
+        "type": "object",
+        "additionalProperties": {
+          "ref": "ledger_V2Volume",
+          "name": "V2Volume"
+        }
+      },
+      "ledger_V2Volume": {
+        "example": {
+          "input": 100,
+          "output": 20,
+          "balance": 80
+        },
+        "type": "object",
+        "properties": [
+          {
+            "name": "input",
+            "required": true,
+            "schema": {
+              "format": "bigint",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "output",
+            "required": true,
+            "schema": {
+              "format": "bigint",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "balance",
+            "schema": {
+              "format": "bigint",
+              "type": "integer"
+            }
+          }
+        ]
+      },
+      "ledger_V2BulkElementResultAddMetadata": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "responseType",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "logID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      },
+      "ledger_V2BulkElementResultRevertTransaction": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "responseType",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "logID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "data",
+            "required": true,
+            "schema": {
+              "ref": "ledger_V2Transaction",
+              "name": "V2Transaction"
+            }
+          }
+        ]
+      },
+      "ledger_V2BulkElementResultDeleteMetadata": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "responseType",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "logID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      },
+      "ledger_V2BulkElementResultError": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "responseType",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "logID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "errorCode",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "errorDescription",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "errorDetails",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "ledger_V2ErrorsEnum": {
+        "enum": [
+          "INTERNAL",
+          "INSUFFICIENT_FUND",
+          "VALIDATION",
+          "CONFLICT",
+          "COMPILATION_FAILED",
+          "METADATA_OVERRIDE",
+          "NOT_FOUND",
+          "REVERT_OCCURRING",
+          "ALREADY_REVERT",
+          "NO_POSTINGS",
+          "LEDGER_NOT_FOUND",
+          "IMPORT",
+          "TIMEOUT",
+          "BULK_SIZE_EXCEEDED",
+          "INTERPRETER_PARSE",
+          "INTERPRETER_RUNTIME",
+          "LEDGER_ALREADY_EXISTS",
+          "SCHEMA_ALREADY_EXISTS",
+          "SCHEMA_NOT_SPECIFIED",
+          "OUTDATED_SCHEMA"
+        ],
+        "example": "VALIDATION",
+        "type": "string"
+      },
+      "ledger_V2ErrorResponse": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "errorCode",
+            "required": true,
+            "schema": {
+              "ref": "ledger_V2ErrorsEnum",
+              "name": "V2ErrorsEnum"
+            }
+          },
+          {
+            "name": "errorMessage",
+            "required": true,
+            "schema": {
+              "example": "[VALIDATION] invalid 'cursor' query param",
+              "type": "string"
+            }
+          },
+          {
+            "name": "details",
+            "schema": {
+              "example": "https://play.numscript.org/?payload=eyJlcnJvciI6ImFjY291bnQgaGFkIGluc3VmZmljaWVudCBmdW5kcyJ9",
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "v2InsertSchema": {
+    "operation": {
+      "id": "v2InsertSchema",
+      "method": "POST",
+      "path": "/api/ledger/v2/{ledger}/schemas/{version}",
+      "summary": "Insert a schema for a ledger",
+      "tags": ["ledger.v2"],
+      "scopes": ["ledger:write"],
+      "parameters": [
+        {
+          "name": "ledger",
+          "required": true,
+          "schema": {
+            "example": "ledger001",
+            "type": "string",
+            "description": "Name of the ledger."
+          },
+          "in": "path"
+        },
+        {
+          "name": "version",
+          "required": true,
+          "schema": {
+            "example": "v1.0.0",
+            "type": "string",
+            "description": "Schema version."
+          },
+          "in": "path"
+        },
+        {
+          "name": "Idempotency-Key",
+          "schema": {
+            "type": "string",
+            "description": "Use an idempotency key"
+          },
+          "in": "header"
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "contents": [
+          {
+            "mediaType": "application/json",
+            "schema": {
+              "ref": "ledger_V2SchemaData",
+              "name": "V2SchemaData"
+            },
+            "examples": []
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "204",
+          "description": "Schema inserted successfully",
+          "headers": [
+            {
+              "name": "Idempotency-Hit",
+              "schema": {
+                "example": "true",
+                "type": "string",
+                "description": "Indicates that the request was processed using an idempotency key that was already used"
+              }
+            }
+          ],
+          "contents": []
+        },
+        {
+          "status": "default",
+          "description": "Error",
+          "headers": [],
+          "contents": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "ref": "ledger_V2ErrorResponse",
+                "name": "V2ErrorResponse"
+              },
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    "schemas": {
+      "ledger_V2SchemaData": {
+        "description": "Schema data structure for ledger schemas",
+        "type": "object",
+        "properties": [
+          {
+            "name": "chart",
+            "required": true,
+            "schema": {
+              "ref": "ledger_V2ChartOfAccounts",
+              "name": "V2ChartOfAccounts"
+            }
+          },
+          {
+            "name": "transactions",
+            "schema": {
+              "ref": "ledger_V2TransactionTemplates",
+              "name": "V2TransactionTemplates"
+            }
+          },
+          {
+            "name": "queries",
+            "schema": {
+              "ref": "ledger_V2QueryTemplates",
+              "name": "V2QueryTemplates"
+            }
+          }
+        ]
+      },
+      "ledger_V2ChartOfAccounts": {
+        "description": "Chart of account",
+        "example": {
+          "users": {
+            "$userID": {
+              ".pattern": "^[0-9]{16}$"
+            }
+          }
+        },
+        "type": "object",
+        "additionalProperties": {
+          "ref": "ledger_V2ChartSegment",
+          "name": "V2ChartSegment"
+        }
+      },
+      "ledger_V2ChartSegment": {
+        "description": "Segment within a chart of accounts",
+        "example": {
+          "users": {
+            "$userID": {
+              ".pattern": "^[0-9]{16}$"
+            }
+          }
+        },
+        "type": "object",
+        "properties": [
+          {
+            "name": ".self",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": ".pattern",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": ".rules",
+            "schema": {
+              "ref": "ledger_V2ChartAccountRules",
+              "name": "V2ChartAccountRules"
+            }
+          },
+          {
+            "name": ".metadata",
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "ref": "ledger_V2ChartAccountMetadata",
+                "name": "V2ChartAccountMetadata"
+              }
+            }
+          }
+        ],
+        "additionalProperties": {
+          "ref": "ledger_V2ChartSegment",
+          "name": "V2ChartSegment"
+        }
+      },
+      "ledger_V2ChartAccountRules": {
+        "type": "object"
+      },
+      "ledger_V2ChartAccountMetadata": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "default",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "ledger_V2TransactionTemplates": {
+        "description": "Transaction templates",
+        "type": "object",
+        "additionalProperties": {
+          "ref": "ledger_V2TransactionTemplate",
+          "name": "V2TransactionTemplate"
+        }
+      },
+      "ledger_V2TransactionTemplate": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "description",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "script",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "runtime",
+            "schema": {
+              "ref": "ledger_Runtime",
+              "name": "Runtime"
+            }
+          }
+        ]
+      },
+      "ledger_Runtime": {
+        "description": "The numscript runtime used to execute the script. Uses \"machine\" by default, unless the \"--experimental-numscript-interpreter\" feature flag is passed.",
+        "enum": ["experimental-interpreter", "machine"],
+        "type": "string"
+      },
+      "ledger_V2QueryTemplates": {
+        "description": "Query templates",
+        "type": "object",
+        "additionalProperties": {
+          "ref": "ledger_V2QueryTemplate",
+          "name": "V2QueryTemplate"
+        }
+      },
+      "ledger_V2QueryTemplate": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "description",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "resource",
+            "schema": {
+              "ref": "ledger_V2QueryResource",
+              "name": "V2QueryResource"
+            }
+          },
+          {
+            "name": "params",
+            "schema": {
+              "ref": "ledger_V2QueryParams",
+              "name": "V2QueryParams"
+            }
+          },
+          {
+            "name": "vars",
+            "schema": {
+              "type": "object",
+              "additionalProperties": {
+                "ref": "ledger_V2QueryTemplateVar",
+                "name": "V2QueryTemplateVar"
+              }
+            }
+          },
+          {
+            "name": "body",
+            "schema": {
+              "type": "object",
+              "additionalProperties": {}
+            }
+          }
+        ]
+      },
+      "ledger_V2QueryResource": {
+        "enum": ["transactions", "accounts", "logs", "volumes"],
+        "type": "string"
+      },
+      "ledger_V2QueryParams": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "pageSize",
+            "schema": {
+              "format": "int64",
+              "description": "The maximum number of results to return per page.\n",
+              "example": 100,
+              "minimum": 1,
+              "maximum": 1000,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "cursor",
+            "schema": {
+              "description": "Parameter used in pagination requests. Maximum page size is set to 15.\nSet to the value of next for the next page of results.\nSet to the value of previous for the previous page of results.\nNo other parameters can be set when this parameter is set.\n",
+              "example": "aHR0cHM6Ly9nLnBhZ2UvTmVrby1SYW1lbj9zaGFyZQ==",
+              "type": "string"
+            }
+          },
+          {
+            "name": "expand",
+            "schema": {
+              "type": "string",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "pit",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "schema": {
+              "description": "Sort results using a field name and order (ascending or descending).\nFormat: `<field>:<order>`, where `<field>` is the field name and `<order>` is either `asc` or `desc`.\n",
+              "example": "id:desc",
+              "type": "string"
+            }
+          }
+        ],
+        "variants": [
+          {
+            "type": "object",
+            "properties": [
+              {
+                "name": "resource",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": [
+              {
+                "name": "resource",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": [
+              {
+                "name": "resource",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": [
+              {
+                "name": "resource",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "name": "insertionDate",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "name": "groupBy",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ledger_V2QueryTemplateVar": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "default",
+            "schema": {}
+          }
+        ]
+      },
+      "ledger_V2ErrorResponse": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "errorCode",
+            "required": true,
+            "schema": {
+              "ref": "ledger_V2ErrorsEnum",
+              "name": "V2ErrorsEnum"
+            }
+          },
+          {
+            "name": "errorMessage",
+            "required": true,
+            "schema": {
+              "example": "[VALIDATION] invalid 'cursor' query param",
+              "type": "string"
+            }
+          },
+          {
+            "name": "details",
+            "schema": {
+              "example": "https://play.numscript.org/?payload=eyJlcnJvciI6ImFjY291bnQgaGFkIGluc3VmZmljaWVudCBmdW5kcyJ9",
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "ledger_V2ErrorsEnum": {
+        "enum": [
+          "INTERNAL",
+          "INSUFFICIENT_FUND",
+          "VALIDATION",
+          "CONFLICT",
+          "COMPILATION_FAILED",
+          "METADATA_OVERRIDE",
+          "NOT_FOUND",
+          "REVERT_OCCURRING",
+          "ALREADY_REVERT",
+          "NO_POSTINGS",
+          "LEDGER_NOT_FOUND",
+          "IMPORT",
+          "TIMEOUT",
+          "BULK_SIZE_EXCEEDED",
+          "INTERPRETER_PARSE",
+          "INTERPRETER_RUNTIME",
+          "LEDGER_ALREADY_EXISTS",
+          "SCHEMA_ALREADY_EXISTS",
+          "SCHEMA_NOT_SPECIFIED",
+          "OUTDATED_SCHEMA"
+        ],
+        "example": "VALIDATION",
+        "type": "string"
+      }
+    }
+  },
+  "v3InitiatePayment": {
+    "operation": {
+      "id": "v3InitiatePayment",
+      "method": "POST",
+      "path": "/api/payments/v3/payment-initiations",
+      "summary": "Initiate a payment",
+      "tags": ["payments.v3"],
+      "scopes": ["payments:write"],
+      "parameters": [
+        {
+          "name": "noValidation",
+          "schema": {
+            "default": false,
+            "type": "boolean",
+            "description": "If set to true, the request will not have to be validated. This is useful if we want to directly forward the request to the PSP.\n"
+          },
+          "in": "query"
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "contents": [
+          {
+            "mediaType": "application/json",
+            "schema": {
+              "ref": "payments_V3InitiatePaymentRequest",
+              "name": "V3InitiatePaymentRequest"
+            },
+            "examples": []
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "202",
+          "description": "Accepted",
+          "headers": [],
+          "contents": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "ref": "payments_V3InitiatePaymentResponse",
+                "name": "V3InitiatePaymentResponse"
+              },
+              "examples": []
+            }
+          ]
+        },
+        {
+          "status": "default",
+          "description": "Error",
+          "headers": [],
+          "contents": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "ref": "payments_V3ErrorResponse",
+                "name": "V3ErrorResponse"
+              },
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    "schemas": {
+      "payments_V3InitiatePaymentRequest": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "reference",
+            "required": true,
+            "schema": {
+              "description": "Caller-supplied identifier for the initiation, used to deduplicate retries",
+              "minLength": 3,
+              "maxLength": 1000,
+              "type": "string"
+            }
+          },
+          {
+            "name": "scheduledAt",
+            "required": true,
+            "schema": {
+              "format": "date-time",
+              "description": "When the payment should be executed",
+              "type": "string"
+            }
+          },
+          {
+            "name": "connectorID",
+            "required": true,
+            "schema": {
+              "format": "byte",
+              "description": "Identifier of the connector to execute the payment through",
+              "type": "string"
+            }
+          },
+          {
+            "name": "description",
+            "required": true,
+            "schema": {
+              "description": "Human-readable description carried with the payment",
+              "maxLength": 10000,
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "required": true,
+            "schema": {
+              "ref": "payments_V3PaymentInitiationTypeEnum",
+              "name": "V3PaymentInitiationTypeEnum"
+            }
+          },
+          {
+            "name": "amount",
+            "required": true,
+            "schema": {
+              "format": "bigint",
+              "description": "Amount to move, in the asset's smallest unit",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "asset",
+            "required": true,
+            "schema": {
+              "description": "Asset the payment is denominated in",
+              "pattern": "^[a-zA-Z]{3}\\/[0-9]$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sourceAccountID",
+            "schema": {
+              "format": "byte",
+              "description": "Identifier of the account the funds leave",
+              "nullable": true,
+              "type": "string"
+            }
+          },
+          {
+            "name": "destinationAccountID",
+            "schema": {
+              "format": "byte",
+              "description": "Identifier of the account the funds reach",
+              "type": "string"
+            }
+          },
+          {
+            "name": "metadata",
+            "schema": {
+              "ref": "payments_V3Metadata",
+              "name": "V3Metadata"
+            }
+          }
+        ]
+      },
+      "payments_V3PaymentInitiationTypeEnum": {
+        "description": "Kind of movement a payment initiation performs, such as a transfer or a payout",
+        "enum": ["UNKNOWN", "TRANSFER", "PAYOUT"],
+        "type": "string"
+      },
+      "payments_V3Metadata": {
+        "description": "Arbitrary key/value pairs attached to the resource",
+        "nullable": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "payments_V3InitiatePaymentResponse": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "data",
+            "required": true,
+            "schema": {
+              "description": "The task tracking the initiation, which completes asynchronously",
+              "type": "object",
+              "properties": [
+                {
+                  "name": "paymentInitiationID",
+                  "schema": {
+                    "description": "Related payment initiation object ID created.\n",
+                    "type": "string"
+                  }
+                },
+                {
+                  "name": "taskID",
+                  "schema": {
+                    "description": "Will be filled if the noValidation query parameter is set to true. Since this call is asynchronous, the response will contain the ID of the task that was created to create the payment on the PSP. You can use the task API to check the status of the task and get the resulting payment ID\n",
+                    "type": "string"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "payments_V3ErrorResponse": {
+        "type": "object",
+        "properties": [
+          {
+            "name": "errorCode",
+            "required": true,
+            "schema": {
+              "ref": "payments_V3ErrorsEnum",
+              "name": "V3ErrorsEnum"
+            }
+          },
+          {
+            "name": "errorMessage",
+            "required": true,
+            "schema": {
+              "description": "Human-readable description of the error",
+              "example": "[VALIDATION] missing required config field: pollingPeriod",
+              "type": "string"
+            }
+          },
+          {
+            "name": "details",
+            "schema": {
+              "description": "Optional link carrying additional context about the error",
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "payments_V3ErrorsEnum": {
+        "description": "Machine-readable error code identifying the failure",
+        "enum": [
+          "INTERNAL",
+          "VALIDATION",
+          "INVALID_ID",
+          "MISSING_OR_INVALID_BODY",
+          "CONFLICT",
+          "CONNECTOR_CAPABILITY_NOT_SUPPORTED",
+          "NOT_FOUND"
+        ],
+        "example": "VALIDATION",
+        "type": "string"
+      }
+    }
+  }
+}

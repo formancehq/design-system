@@ -1,58 +1,33 @@
 File Tree shows the files that the agent changed, as folders that you can open.
 
-<ComponentPreview name="file-tree" peekCode />
+<ComponentPreview name="file-tree-selectable" peekCode />
 
-A folder is a [Collapsible](/docs/components/collapsible). A file is a [Button](/docs/components/button). For one file that the agent read or changed, use a [Tool](/docs/ai-elements/tool) line instead.
+It is the [File Tree](/docs/fragments/file-tree) fragment, with files that you can select. For one file that the agent read or changed, use a [Tool](/docs/ai-elements/tool) line instead.
 
 ## Installation
 
-File Tree is built with the [Collapsible](/docs/components/collapsible) and [Button](/docs/components/button) components.
-
 ```bash
-npx shadcn@latest add @formance/collapsible @formance/button
+npx shadcn@latest add @formance/file-tree
 ```
 
 ## Usage
 
-Render the nodes recursively. Put the children of each folder in its `CollapsibleContent`.
-
 ```tsx
-if (node.type === 'folder') {
-  return (
-    <Collapsible defaultOpen className="group/folder">
-      <CollapsibleTrigger
-        render={
-          <Button
-            variant="ghost"
-            size="sm"
-            className="w-full justify-start"
-          />
-        }
-      >
-        <ChevronRightIcon className="transition-transform group-data-open/folder:rotate-90" />
-        <FolderIcon />
-        {node.name}
-      </CollapsibleTrigger>
-      <CollapsibleContent>
-        <div className="ml-4 flex flex-col">
-          {node.children.map((child) => (
-            <FileTreeNode key={child.path} node={child} />
-          ))}
-        </div>
-      </CollapsibleContent>
-    </Collapsible>
-  );
-}
+import {
+  FileTree,
+  FileTreeFile,
+  FileTreeFolder,
+} from '@/components/ui-fragments/file-tree';
 ```
 
 ```tsx
-<Button
-  variant="ghost"
-  size="sm"
-  className="w-full justify-start"
-  onClick={() => onSelect(node.path)}
->
-  <FileIcon />
-  {node.name}
-</Button>
+<FileTree>
+  <FileTreeFolder name="numscript" defaultOpen>
+    <FileTreeFile
+      name="deposit.num"
+      isSelected={selected === 'numscript/deposit.num'}
+      onSelect={() => setSelected('numscript/deposit.num')}
+    />
+  </FileTreeFolder>
+</FileTree>
 ```

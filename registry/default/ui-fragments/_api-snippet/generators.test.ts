@@ -233,3 +233,110 @@ describe('generateSdk', () => {
     expect(generateSdk({ ...listAccounts, sdk: undefined })).toBe('');
   });
 });
+
+describe('a GET with a body', () => {
+  const request: TResolvedOperation = {
+    ...listAccounts,
+    query: [['pageSize', 15]],
+    headers: {},
+    body: { $match: { address: 'users:' } },
+  };
+
+  it('keeps the query in the URL and the body in the body for curl', () => {
+    expect(generateCurl(request)).toBe(
+      [
+        `curl -X GET "$FORMANCE_API_URL/api/ledger/v2/main/accounts?pageSize=15" \\`,
+        `  -H "Content-Type: application/json" \\`,
+        `  -d '{"$match":{"address":"users:"}}'`,
+      ].join('\n')
+    );
+  });
+
+  it('adds the query to a path that has one', () => {
+    expect(
+      generateCurl({ ...request, path: '/accounts?expand=volumes' })
+    ).toContain('"$FORMANCE_API_URL/accounts?expand=volumes&pageSize=15"');
+  });
+
+  it('sends an empty object with HTTPie', () => {
+    expect(generateHttpie({ ...request, body: {} })).toContain(`  --raw '{}'`);
+  });
+
+  it('names the verb for HTTPie', () => {
+    expect(generateHttpie(request)).toContain(
+      'http GET "$FORMANCE_API_URL/api/ledger/v2/main/accounts"'
+    );
+  });
+});
+
+describe('values that need care', () => {
+  const request: TResolvedOperation = { ...listAccounts, query: [] };
+
+  it('encodes a path value and keeps the colons of an account', () => {
+    const { path } = resolveOperation(
+      { method: 'GET', path: '/accounts/{address}', pathParams: ['address'] },
+      { params: { address: 'users:a/b $& "c"' } }
+    );
+
+    expect(path).toBe('/accounts/users:a%2Fb%20%24%26%20%22c%22');
+  });
+
+  it('keeps the special characters of a header value, but reads a variable', () => {
+    const headers = {
+      'Idempotency-Key': 'a"b`date`$(date)$c\\d',
+      Authorization: 'Bearer $FORMANCE_API_URL ${FORMANCE_API_URL}',
+    };
+
+    expect(shellWords(generateCurl({ ...request, headers }))).toEqual([
+      '-G',
+      '$FORMANCE_API_URL/api/ledger/v2/main/accounts',
+      '-H',
+      `Idempotency-Key: ${headers['Idempotency-Key']}`,
+      '-H',
+      'Authorization: Bearer $FORMANCE_API_URL $FORMANCE_API_URL',
+    ]);
+    expect(shellWords(generateHttpie({ ...request, headers }))).toContain(
+      `Idempotency-Key:${headers['Idempotency-Key']}`
+    );
+  });
+
+  it('uses --head for a HEAD request without a body only', () => {
+    const head = { ...request, method: 'HEAD' };
+
+    expect(generateCurl(head)).toContain('curl --head "');
+    expect(generateCurl({ ...head, body: {} })).toContain('curl -X HEAD "');
+  });
+
+  it('sends the media type of the body', () => {
+    const upload: TResolvedOperation = {
+      ...createTransaction,
+      headers: {},
+      body: 'text',
+      contentType: 'application/octet-stream',
+    };
+
+    expect(generateCurl(upload)).toContain(
+      `  -H "Content-Type: application/octet-stream"`
+    );
+    expect(generateCurl(upload)).not.toContain('application/json');
+    expect(generateHttpie(upload)).toContain(
+      `  "Content-Type:application/octet-stream"`
+    );
+  });
+});
+
+describe('a body that is JSON text', () => {
+  const request: TResolvedOperation = {
+    ...createTransaction,
+    body: '{"amount": 9007199254740993}',
+  };
+
+  it('keeps the digits of a 64-bit integer', () => {
+    expect(generateCurl(request)).toContain(
+      `  -d '{"amount": 9007199254740993}'`
+    );
+    expect(generateHttpie(request)).toContain(
+      `  --raw '{"amount": 9007199254740993}'`
+    );
+  });
+});

@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/accordion
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install @base-ui/react lucide-react
+npm install @base-ui/react class-variance-authority lucide-react
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -72,3 +72,28 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 ```
 
 One item is open at a time. Set `multiple` to let more than one open. `value` and `defaultValue` are always arrays.
+
+Set `hiddenUntilFound` to keep the closed content in the page. The page search of the browser can then find it and open the item, when the browser supports `hidden="until-found"`.
+
+## Examples
+
+<Section
+  title="Outline"
+  level={3}
+  description="Set variant to outline to put the items in one frame, for example for a list of questions."
+>
+  <ComponentPreview name="accordion-outline" />
+</Section>
+
+## API reference
+
+### Accordion
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `variant` | `"default" \| "outline"` | `"default"` | The visual treatment. `outline` adds a frame and the padding of the items. |
+| `multiple` | `boolean` | `false` | Lets more than one item open. |
+| `hiddenUntilFound` | `boolean` | `false` | Lets the page search of the browser find the closed content. |
+| `className` | `string` | - | More classes for the root. |
+
+The other props go to the Base UI `Accordion.Root`.

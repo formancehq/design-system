@@ -7,6 +7,20 @@ export type TEndpointProps = {
   className?: string;
 };
 
+const NEUTRAL_METHOD_COLOR =
+  'bg-muted text-muted-foreground dark:bg-background';
+const WARNING_METHOD_COLOR =
+  'border-warning-foreground/30 bg-warning text-warning-foreground dark:border-border dark:bg-background';
+
+const METHOD_COLORS: Record<string, string> = {
+  GET: 'border-info-foreground/30 bg-info text-info-foreground dark:border-border dark:bg-background',
+  POST: 'border-success-foreground/30 bg-success text-success-foreground dark:border-border dark:bg-background',
+  PUT: WARNING_METHOD_COLOR,
+  PATCH: WARNING_METHOD_COLOR,
+  DELETE:
+    'border-destructive-foreground/30 bg-destructive text-destructive-foreground dark:border-border dark:bg-background',
+};
+
 function getStatusColor(
   value?: number | string,
   method?: string
@@ -44,7 +58,7 @@ function getStatusColor(
       return {
         text: 'text-muted-foreground',
         bg: 'bg-muted',
-        border: 'border-emerald-400',
+        border: 'border-muted-foreground/30',
       };
     case '4':
     case 'warning':
@@ -91,7 +105,10 @@ function Endpoint({ method, statusCode, path, className }: TEndpointProps) {
         <span
           className={cn(
             'inline-flex items-center select-text leading-none py-1 px-2 rounded-l-xs bg-background text-foreground border uppercase tracking-wide',
-            methodIsLast ? 'rounded-r-xs' : 'border-r-0'
+            methodIsLast && 'rounded-r-xs',
+            hasStatus && 'border-r-0',
+            !hasStatus &&
+              (METHOD_COLORS[method.toUpperCase()] ?? NEUTRAL_METHOD_COLOR)
           )}
         >
           {method}
@@ -115,11 +132,7 @@ function Endpoint({ method, statusCode, path, className }: TEndpointProps) {
         <span
           className={cn(
             'inline-flex items-center select-text leading-none py-1 px-2 rounded-r-xs bg-muted/40 text-foreground border truncate',
-            hasStatus && 'border-l-0',
-            hasMethod &&
-              !hasStatus &&
-              'border-l-emerald-400 dark:border-l-border',
-            !hasMethod && !hasStatus && 'rounded-l-xs'
+            hasMethod || hasStatus ? 'border-l-0' : 'rounded-l-xs'
           )}
         >
           {path}

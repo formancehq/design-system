@@ -1,0 +1,81 @@
+<ComponentPreview name="doc-page-nav" peekCode />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @formance/doc-page-nav
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the components that it uses:</Step>
+
+```bash
+npx shadcn@latest add @formance/item @formance/link-props
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="doc-page-nav" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { DocPageNav } from '@/components/ui-fragments/doc-page-nav';
+```
+
+```tsx
+<DocPageNav
+  previous={{ title: 'Create a ledger', href: '/ledger/create' }}
+  next={{ title: 'Post a transaction', href: '/ledger/transactions' }}
+/>
+```
+
+In a Next.js app, set `linkComponent` to the `Link` of `next/link`, so that a link does not reload the page.
+
+The links stack when the container is narrow. Without `previous` and `next`, the component renders nothing.
+
+## Examples
+
+<Section
+  title="Next Only"
+  level={3}
+  description="On the first page, the next link stays on the right."
+>
+  <ComponentPreview name="doc-page-nav-next-only" />
+</Section>
+
+## API reference
+
+### DocPageNav
+
+It also accepts the props of a `nav`.
+
+| Prop         | Type                              | Default                     | Description                        |
+| ------------ | --------------------------------- | --------------------------- | ---------------------------------- |
+| `previous`   | `{ title: string; href: string }` | -                           | The link to the previous page.     |
+| `next`       | `{ title: string; href: string }` | -                           | The link to the next page.         |
+| `linkComponent` | `ElementType`                  | `"a"`                       | The component of the links. It gets `href` and `rel`. |
+| `aria-label` | `string`                          | `"Previous and next pages"` | The label of the navigation.       |
+| `className`  | `string`                          | -                           | More classes for the navigation.   |

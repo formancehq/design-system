@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "doc-body",
+  "title": "Doc Body",
+  "description": "The spacing, lists, links and inline code of authored content inside a documentation component.",
+  "files": [
+    {
+      "path": "registry/default/ui-fragments/doc-body.tsx",
+      "content": "import type { ComponentProps } from 'react';\n\nimport { cn } from '@/lib/utils';\n\ntype TDocBodyProps = ComponentProps<'div'>;\n\nfunction DocBody({ className, ...props }: TDocBodyProps) {\n  return (\n    <div\n      data-slot=\"doc-body\"\n      className={cn(\n        'min-w-0 wrap-anywhere *:first:mt-0 *:last:mb-0',\n        '[:where(&>*+*)]:mt-3',\n        '[:where(&>ul:not([data-slot]),&>:is(ul,ol):not([data-slot])_ul)]:list-disc',\n        '[:where(&>ol:not([data-slot]),&>:is(ul,ol):not([data-slot])_ol)]:list-decimal',\n        '[:where(&>:is(ul,ol):not([data-slot]),&>:is(ul,ol):not([data-slot])_:is(ul,ol))]:pl-5',\n        '[:where(&>:is(ul,ol):not([data-slot])_:is(li+li,li>ul,li>ol,li>p+*))]:mt-1.5',\n        '[:where(&>a:not([data-slot]),&>:is(p,ul,ol)_a:not([data-slot]))]:font-medium',\n        '[:where(&>a:not([data-slot]),&>:is(p,ul,ol)_a:not([data-slot]))]:underline',\n        '[:where(&>a:not([data-slot]),&>:is(p,ul,ol)_a:not([data-slot]))]:underline-offset-4',\n        '[:where(&>a:not([data-slot]),&>:is(p,ul,ol)_a:not([data-slot]))]:hover:no-underline',\n        '[:where(&>code,&>:is(p,ul,ol)_code:not(pre_*))]:bg-muted',\n        '[:where(&>code,&>:is(p,ul,ol)_code:not(pre_*))]:px-1',\n        '[:where(&>code,&>:is(p,ul,ol)_code:not(pre_*))]:py-0.5',\n        '[:where(&>code,&>:is(p,ul,ol)_code:not(pre_*))]:font-mono',\n        '[:where(&>code,&>:is(p,ul,ol)_code:not(pre_*))]:text-[0.875em]',\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { DocBody, type TDocBodyProps };\n",
+      "type": "registry:component",
+      "target": "components/ui-fragments/doc-body.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

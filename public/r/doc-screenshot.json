@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "doc-screenshot",
+  "title": "Doc Screenshot",
+  "description": "A screenshot with a caption, and the product version and date that it shows.",
+  "files": [
+    {
+      "path": "registry/default/ui-fragments/doc-screenshot.tsx",
+      "content": "import type { ComponentProps } from 'react';\n\nimport { cn } from '@/lib/utils';\n\ntype TDocScreenshotProps = Omit<ComponentProps<'figure'>, 'children'> &\n  Pick<ComponentProps<'img'>, 'width' | 'height'> & {\n    src: string;\n    alt: string;\n    caption?: string;\n    product?: string;\n    version?: string;\n    date?: string;\n  };\n\nfunction DocScreenshot({\n  src,\n  alt,\n  width,\n  height,\n  caption,\n  product,\n  version,\n  date,\n  className,\n  ...props\n}: TDocScreenshotProps) {\n  const metadata = [product, version, date].filter(Boolean).join(' · ');\n\n  return (\n    <figure\n      data-slot=\"doc-screenshot\"\n      className={cn('flex min-w-0 flex-col gap-2', className)}\n      {...props}\n    >\n      <img\n        src={src}\n        alt={alt}\n        width={width}\n        height={height}\n        loading=\"lazy\"\n        className=\"h-auto max-w-full self-start border\"\n      />\n      {(caption || metadata) && (\n        <figcaption className=\"not-typeset flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-muted-foreground\">\n          {caption && <span className=\"min-w-0 wrap-anywhere\">{caption}</span>}\n          {metadata && <span>{metadata}</span>}\n        </figcaption>\n      )}\n    </figure>\n  );\n}\n\nexport { DocScreenshot, type TDocScreenshotProps };\n",
+      "type": "registry:component",
+      "target": "components/ui-fragments/doc-screenshot.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

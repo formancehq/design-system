@@ -78,7 +78,21 @@ import {
   <ComponentPreview name="item-selectable" />
 </Section>
 
+<Section
+  title="Outline group"
+  description="Set variant to outline on ItemGroup to put the items in one frame with a line between them. Do not add an ItemSeparator."
+>
+  <ComponentPreview name="item-group-outline" />
+</Section>
+
 ## API reference
+
+### ItemGroup
+
+| Prop        | Type                     | Default     | Description                                                                     |
+| ----------- | ------------------------ | ----------- | ------------------------------------------------------------------------------- |
+| `variant`   | `"default" \| "outline"` | `"default"` | The visual treatment. `outline` adds a frame and a line between the items.      |
+| `className` | `string`                 | -           | More classes for the group.                                                     |
 
 ### Item
 

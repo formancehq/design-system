@@ -641,20 +641,19 @@
 .prose {
   @apply text-muted-foreground;
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
+  /* Like the links below, the headings of a `not-prose` subtree keep their
+     own style. */
+  :is(h1, h2, h3, h4, h5, h6):not(
+    :where([class~='not-prose'], [class~='not-prose'] *)
+  ) {
     @apply text-foreground font-medium;
   }
 
-  h2 {
+  h2:not(:where([class~='not-prose'], [class~='not-prose'] *)) {
     @apply text-xl;
   }
 
-  h3 {
+  h3:not(:where([class~='not-prose'], [class~='not-prose'] *)) {
     @apply text-lg;
   }
 

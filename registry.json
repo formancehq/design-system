@@ -572,10 +572,31 @@
       "type": "registry:ui",
       "title": "Accordion",
       "description": "An accordion component built on Base UI.",
-      "dependencies": ["@base-ui/react", "lucide-react"],
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "class-variance-authority"
+      ],
       "files": [
         {
           "path": "registry/default/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table-of-contents",
+      "type": "registry:ui",
+      "title": "Table of Contents",
+      "description": "The links to the headings of a page, in a side column or inside the content.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://ds.formance.com/r/collapsible.json",
+        "https://ds.formance.com/r/eyebrow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/table-of-contents.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1608,6 +1629,7 @@
       "description": "A card layout for app sections with optional icon, header action, separator, and footer.",
       "dependencies": ["lucide-react"],
       "registryDependencies": [
+        "https://ds.formance.com/r/link-props.json",
         "https://ds.formance.com/r/button.json",
         "https://ds.formance.com/r/card.json"
       ],
@@ -1956,6 +1978,311 @@
           "path": "registry/default/ui-fragments/_api-snippet/generators.ts",
           "type": "registry:component",
           "target": "components/ui-fragments/_api-snippet/generators.ts"
+        }
+      ]
+    },
+    {
+      "name": "json-text",
+      "type": "registry:lib",
+      "title": "JSON Text",
+      "description": "Indents a JSON text without a parse, so that 64-bit integers keep all their digits.",
+      "files": [
+        {
+          "path": "registry/default/lib/json-text.ts",
+          "type": "registry:lib",
+          "target": "lib/json-text.ts"
+        }
+      ]
+    },
+    {
+      "name": "openapi",
+      "type": "registry:lib",
+      "title": "OpenAPI",
+      "description": "Reads one operation of an OpenAPI 3 document into a typed model, and builds example values from its schemas.",
+      "files": [
+        {
+          "path": "registry/default/lib/openapi.ts",
+          "type": "registry:lib",
+          "target": "lib/openapi.ts"
+        }
+      ]
+    },
+    {
+      "name": "api-parameter-list",
+      "type": "registry:component",
+      "title": "API Parameter List",
+      "description": "The parameters of an API operation, grouped by path, query, header and cookie, with their type, constraints and description.",
+      "registryDependencies": [
+        "https://ds.formance.com/r/openapi.json",
+        "https://ds.formance.com/r/api-schema-tree.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui-fragments/api-parameter-list.tsx",
+          "type": "registry:component",
+          "target": "components/ui-fragments/api-parameter-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "api-request-form",
+      "type": "registry:component",
+      "title": "API Request Form",
+      "description": "A form generated from an API operation: a field for each parameter and a JSON editor for the body.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://ds.formance.com/r/openapi.json",
+        "https://ds.formance.com/r/json-text.json",
+        "https://ds.formance.com/r/api-schema-tree.json",
+        "https://ds.formance.com/r/badge.json",
+        "https://ds.formance.com/r/button.json",
+        "https://ds.formance.com/r/code-editor.json",
+        "https://ds.formance.com/r/collapsible.json",
+        "https://ds.formance.com/r/field.json",
+        "https://ds.formance.com/r/input.json",
+        "https://ds.formance.com/r/kbd.json",
+        "https://ds.formance.com/r/section-label.json",
+        "https://ds.formance.com/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui-fragments/api-request-form.tsx",
+          "type": "registry:component",
+          "target": "components/ui-fragments/api-request-form.tsx"
+        },
+        {
+          "path": "registry/default/ui-fragments/_api-request-form/value.ts",
+          "type": "registry:component",
+          "target": "components/ui-fragments/_api-request-form/value.ts"
+        }
+      ]
+    },
+    {
+      "name": "api-response-list",
+      "type": "registry:component",
+      "title": "API Response List",
+      "description": "The documented responses of an API operation by status code, with their headers, body schema and example.",
+      "dependencies": ["react-markdown"],
+      "registryDependencies": [
+        "https://ds.formance.com/r/openapi.json",
+        "https://ds.formance.com/r/json-text.json",
+        "https://ds.formance.com/r/endpoint.json",
+        "https://ds.formance.com/r/api-schema-tree.json",
+        "https://ds.formance.com/r/accordion.json",
+        "https://ds.formance.com/r/code-snippet.json",
+        "https://ds.formance.com/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui-fragments/api-response-list.tsx",
+          "type": "registry:component",
+          "target": "components/ui-fragments/api-response-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "api-response-viewer",
+      "type": "registry:component",
+      "title": "API Response Viewer",
+      "description": "The result of an API call: status, duration, size, body and headers, with loading, empty and network error states.",
+      "registryDependencies": [
+        "https://ds.formance.com/r/json-text.json",
+        "https://ds.formance.com/r/endpoint.json",
+        "https://ds.formance.com/r/badge.json",
+        "https://ds.formance.com/r/code-block.json",
+        "https://ds.formance.com/r/code-snippet.json",
+        "https://ds.formance.com/r/skeleton.json",
+        "https://ds.formance.com/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui-fragments/api-response-viewer.tsx",
+          "type": "registry:component",
+          "target": "components/ui-fragments/api-response-viewer.tsx"
+        },
+        {
+          "path": "registry/default/ui-fragments/_api-response-viewer/format.ts",
+          "type": "registry:component",
+          "target": "components/ui-fragments/_api-response-viewer/format.ts"
+        }
+      ]
+    },
+    {
+      "name": "api-schema-tree",
+      "type": "registry:component",
+      "title": "API Schema Tree",
+      "description": "An expandable tree of an OpenAPI schema: properties, types, constraints, nested objects, maps, unions and recursive schemas.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://ds.formance.com/r/openapi.json",
+        "https://ds.formance.com/r/button.json",
+        "https://ds.formance.com/r/section-label.json",
+        "https://ds.formance.com/r/badge.json",
+        "https://ds.formance.com/r/collapsible.json",
+        "https://ds.formance.com/r/markdown.json",
+        "https://ds.formance.com/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui-fragments/api-schema-tree.tsx",
+          "type": "registry:component",
+          "target": "components/ui-fragments/api-schema-tree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "doc-body",
+      "type": "registry:component",
+      "title": "Doc Body",
+      "description": "The spacing, lists, links and inline code of authored content inside a documentation component.",
+      "files": [
+        {
+          "path": "registry/default/ui-fragments/doc-body.tsx",
+          "type": "registry:component",
+          "target": "components/ui-fragments/doc-body.tsx"
+        }
+      ]
+    },
+    {
+      "name": "callout",
+      "type": "registry:component",
+      "title": "Callout",
+      "description": "A short note, tip or warning next to the content that it is about.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://ds.formance.com/r/doc-body.json",
+        "https://ds.formance.com/r/alert.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui-fragments/callout.tsx",
+          "type": "registry:component",
+          "target": "components/ui-fragments/callout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-group",
+      "type": "registry:component",
+      "title": "Code Group",
+      "description": "Several code files in one frame, with a tab for each file and a copy button.",
+      "registryDependencies": [
+        "https://ds.formance.com/r/copy-button.json",
+        "https://ds.formance.com/r/code-snippet.json",
+        "https://ds.formance.com/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui-fragments/code-group.tsx",
+          "type": "registry:component",
+          "target": "components/ui-fragments/code-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "doc-config",
+      "type": "registry:component",
+      "title": "Doc Config",
+      "description": "One configuration setting: its key, type, default value and description, with a code block or a note.",
+      "registryDependencies": [
+        "https://ds.formance.com/r/doc-body.json",
+        "https://ds.formance.com/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui-fragments/doc-config.tsx",
+          "type": "registry:component",
+          "target": "components/ui-fragments/doc-config.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-tree",
+      "type": "registry:component",
+      "title": "File Tree",
+      "description": "A tree of files and folders. Each folder opens and closes.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["https://ds.formance.com/r/collapsible.json"],
+      "files": [
+        {
+          "path": "registry/default/ui-fragments/file-tree.tsx",
+          "type": "registry:component",
+          "target": "components/ui-fragments/file-tree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "doc-page-nav",
+      "type": "registry:component",
+      "title": "Doc Page Nav",
+      "description": "The links to the previous and next pages, at the bottom of a page.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://ds.formance.com/r/item.json",
+        "https://ds.formance.com/r/link-props.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui-fragments/doc-page-nav.tsx",
+          "type": "registry:component",
+          "target": "components/ui-fragments/doc-page-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "doc-screenshot",
+      "type": "registry:component",
+      "title": "Doc Screenshot",
+      "description": "A screenshot with a caption, and the product version and date that it shows.",
+      "files": [
+        {
+          "path": "registry/default/ui-fragments/doc-screenshot.tsx",
+          "type": "registry:component",
+          "target": "components/ui-fragments/doc-screenshot.tsx"
+        }
+      ]
+    },
+    {
+      "name": "steps",
+      "type": "registry:component",
+      "title": "Steps",
+      "description": "Numbered steps to read from top to bottom, joined by a line.",
+      "registryDependencies": ["https://ds.formance.com/r/doc-body.json"],
+      "files": [
+        {
+          "path": "registry/default/ui-fragments/steps.tsx",
+          "type": "registry:component",
+          "target": "components/ui-fragments/steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "doc-type-table",
+      "type": "registry:component",
+      "title": "Doc Type Table",
+      "description": "A table of properties with their type, default value and description.",
+      "registryDependencies": [
+        "https://ds.formance.com/r/badge.json",
+        "https://ds.formance.com/r/table.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui-fragments/doc-type-table.tsx",
+          "type": "registry:component",
+          "target": "components/ui-fragments/doc-type-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "link-props",
+      "type": "registry:lib",
+      "title": "Link Props",
+      "description": "The props of a link. An external URL opens in a new tab.",
+      "files": [
+        {
+          "path": "registry/default/lib/link-props.ts",
+          "type": "registry:lib",
+          "target": "lib/link-props.ts"
         }
       ]
     },

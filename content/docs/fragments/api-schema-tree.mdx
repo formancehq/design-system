@@ -1,0 +1,100 @@
+<ComponentPreview name="api-schema-tree" peekCode />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @formance/api-schema-tree
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the components that it uses:</Step>
+
+```bash
+npx shadcn@latest add @formance/openapi @formance/button @formance/section-label @formance/badge @formance/collapsible @formance/markdown @formance/tabs
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="api-schema-tree" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { ApiSchemaTree } from '@/components/ui-fragments/api-schema-tree';
+import { readOperation } from '@/lib/openapi';
+```
+
+```tsx
+const { operation, schemas } = readOperation(document, 'createTransaction')
+
+<ApiSchemaTree
+  schema={operation.requestBody.contents[0].schema}
+  schemas={schemas}
+/>
+```
+
+The first level is open. A nested object, array, map or union opens in place. To show a list of fields with a title, use `ApiSchemaFieldGroup` from the same file.
+
+## Examples
+
+<Section
+  title="Union"
+  level={3}
+  description="A schema with several variants shows one tab for each. Pick a tab to see the fields of that variant."
+>
+  <ComponentPreview name="api-schema-tree-union" />
+</Section>
+
+<Section
+  title="Recursive"
+  level={3}
+  description="A schema can contain itself. Its fields render only when you open the row, so you can go as deep as you need. Open chart, then any key, then any other key."
+>
+  <ComponentPreview name="api-schema-tree-recursive" />
+</Section>
+
+<Section
+  title="Constraints and Enums"
+  level={3}
+  description="Each row shows the length, the pattern, the range, the default value, the example and the allowed values."
+>
+  <ComponentPreview name="api-schema-tree-constraints" />
+</Section>
+
+<Section
+  title="Response"
+  level={3}
+  description="With direction set to response, a required property reads always: the server always returns it. A long enum shows its first values and a button for the others."
+>
+  <ComponentPreview name="api-schema-tree-response" />
+</Section>
+
+<Section
+  title="Root Types"
+  level={3}
+  description="The root can be an array, a map, a union, an enum or a scalar."
+>
+  <ComponentPreview name="api-schema-tree-roots" />
+</Section>

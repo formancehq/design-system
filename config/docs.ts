@@ -3,6 +3,13 @@ type TSidebarItem = {
   href: string;
   label?: string;
   priority?: boolean;
+  category?: 'API Reference' | 'Documentation';
+};
+
+type TSidebarGroup = {
+  /** Empty for the items that have no category. */
+  category: NonNullable<TSidebarItem['category']> | '';
+  items: TSidebarItem[];
 };
 
 type TSidebarSection = {
@@ -963,6 +970,67 @@ export const componentMeta: Record<string, TComponentMeta> = {
     sourceFile: 'registry/default/ui-fragments/key-value-input.tsx',
     source: 'custom',
   },
+  'fragments/callout': {
+    registryName: 'callout',
+    description:
+      'A short note, tip or warning next to the content that it is about.',
+    sourceFile: 'registry/default/ui-fragments/callout.tsx',
+    source: 'custom',
+  },
+  'fragments/code-group': {
+    registryName: 'code-group',
+    description:
+      'Several code files in one frame, with a tab for each file and a copy button.',
+    sourceFile: 'registry/default/ui-fragments/code-group.tsx',
+    source: 'custom',
+  },
+  'fragments/doc-config': {
+    registryName: 'doc-config',
+    description:
+      'One configuration setting: its key, type, default value and description, with a code block or a note.',
+    sourceFile: 'registry/default/ui-fragments/doc-config.tsx',
+    source: 'custom',
+  },
+  'fragments/file-tree': {
+    registryName: 'file-tree',
+    description: 'A tree of files and folders. Each folder opens and closes.',
+    sourceFile: 'registry/default/ui-fragments/file-tree.tsx',
+    source: 'custom',
+  },
+  'fragments/doc-page-nav': {
+    registryName: 'doc-page-nav',
+    description:
+      'The links to the previous and next pages, at the bottom of a page.',
+    sourceFile: 'registry/default/ui-fragments/doc-page-nav.tsx',
+    source: 'custom',
+  },
+  'fragments/doc-screenshot': {
+    registryName: 'doc-screenshot',
+    description:
+      'A screenshot with a caption, and the product version and date that it shows.',
+    sourceFile: 'registry/default/ui-fragments/doc-screenshot.tsx',
+    source: 'custom',
+  },
+  'fragments/steps': {
+    registryName: 'steps',
+    description: 'Numbered steps to read from top to bottom, joined by a line.',
+    sourceFile: 'registry/default/ui-fragments/steps.tsx',
+    source: 'custom',
+  },
+  'fragments/doc-type-table': {
+    registryName: 'doc-type-table',
+    description:
+      'A table of properties with their type, default value and description.',
+    sourceFile: 'registry/default/ui-fragments/doc-type-table.tsx',
+    source: 'custom',
+  },
+  'components/table-of-contents': {
+    registryName: 'table-of-contents',
+    description:
+      'The links to the headings of a page, in a side column or inside the content.',
+    sourceFile: 'registry/default/ui/table-of-contents.tsx',
+    source: 'custom',
+  },
   'fragments/app-card': {
     registryName: 'app-card',
     description:
@@ -1018,6 +1086,13 @@ export const componentMeta: Record<string, TComponentMeta> = {
       },
     ],
   },
+  'examples/api-reference': {
+    registryName: 'api-reference',
+    description:
+      'An API reference page: documentation, request and result of an operation.',
+    sourceFile: 'registry/default/demos/api-reference-demo.tsx',
+    source: 'custom',
+  },
   'examples/code': {
     registryName: 'code-themes',
     description:
@@ -1043,6 +1118,41 @@ export const componentMeta: Record<string, TComponentMeta> = {
     description:
       'Interactive viewer for a Formance ledger schema — chart of accounts, transactions (Numscript), and queries — with a tabbed full view and props to show a single section, transaction, or chart subtree.',
     sourceFile: 'registry/default/ui-fragments/ledger-schema.tsx',
+    source: 'custom',
+  },
+  'fragments/api-parameter-list': {
+    registryName: 'api-parameter-list',
+    description:
+      'The parameters of an API operation, grouped by path, query, header and cookie, with their type, constraints and description.',
+    sourceFile: 'registry/default/ui-fragments/api-parameter-list.tsx',
+    source: 'custom',
+  },
+  'fragments/api-request-form': {
+    registryName: 'api-request-form',
+    description:
+      'A form generated from an API operation: a field for each parameter and a JSON editor for the body.',
+    sourceFile: 'registry/default/ui-fragments/api-request-form.tsx',
+    source: 'custom',
+  },
+  'fragments/api-response-list': {
+    registryName: 'api-response-list',
+    description:
+      'The documented responses of an API operation by status code, with their headers, body schema and example.',
+    sourceFile: 'registry/default/ui-fragments/api-response-list.tsx',
+    source: 'custom',
+  },
+  'fragments/api-response-viewer': {
+    registryName: 'api-response-viewer',
+    description:
+      'The result of an API call: status, duration, size, body and headers, with loading, empty and network error states.',
+    sourceFile: 'registry/default/ui-fragments/api-response-viewer.tsx',
+    source: 'custom',
+  },
+  'fragments/api-schema-tree': {
+    registryName: 'api-schema-tree',
+    description:
+      'An expandable tree of an OpenAPI schema: properties, types, constraints, nested objects, maps, unions and recursive schemas.',
+    sourceFile: 'registry/default/ui-fragments/api-schema-tree.tsx',
     source: 'custom',
   },
   'fragments/markdown': {
@@ -1314,6 +1424,10 @@ export const docsConfig: TDocsConfig = {
         { title: 'Stepper', href: '/docs/components/stepper' },
         { title: 'Switch', href: '/docs/components/switch' },
         { title: 'Table', href: '/docs/components/table' },
+        {
+          title: 'Table of Contents',
+          href: '/docs/components/table-of-contents',
+        },
         { title: 'Tabs', href: '/docs/components/tabs' },
         { title: 'Textarea', href: '/docs/components/textarea' },
         { title: 'Toggle', href: '/docs/components/toggle' },
@@ -1332,7 +1446,36 @@ export const docsConfig: TDocsConfig = {
           href: '/docs/fragments/introduction',
           priority: true,
         },
-        { title: 'API Snippet', href: '/docs/fragments/api-snippet' },
+        {
+          title: 'API Parameter List',
+          href: '/docs/fragments/api-parameter-list',
+          category: 'API Reference',
+        },
+        {
+          title: 'API Request Form',
+          href: '/docs/fragments/api-request-form',
+          category: 'API Reference',
+        },
+        {
+          title: 'API Response List',
+          href: '/docs/fragments/api-response-list',
+          category: 'API Reference',
+        },
+        {
+          title: 'API Response Viewer',
+          href: '/docs/fragments/api-response-viewer',
+          category: 'API Reference',
+        },
+        {
+          title: 'API Schema Tree',
+          href: '/docs/fragments/api-schema-tree',
+          category: 'API Reference',
+        },
+        {
+          title: 'API Snippet',
+          href: '/docs/fragments/api-snippet',
+          category: 'API Reference',
+        },
         { title: 'App Card', href: '/docs/fragments/app-card' },
         {
           title: 'Ledger Schema',
@@ -1345,6 +1488,30 @@ export const docsConfig: TDocsConfig = {
         { title: 'Copy Button', href: '/docs/fragments/copy-button' },
         { title: 'Copy Page', href: '/docs/fragments/copy-page' },
         { title: 'Data Table', href: '/docs/fragments/data-table' },
+        { title: 'Callout', href: '/docs/fragments/callout' },
+        { title: 'Code Group', href: '/docs/fragments/code-group' },
+        {
+          title: 'Doc Config',
+          href: '/docs/fragments/doc-config',
+          category: 'Documentation',
+        },
+        { title: 'File Tree', href: '/docs/fragments/file-tree' },
+        {
+          title: 'Doc Page Nav',
+          href: '/docs/fragments/doc-page-nav',
+          category: 'Documentation',
+        },
+        {
+          title: 'Doc Screenshot',
+          href: '/docs/fragments/doc-screenshot',
+          category: 'Documentation',
+        },
+        { title: 'Steps', href: '/docs/fragments/steps' },
+        {
+          title: 'Doc Type Table',
+          href: '/docs/fragments/doc-type-table',
+          category: 'Documentation',
+        },
         { title: 'Filter Builder', href: '/docs/fragments/filter-builder' },
         { title: 'Markdown', href: '/docs/fragments/markdown' },
         { title: 'Mode Toggle', href: '/docs/fragments/mode-toggle' },
@@ -1406,6 +1573,7 @@ export const docsConfig: TDocsConfig = {
       title: 'Examples',
       sortOrder: 'alphabetical',
       items: [
+        { title: 'API Reference', href: '/docs/examples/api-reference' },
         { title: 'Code', href: '/docs/examples/code' },
         { title: 'Forms', href: '/docs/examples/forms' },
       ],
@@ -1429,29 +1597,37 @@ type TFlatNavItem = {
   section: string;
 };
 
+/** A section's items in display order: without a category first, then by category. */
+export function groupSidebarItems(section: TSidebarSection): TSidebarGroup[] {
+  const items =
+    section.sortOrder === 'alphabetical'
+      ? [...section.items].sort((a, b) =>
+          a.priority && !b.priority
+            ? -1
+            : !a.priority && b.priority
+              ? 1
+              : a.title.localeCompare(b.title)
+        )
+      : section.items;
+  // '' and not undefined, which `sort` always puts last.
+  const categories = [
+    ...new Set(items.map((item) => item.category ?? '')),
+  ].sort();
+
+  return categories.map((category) => ({
+    category,
+    items: items.filter((item) => (item.category ?? '') === category),
+  }));
+}
+
 export function flattenNav(): TFlatNavItem[] {
-  const items: TFlatNavItem[] = [];
-
-  for (const section of docsConfig.sidebarNav) {
-    const sectionItems =
-      section.sortOrder === 'alphabetical'
-        ? [...section.items].sort((a, b) =>
-            a.priority && !b.priority
-              ? -1
-              : !a.priority && b.priority
-                ? 1
-                : a.title.localeCompare(b.title)
-          )
-        : section.items;
-
-    for (const item of sectionItems) {
-      items.push({
+  return docsConfig.sidebarNav.flatMap((section) =>
+    groupSidebarItems(section).flatMap(({ items }) =>
+      items.map((item) => ({
         title: item.title,
         href: item.href,
         section: section.title,
-      });
-    }
-  }
-
-  return items;
+      }))
+    )
+  );
 }

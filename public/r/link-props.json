@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "link-props",
+  "title": "Link Props",
+  "description": "The props of a link. An external URL opens in a new tab.",
+  "files": [
+    {
+      "path": "registry/default/lib/link-props.ts",
+      "content": "import type { ComponentProps, ElementType } from 'react';\n\ntype TLinkProps = {\n  href: string;\n  target?: '_blank';\n  rel?: string;\n};\n\ntype TLinkComponent = ElementType<ComponentProps<'a'> & { href: string }>;\n\nfunction isExternalUrl(href: string): boolean {\n  return /^(?:https?:)?\\/\\//i.test(href);\n}\n\nfunction getLinkProps(href: string): TLinkProps {\n  return isExternalUrl(href)\n    ? { href, target: '_blank', rel: 'noopener noreferrer' }\n    : { href };\n}\n\nexport { getLinkProps, isExternalUrl, type TLinkComponent, type TLinkProps };\n",
+      "type": "registry:lib",
+      "target": "lib/link-props.ts"
+    }
+  ],
+  "type": "registry:lib"
+}
