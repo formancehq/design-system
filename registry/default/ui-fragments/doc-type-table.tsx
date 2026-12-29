@@ -47,7 +47,7 @@ function PropertyRow({
             {name}
           </NameTag>
           {required && (
-            <span className="font-mono text-xs text-destructive-foreground">
+            <span className="text-xs text-destructive-foreground">
               required
             </span>
           )}
@@ -59,7 +59,7 @@ function PropertyRow({
         </div>
       </TableCell>
       <TableCell className="min-w-28 align-top whitespace-normal text-muted-foreground">
-        <span className="font-mono text-xs">
+        <span className="text-sm">
           {typeHref ? (
             <a
               href={typeHref}

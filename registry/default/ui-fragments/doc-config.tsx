@@ -40,9 +40,7 @@ export function DocConfig({
             {setting}
           </code>
           {type && (
-            <span className="font-mono text-xs text-muted-foreground">
-              {type}
-            </span>
+            <span className="text-xs text-muted-foreground">{type}</span>
           )}
         </div>
         {description && (

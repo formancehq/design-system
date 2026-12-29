@@ -43,7 +43,7 @@ function DocScreenshot({
       {(caption || metadata) && (
         <figcaption className="not-typeset flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-muted-foreground">
           {caption && <span className="min-w-0 wrap-anywhere">{caption}</span>}
-          {metadata && <span className="font-mono">{metadata}</span>}
+          {metadata && <span>{metadata}</span>}
         </figcaption>
       )}
     </figure>

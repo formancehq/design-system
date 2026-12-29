@@ -21,7 +21,7 @@ export function DocFiles({ className, ...props }: TDocFilesProps) {
     <ul
       data-slot="doc-files"
       className={cn(
-        'min-w-0 rounded-md border bg-card p-2 font-mono text-sm text-card-foreground',
+        'min-w-0 rounded-md border bg-card p-2 text-sm text-card-foreground',
         className
       )}
       {...props}
