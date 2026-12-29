@@ -130,9 +130,7 @@ function SchemaMarkers({
         (direction === 'response' ? (
           <SchemaMarker>always</SchemaMarker>
         ) : (
-          <span className="font-mono text-xs text-destructive-foreground">
-            required
-          </span>
+          <span className="text-xs text-destructive-foreground">required</span>
         ))}
       {schema.nullable && <SchemaMarker>nullable</SchemaMarker>}
       {schema.readOnly && <SchemaMarker>read-only</SchemaMarker>}
@@ -152,7 +150,7 @@ function SchemaType({ schema, schemas }: TSchemaContext & TSchemaProps) {
   );
 
   return (
-    <span className="font-mono text-xs wrap-anywhere text-muted-foreground">
+    <span className="text-xs wrap-anywhere text-muted-foreground">
       {label}
       {shape !== label && shape !== 'object' && ` · ${shape}`}
     </span>
@@ -263,7 +261,7 @@ function SchemaVariants({
             <TabsTrigger
               key={label}
               value={String(index)}
-              className="h-auto max-w-full flex-none rounded-xs border-border font-mono text-xs wrap-anywhere whitespace-normal data-active:border-foreground dark:data-active:border-foreground"
+              className="h-auto max-w-full flex-none rounded-xs border-border text-xs wrap-anywhere whitespace-normal data-active:border-foreground dark:data-active:border-foreground"
             >
               {label}
             </TabsTrigger>

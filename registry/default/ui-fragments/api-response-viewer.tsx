@@ -61,7 +61,7 @@ function getAnnouncement(result?: TApiResult, isPending?: boolean) {
 
 function ViewerHeader({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-10 flex-wrap items-center gap-x-3 gap-y-1 border-b px-3 py-2 font-mono text-xs text-muted-foreground tabular-nums">
+    <div className="flex min-h-10 flex-wrap items-center gap-x-3 gap-y-1 border-b px-3 py-2 text-sm text-muted-foreground tabular-nums">
       {children}
     </div>
   );
@@ -155,7 +155,7 @@ function ResponseHeaders({ headers }: { headers: [string, string][] }) {
   }
 
   return (
-    <dl className="divide-y font-mono text-xs/relaxed">
+    <dl className="divide-y text-sm">
       {headers.map(([name, value]) => (
         <div
           key={name}

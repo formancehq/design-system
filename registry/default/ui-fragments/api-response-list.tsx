@@ -94,7 +94,7 @@ function ResponseContent({
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      {hasTitle && <span className="font-mono text-xs">{mediaType}</span>}
+      {hasTitle && <span className="text-xs font-medium">{mediaType}</span>}
       {examples.length === 0 ? (
         <p className="text-muted-foreground">No schema documented.</p>
       ) : (
@@ -144,7 +144,7 @@ function ResponseHeading({
       {description && (
         <span className="min-w-0 wrap-anywhere">{description}</span>
       )}
-      <span className="font-mono text-xs wrap-anywhere text-muted-foreground sm:ml-auto">
+      <span className="text-xs wrap-anywhere text-muted-foreground sm:ml-auto">
         {mediaTypes || 'No content'}
       </span>
     </span>

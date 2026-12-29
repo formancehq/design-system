@@ -116,7 +116,6 @@ function OptionSelect({
     >
       <SelectTrigger
         id={id}
-        font="mono"
         aria-required={isRequired}
         aria-invalid={isInvalid}
         aria-describedby={describedBy}
@@ -125,16 +124,12 @@ function OptionSelect({
       </SelectTrigger>
       <SelectContent>
         {!isRequired && (
-          <SelectItem
-            value={null}
-            font="mono"
-            className="text-muted-foreground"
-          >
+          <SelectItem value={null} className="text-muted-foreground">
             Not set
           </SelectItem>
         )}
         {options.map((option) => (
-          <SelectItem key={option} value={option} font="mono">
+          <SelectItem key={option} value={option}>
             {option}
           </SelectItem>
         ))}
@@ -155,7 +150,6 @@ function ParameterControl({ schema, ...props }: TControlProps) {
   return (
     <Input
       id={props.id}
-      font="mono"
       value={props.value}
       onChange={(event) => props.onValueChange(event.target.value)}
       placeholder={example && `e.g. ${example}`}
@@ -208,14 +202,11 @@ function ParameterField({
     >
       <FieldContent className="min-w-0 gap-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <FieldLabel
-            htmlFor={id}
-            className="min-w-0 gap-1 font-mono break-all"
-          >
+          <FieldLabel htmlFor={id} className="min-w-0 gap-1 break-all">
             {parameter.name}
             {parameter.required && <RequiredMark />}
           </FieldLabel>
-          <span id={typeId} className="font-mono text-xs text-muted-foreground">
+          <span id={typeId} className="text-xs text-muted-foreground">
             {getSchemaLabel(parameter.schema, schemas)}
             {defaultText && ` · default ${defaultText}`}
           </span>
@@ -311,7 +302,7 @@ function OptionalParameters(props: TParameterFieldsProps) {
         <ChevronRight className="size-3.5 transition-transform group-aria-expanded:rotate-90" />
         {parameters.length} optional
         {setCount > 0 && (
-          <span className="ml-auto font-mono text-xs text-muted-foreground">
+          <span className="ml-auto text-xs text-muted-foreground">
             {setCount} set
           </span>
         )}
@@ -372,7 +363,6 @@ function MediaTypeSelect({
     >
       <SelectTrigger
         size="sm"
-        font="mono"
         aria-label="Media type"
         className="w-auto min-w-0 px-2 text-xs"
       >
@@ -380,12 +370,7 @@ function MediaTypeSelect({
       </SelectTrigger>
       <SelectContent>
         {contents.map(({ mediaType }) => (
-          <SelectItem
-            key={mediaType}
-            value={mediaType}
-            font="mono"
-            className="text-xs"
-          >
+          <SelectItem key={mediaType} value={mediaType} className="text-xs">
             {mediaType}
           </SelectItem>
         ))}
@@ -474,9 +459,7 @@ function BodyField({
             onValueChange={handleMediaTypeChange}
           />
         ) : (
-          <span className="font-mono text-xs text-muted-foreground">
-            {mediaType}
-          </span>
+          <span className="text-xs text-muted-foreground">{mediaType}</span>
         )}
         <div className="ml-auto flex gap-1">
           {isJson && (
