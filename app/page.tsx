@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 
 import { AppCard } from '@/components/ui-fragments/app-card';
+import { CodeGroup } from '@/components/ui-fragments/code-group';
 import { cn } from '@/lib/utils';
 import { buttonVariants } from '@/registry/default/ui/button';
 import { PageContainer } from '@/components/ui-fragments/page-container';
@@ -19,6 +20,7 @@ import {
   PageSectionSummary,
   PageSectionTitle,
 } from '@/components/ui-fragments/page-section';
+import { Step, Steps } from '@/components/ui-fragments/steps';
 
 const FEATURES = [
   {
@@ -58,6 +60,70 @@ const FEATURES = [
     icon: Download,
   },
 ];
+
+const UPDATE_COMMANDS = [
+  {
+    title: 'Some components',
+    language: 'bash' as const,
+    code: 'pnpm dlx @formance/ds@latest add button card --overwrite',
+  },
+  {
+    title: 'Everything',
+    language: 'bash' as const,
+    code: 'pnpm dlx @formance/ds@latest init --all --overwrite -y',
+  },
+];
+
+function UpdateGuide() {
+  return (
+    <PageSection>
+      <PageSectionMeta>
+        <PageSectionSummary>
+          <PageSectionTitle className="text-center text-2xl">
+            Update your project
+          </PageSectionTitle>
+        </PageSectionSummary>
+      </PageSectionMeta>
+      <PageSectionContent className="mx-auto w-full max-w-3xl">
+        <Steps>
+          <Step title="Commit your work">
+            <p>
+              The components are files of your project. An update replaces them,
+              with the changes that you made to them.
+            </p>
+          </Step>
+          <Step title="Run the update">
+            <p>
+              Go to the directory that has your <code>components.json</code>,
+              then run one of these commands.
+            </p>
+            <CodeGroup files={UPDATE_COMMANDS} />
+            <ul>
+              <li>
+                “Everything” also installs the components that your project does
+                not have yet.
+              </li>
+              <li>
+                Both commands also replace <code>globals.css</code>. Only your{' '}
+                <code>@source</code> lines stay.
+              </li>
+              <li>
+                In a Formance project, add <code>--internal</code> to keep the
+                Polymath and Berkeley Mono fonts.
+              </li>
+            </ul>
+          </Step>
+          <Step title="Review the changes">
+            <p>
+              Read the result of <code>git diff</code>, put back the changes
+              that you want to keep, then run your type check.
+            </p>
+          </Step>
+        </Steps>
+      </PageSectionContent>
+    </PageSection>
+  );
+}
 
 export default function Home() {
   return (
@@ -116,6 +182,7 @@ export default function Home() {
             ))}
           </PageSectionContent>
         </PageSection>
+        <UpdateGuide />
       </PageContainer>
     </div>
   );
