@@ -16,15 +16,22 @@ export type TApiSchema = {
   readOnly?: boolean;
   writeOnly?: boolean;
   enum?: unknown[];
+  const?: unknown;
   default?: unknown;
   example?: unknown;
   pattern?: string;
   minimum?: number;
   maximum?: number;
+  exclusiveMinimum?: number;
+  exclusiveMaximum?: number;
+  multipleOf?: number;
   minLength?: number;
   maxLength?: number;
   minItems?: number;
   maxItems?: number;
+  uniqueItems?: boolean;
+  /** The properties of the target that a pointer makes required. */
+  required?: string[];
   properties?: TApiField[];
   items?: TApiSchema;
   /** The schema of the values of a map, whose keys are free. */
@@ -106,15 +113,20 @@ const COPIED_KEYS = [
   'readOnly',
   'writeOnly',
   'enum',
+  'const',
   'default',
   'example',
   'pattern',
   'minimum',
   'maximum',
+  'exclusiveMinimum',
+  'exclusiveMaximum',
+  'multipleOf',
   'minLength',
   'maxLength',
   'minItems',
   'maxItems',
+  'uniqueItems',
 ] as const;
 
 const SCHEMA_REF_PREFIX = '#/components/schemas/';
@@ -172,6 +184,40 @@ function getSchemaKey(node: TJson): string | undefined {
     : undefined;
 }
 
+function readExample({ example, examples }: TJson): unknown {
+  return example ?? (Array.isArray(examples) ? examples[0] : undefined);
+}
+
+/**
+ * The example of one part does not have the properties of the other parts, so
+ * its values go to the properties.
+ */
+function spreadPartExamples(merged: TJson, parts: TJson[], own: TJson): TJson {
+  const { example: _example, examples: _examples, ...schema } = merged;
+  const ownExample = readExample(own);
+
+  if (ownExample !== undefined) {
+    return { ...schema, example: ownExample };
+  }
+
+  const values: TJson = Object.assign(
+    {},
+    ...parts.map((part) => toObject(readExample(part)))
+  );
+
+  return {
+    ...schema,
+    properties: Object.fromEntries(
+      Object.entries(toObject(merged.properties)).map(([name, property]) => [
+        name,
+        Object.hasOwn(values, name)
+          ? { ...toObject(property), example: values[name] }
+          : property,
+      ])
+    ),
+  };
+}
+
 /** Merges the parts of an `allOf`, at any depth, into one schema. */
 function mergeAllOf(document: TJson, node: TJson, seen: string[] = []): TJson {
   const ref = typeof node.$ref === 'string' ? node.$ref : undefined;
@@ -182,11 +228,10 @@ function mergeAllOf(document: TJson, node: TJson, seen: string[] = []): TJson {
 
   const nextSeen = ref ? [...seen, ref] : seen;
   const { allOf, ...own } = dereference(document, node);
-
-  return [
-    ...toObjects(allOf).map((part) => mergeAllOf(document, part, nextSeen)),
-    own,
-  ].reduce<TJson>(
+  const parts = toObjects(allOf).map((part) =>
+    mergeAllOf(document, part, nextSeen)
+  );
+  const merged = [...parts, own].reduce<TJson>(
     (merged, part) => ({
       ...merged,
       ...part,
@@ -209,6 +254,10 @@ function mergeAllOf(document: TJson, node: TJson, seen: string[] = []): TJson {
     }),
     {}
   );
+  const isComposed =
+    [...parts, own].filter(({ properties }) => properties).length > 1;
+
+  return isComposed ? spreadPartExamples(merged, parts, own) : merged;
 }
 
 function copyFacts(node: TJson): TApiSchema {
@@ -222,6 +271,19 @@ function copyFacts(node: TJson): TApiSchema {
 
   if (facts.example === undefined && Array.isArray(node.examples)) {
     facts.example = node.examples[0];
+  }
+
+  // In OpenAPI 3.0, an exclusive bound is a boolean next to the bound.
+  for (const [bound, exclusiveBound] of [
+    ['minimum', 'exclusiveMinimum'],
+    ['maximum', 'exclusiveMaximum'],
+  ] as const) {
+    if (facts[exclusiveBound] === true) {
+      facts[exclusiveBound] = facts[bound];
+      delete facts[bound];
+    } else if (facts[exclusiveBound] === false) {
+      delete facts[exclusiveBound];
+    }
   }
 
   return facts as TApiSchema;
@@ -254,6 +316,7 @@ function createReader(document: TJson) {
 
   function readReference(key: string, siblings: TJson): TApiSchema {
     const target = toObject(components[key]);
+    const required = toStrings(siblings.required);
 
     if (!Object.hasOwn(schemas, key)) {
       // The entry exists before its fields are read, so a cycle ends here.
@@ -265,6 +328,7 @@ function createReader(document: TJson) {
       ref: key,
       name: toText(target['x-speakeasy-name-override']) ?? key,
       ...copyFacts(siblings),
+      ...(required.length > 0 && { required }),
     };
   }
 
@@ -316,12 +380,13 @@ function createReader(document: TJson) {
   function readContents(value: unknown): TApiContent[] {
     return Object.entries(toObject(value)).map(([mediaType, raw]) => {
       const content = toObject(raw);
-      const examples = Object.entries(toObject(content.examples)).map(
-        ([name, example]) => ({
+      // An example with only an `externalValue` has no value to show.
+      const examples = Object.entries(toObject(content.examples))
+        .map(([name, example]) => ({
           name: toText(toObject(example).summary) ?? name,
           value: dereference(document, toObject(example)).value,
-        })
-      );
+        }))
+        .filter(({ value }) => value !== undefined);
 
       return {
         mediaType,
@@ -495,9 +560,21 @@ export function resolveSchema(
   schema: TApiSchema,
   schemas: TApiSchemas
 ): TApiSchema {
-  return schema.ref === undefined
-    ? schema
-    : { ...schemas[schema.ref], ...schema };
+  if (schema.ref === undefined) {
+    return schema;
+  }
+
+  const resolved = { ...schemas[schema.ref], ...schema };
+  const { required, properties } = resolved;
+
+  return required && properties
+    ? {
+        ...resolved,
+        properties: properties.map((field) =>
+          required.includes(field.name) ? { ...field, required: true } : field
+        ),
+      }
+    : resolved;
 }
 
 /** Gives a short name for the type: `V2Posting[]`, `string (date-time)`. */
@@ -527,11 +604,18 @@ export function getSchemaLabel(
   return format ? `${type} (${format})` : (type ?? 'any');
 }
 
-function buildScalarExample({ type, format, minimum }: TApiSchema): unknown {
+function buildScalarExample({
+  type,
+  format,
+  minimum,
+  exclusiveMinimum,
+}: TApiSchema): unknown {
   switch (type) {
     case 'integer':
     case 'number':
-      return minimum ?? 0;
+      return (
+        minimum ?? (exclusiveMinimum === undefined ? 0 : exclusiveMinimum + 1)
+      );
     case 'boolean':
       return false;
     case 'object':
@@ -560,6 +644,10 @@ export function buildExample(
   const { ref } = schema;
   const isCycle = ref !== undefined && parents.includes(ref);
   const nextParents = ref === undefined ? parents : [...parents, ref];
+
+  if (resolved.const !== undefined) {
+    return resolved.const;
+  }
 
   if (resolved.example !== undefined) {
     return resolved.example;

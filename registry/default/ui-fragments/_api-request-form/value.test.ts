@@ -97,6 +97,19 @@ describe('getApiRequestFormErrors', () => {
     ).toBeUndefined();
   });
 
+  it.each([undefined, 'application/xml'])(
+    'checks the first content when the media type is %s',
+    (mediaType) => {
+      expect(
+        getApiRequestFormErrors(operation, {
+          ...initial,
+          mediaType,
+          body: '{bad',
+        }).body
+      ).toMatch(/^Invalid JSON/);
+    }
+  );
+
   it('accepts an empty body only when the body is optional', () => {
     const empty = { ...initial, body: '' };
     const optional = {

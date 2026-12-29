@@ -70,7 +70,7 @@ export function getInitialApiRequestFormValue(
         return [
           getParameterKey(parameter),
           parameter.required
-            ? toFieldText(schema.example ?? schema.default)
+            ? toFieldText(schema.const ?? schema.example ?? schema.default)
             : '',
         ];
       })
@@ -78,6 +78,17 @@ export function getInitialApiRequestFormValue(
     mediaType: content?.mediaType,
     body: content ? getBodyExample(content, schemas) : '',
   };
+}
+
+/** The content that the form shows: the first one when the media type is unknown. */
+export function getSelectedContent(
+  { requestBody }: TApiOperation,
+  { mediaType }: TApiRequestFormValue
+): TApiContent | undefined {
+  return (
+    requestBody?.contents.find((content) => content.mediaType === mediaType) ??
+    requestBody?.contents[0]
+  );
 }
 
 function getJsonError(text: string): string | undefined {
@@ -91,19 +102,24 @@ function getJsonError(text: string): string | undefined {
 }
 
 export function getBodyError(
-  { requestBody }: TApiOperation,
-  { body, mediaType }: TApiRequestFormValue
+  operation: TApiOperation,
+  value: TApiRequestFormValue
 ): string | undefined {
-  if (!requestBody?.contents.length) {
+  const content = getSelectedContent(operation, value);
+
+  if (!content) {
     return undefined;
   }
 
-  if (!body.trim()) {
-    return requestBody.required ? 'The body is required.' : undefined;
+  if (!value.body.trim()) {
+    return operation.requestBody?.required
+      ? 'The body is required.'
+      : undefined;
   }
 
-  const jsonError =
-    mediaType && isJsonMediaType(mediaType) ? getJsonError(body) : undefined;
+  const jsonError = isJsonMediaType(content.mediaType)
+    ? getJsonError(value.body)
+    : undefined;
 
   return jsonError && `Invalid JSON: ${jsonError}`;
 }

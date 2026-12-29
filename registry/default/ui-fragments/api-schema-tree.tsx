@@ -58,6 +58,10 @@ function formatRange(min?: number, max?: number): string | undefined {
 function getFacts(schema: TApiSchema): TFact[] {
   const values: [string, string | undefined][] = [
     [
+      'Constant',
+      schema.const === undefined ? undefined : formatValue(schema.const),
+    ],
+    [
       'Default',
       schema.default === undefined ? undefined : formatValue(schema.default),
     ],
@@ -67,8 +71,12 @@ function getFacts(schema: TApiSchema): TFact[] {
     ],
     ['Pattern', schema.pattern],
     ['Range', formatRange(schema.minimum, schema.maximum)],
+    ['Greater than', schema.exclusiveMinimum?.toString()],
+    ['Less than', schema.exclusiveMaximum?.toString()],
+    ['Multiple of', schema.multipleOf?.toString()],
     ['Length', formatRange(schema.minLength, schema.maxLength)],
     ['Items', formatRange(schema.minItems, schema.maxItems)],
+    ['Unique items', schema.uniqueItems ? 'true' : undefined],
   ];
 
   return values.flatMap(([label, value]) =>

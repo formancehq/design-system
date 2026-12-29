@@ -27,6 +27,7 @@ import {
   getBodyExample,
   getParameterKey,
   getApiRequestFormErrors,
+  getSelectedContent,
   toFieldText,
   type TApiRequestFormValue,
 } from '@/registry/default/ui-fragments/_api-request-form/value';
@@ -81,7 +82,9 @@ type TControlProps = {
   onValueChange: (value: string) => void;
 };
 
-function getOptions({ enum: values, type }: TApiSchema): string[] | undefined {
+function getOptions(schema: TApiSchema): string[] | undefined {
+  const { type } = schema;
+  const values = schema.const === undefined ? schema.enum : [schema.const];
   if (values) {
     return values.filter((value) => value !== null).map(toFieldText);
   }
@@ -540,9 +543,7 @@ function ApiRequestForm({
   const [rejectedOperationId, setRejectedOperationId] = useState<string>();
 
   const contents = operation.requestBody?.contents ?? [];
-  const content =
-    contents.find(({ mediaType }) => mediaType === value.mediaType) ??
-    contents[0];
+  const content = getSelectedContent(operation, value);
   const parameterErrors =
     rejectedOperationId === operation.id
       ? getApiRequestFormErrors(operation, value).parameters
@@ -560,7 +561,7 @@ function ApiRequestForm({
 
     if (!hasParameterError && !errors.body) {
       setRejectedOperationId(undefined);
-      onSubmit(value);
+      onSubmit({ ...value, mediaType: content?.mediaType });
 
       return;
     }

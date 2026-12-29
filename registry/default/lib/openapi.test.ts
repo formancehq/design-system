@@ -258,3 +258,158 @@ describe('a schema with the name of an object method', () => {
     ).toEqual(['name']);
   });
 });
+
+function readBody(schema: object, components: object = {}) {
+  const result = readOperation(
+    {
+      paths: {
+        '/entries': {
+          post: {
+            operationId: 'create',
+            requestBody: { content: { 'application/json': { schema } } },
+          },
+        },
+      },
+      components: { schemas: components },
+    },
+    'create'
+  )!;
+
+  return {
+    schema: result.operation.requestBody!.contents[0]!.schema!,
+    schemas: result.schemas,
+  };
+}
+
+describe('an allOf', () => {
+  const Base = {
+    type: 'object',
+    example: { id: 'base-1' },
+    properties: { id: { type: 'string' }, note: { type: 'string' } },
+  };
+  const base = { $ref: '#/components/schemas/Base' };
+
+  it('makes the properties of a single reference required', () => {
+    const { schema, schemas } = readBody(
+      { allOf: [base], required: ['id'] },
+      { Base }
+    );
+
+    expect(schema.name).toBe('Base');
+    expect(
+      resolveSchema(schema, schemas).properties?.map((field) => [
+        field.name,
+        field.required ?? false,
+      ])
+    ).toEqual([
+      ['id', true],
+      ['note', false],
+    ]);
+    expect(schemas.Base?.properties?.[0]?.required).toBeUndefined();
+  });
+
+  it('keeps the values of a part example and adds the other properties', () => {
+    const { schema, schemas } = readBody(
+      { allOf: [base, { properties: { extra: { type: 'integer' } } }] },
+      { Base }
+    );
+
+    expect(buildExample(schema, schemas)).toEqual({
+      id: 'base-1',
+      note: 'string',
+      extra: 0,
+    });
+  });
+
+  it('prefers the example of the whole schema', () => {
+    const { schema, schemas } = readBody(
+      {
+        allOf: [base, { properties: { extra: { type: 'integer' } } }],
+        example: { id: 'whole', extra: 3 },
+      },
+      { Base }
+    );
+
+    expect(buildExample(schema, schemas)).toEqual({ id: 'whole', extra: 3 });
+  });
+
+  it('keeps the example of a part when no other part has properties', () => {
+    const { schema, schemas } = readBody(
+      { allOf: [base, { description: 'Described' }] },
+      { Base }
+    );
+
+    expect(buildExample(schema, schemas)).toEqual({ id: 'base-1' });
+  });
+});
+
+describe('the constraints of a schema', () => {
+  it('uses a constant as the example, even a false one', () => {
+    const { schema, schemas } = readBody({
+      properties: {
+        resource: { type: 'string', const: 'accounts' },
+        strict: { type: 'boolean', const: false },
+      },
+    });
+
+    expect(buildExample(schema, schemas)).toEqual({
+      resource: 'accounts',
+      strict: false,
+    });
+  });
+
+  it.each([
+    ['3.0', { minimum: 5, exclusiveMinimum: true, exclusiveMaximum: false }],
+    ['3.1', { exclusiveMinimum: 5 }],
+  ])('reads an exclusive bound of OpenAPI %s', (_version, bounds) => {
+    const { schema, schemas } = readBody({ type: 'integer', ...bounds });
+
+    expect(schema).toEqual({ type: 'integer', exclusiveMinimum: 5 });
+    expect(buildExample(schema, schemas)).toBe(6);
+  });
+
+  it('keeps multipleOf and uniqueItems', () => {
+    expect(
+      readBody({
+        type: 'array',
+        uniqueItems: true,
+        items: { type: 'integer', multipleOf: 10 },
+      }).schema
+    ).toEqual({
+      type: 'array',
+      uniqueItems: true,
+      items: { type: 'integer', multipleOf: 10 },
+    });
+  });
+});
+
+describe('the examples of a content', () => {
+  it('leaves out an example that has only an external value', () => {
+    const { operation } = readOperation(
+      {
+        paths: {
+          '/entries': {
+            post: {
+              operationId: 'create',
+              requestBody: {
+                content: {
+                  'application/json': {
+                    examples: {
+                      external: { externalValue: 'https://example.com/a.json' },
+                      inline: { value: null },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+      'create'
+    )!;
+
+    expect(operation.requestBody!.contents[0]!.examples).toEqual([
+      { name: 'inline', value: null },
+    ]);
+  });
+});
