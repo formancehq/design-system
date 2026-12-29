@@ -2262,6 +2262,7 @@
       "title": "Doc Type Table",
       "description": "A table of properties with their type, default value and description.",
       "registryDependencies": [
+        "https://ds.formance.com/r/link-props.json",
         "https://ds.formance.com/r/badge.json",
         "https://ds.formance.com/r/table.json"
       ],
@@ -2277,7 +2278,7 @@
       "name": "link-props",
       "type": "registry:lib",
       "title": "Link Props",
-      "description": "The props of a link. An external URL opens in a new tab.",
+      "description": "The props of a link. An external URL opens in a new tab, and an unsafe one goes nowhere.",
       "files": [
         {
           "path": "registry/default/lib/link-props.ts",

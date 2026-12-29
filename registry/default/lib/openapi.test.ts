@@ -410,6 +410,70 @@ describe('an allOf', () => {
   });
 });
 
+describe('a reference with a structure next to it', () => {
+  const schemas = {
+    Base: {
+      type: 'object',
+      required: ['id'],
+      properties: { id: { type: 'string' } },
+    },
+  };
+  const base = { $ref: '#/components/schemas/Base' };
+  const extra = {
+    required: ['extra'],
+    properties: { extra: { type: 'integer' } },
+  };
+
+  it.each([
+    ['next to the reference', { ...base, ...extra }],
+    ['in the only part of an allOf', { allOf: [{ ...base, ...extra }] }],
+    ['in an allOf next to the reference', { ...base, allOf: [extra] }],
+  ])('keeps the properties of both %s', (_, schema) => {
+    const entry = readBody(schema, schemas);
+
+    expect(entry.schema.properties).toEqual([
+      { name: 'id', required: true, schema: { type: 'string' } },
+      { name: 'extra', required: true, schema: { type: 'integer' } },
+    ]);
+    expect(buildExample(entry.schema, entry.schemas)).toEqual({
+      id: 'string',
+      extra: 0,
+    });
+  });
+
+  it('keeps the values of a map', () => {
+    const { schema } = readBody(
+      { allOf: [base], additionalProperties: { type: 'integer' } },
+      schemas
+    );
+
+    expect(schema).toMatchObject({
+      properties: [{ name: 'id' }],
+      additionalProperties: { type: 'integer' },
+    });
+  });
+
+  it('stays a reference when it only closes the object', () => {
+    expect(
+      readBody({ ...base, additionalProperties: false }, schemas).schema
+    ).toEqual({ ref: 'Base', name: 'Base' });
+  });
+
+  it('stops when the schema contains itself', () => {
+    const node = { $ref: '#/components/schemas/Node' };
+    const { schema } = readBody(node, {
+      Node: {
+        type: 'object',
+        properties: {
+          child: { ...node, properties: { depth: { type: 'integer' } } },
+        },
+      },
+    });
+
+    expect(schema).toEqual({ ref: 'Node', name: 'Node' });
+  });
+});
+
 describe('two unions in an allOf', () => {
   const union = (...names: string[]) => ({
     oneOf: names.map((name) => ({ $ref: `#/components/schemas/${name}` })),

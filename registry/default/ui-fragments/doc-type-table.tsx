@@ -1,5 +1,6 @@
 import { type ComponentProps, type ReactNode } from 'react';
 
+import { getLinkProps } from '@/registry/default/lib/link-props';
 import { Badge } from '@/registry/default/ui/badge';
 import {
   Table,
@@ -62,7 +63,7 @@ function PropertyRow({
         <span className="text-sm">
           {typeHref ? (
             <a
-              href={typeHref}
+              {...getLinkProps(typeHref)}
               className="text-foreground underline underline-offset-4 hover:no-underline"
             >
               {type}
