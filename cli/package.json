@@ -1,6 +1,6 @@
 {
   "name": "@formance/ds",
-  "version": "0.8.5",
+  "version": "0.8.6",
   "description": "CLI for installing Formance design system components.",
   "type": "module",
   "bin": {
