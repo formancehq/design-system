@@ -59,7 +59,7 @@ export function AppCard({
         contentAlign === 'end' && 'flex flex-col',
         href !== undefined && [
           'transition-[border-color] hover:border-primary/40',
-          '[&_:is(a,button):not([data-slot=app-card-link])]:relative [&_:is(a,button):not([data-slot=app-card-link])]:z-2',
+          '[:where(&_:is(a,button):not([data-slot=app-card-link]))]:relative [:where(&_:is(a,button):not([data-slot=app-card-link]))]:z-2',
         ],
         className
       )}
