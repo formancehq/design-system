@@ -281,6 +281,73 @@ function readBody(schema: object, components: object = {}) {
   };
 }
 
+describe('a schema with the name __proto__', () => {
+  it.each([
+    ['simple', '{ "type": "string" }'],
+    ['recursive', '{ "$ref": "#/components/schemas/__proto__" }'],
+  ])('stays in the schemas that go to the client: %s', (_kind, child) => {
+    const { schemas } = readOperation(
+      JSON.parse(`{
+        "paths": { "/a": { "post": {
+          "operationId": "create",
+          "requestBody": { "content": { "application/json": {
+            "schema": { "$ref": "#/components/schemas/__proto__" }
+          } } }
+        } } },
+        "components": { "schemas": {
+          "__proto__": { "type": "object", "properties": { "child": ${child} } }
+        } }
+      }`),
+      'create'
+    )!;
+
+    expect(Object.getPrototypeOf(schemas)).toBe(Object.prototype);
+    expect(JSON.stringify(schemas)).toMatch(
+      /^{"__proto__":{"type":"object","properties":\[{"name":"child"/
+    );
+  });
+});
+
+describe('the example of a union with shared properties', () => {
+  const id = { type: 'string', example: 'pay_1' };
+
+  it.each([
+    ['next to the properties', { properties: { id } }],
+    ['in an allOf', { allOf: [{ type: 'object', properties: { id } }] }],
+  ])('has the fields of the first variant: %s', (_kind, base) => {
+    const { schema, schemas } = readBody({
+      ...base,
+      oneOf: [
+        { type: 'object', properties: { card: { type: 'string' } } },
+        { type: 'object', properties: { bank: { type: 'string' } } },
+      ],
+    });
+
+    expect(buildExample(schema, schemas)).toEqual({
+      id: 'pay_1',
+      card: 'string',
+    });
+  });
+
+  it('prefers the value of the variant for a property that both have', () => {
+    const { schema, schemas } = readBody({
+      properties: { type: { type: 'string' } },
+      oneOf: [{ properties: { type: { type: 'string', const: 'card' } } }],
+    });
+
+    expect(buildExample(schema, schemas)).toEqual({ type: 'card' });
+  });
+
+  it('keeps the shared properties when a variant has only constraints', () => {
+    const { schema, schemas } = readBody({
+      properties: { id },
+      oneOf: [{ required: ['id'] }],
+    });
+
+    expect(buildExample(schema, schemas)).toEqual({ id: 'pay_1' });
+  });
+});
+
 describe('an allOf', () => {
   const Base = {
     type: 'object',

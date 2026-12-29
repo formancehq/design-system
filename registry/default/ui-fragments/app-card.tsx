@@ -91,7 +91,13 @@ export function AppCard({
           <div className="flex items-center gap-2">
             {icon}
             {Icon && (
-              <Button variant={iconVariant} size="icon-md" notClickable>
+              <Button
+                variant={iconVariant}
+                size="icon-md"
+                notClickable
+                aria-hidden
+                tabIndex={-1}
+              >
                 <Icon />
               </Button>
             )}

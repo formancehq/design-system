@@ -370,7 +370,7 @@ function readType(node: TJson): Pick<TApiSchema, 'type' | 'nullable'> {
 }
 
 function createReader(document: TJson) {
-  const schemas: TApiSchemas = {};
+  const schemas = new Map<string, TApiSchema>();
   const components = toObject(toObject(document.components).schemas);
   const openKeys = new Map<string, string>();
   const recursiveKeys = new Set<string>();
@@ -400,7 +400,7 @@ function createReader(document: TJson) {
       return schema;
     }
 
-    schemas[key] = schema;
+    schemas.set(key, schema);
 
     return { ref: key, name };
   }
@@ -409,10 +409,10 @@ function createReader(document: TJson) {
     const target = toObject(components[key]);
     const required = toStrings(siblings.required);
 
-    if (!Object.hasOwn(schemas, key)) {
+    if (!schemas.has(key)) {
       // The entry exists before its fields are read, so a cycle ends here.
-      schemas[key] = {};
-      schemas[key] = readInline(target);
+      schemas.set(key, {});
+      schemas.set(key, readInline(target));
     }
 
     return {
@@ -566,7 +566,12 @@ function createReader(document: TJson) {
     });
   }
 
-  return { schemas, readParameters, readRequestBody, readResponses };
+  return {
+    getSchemas: (): TApiSchemas => Object.fromEntries(schemas),
+    readParameters,
+    readRequestBody,
+    readResponses,
+  };
 }
 
 function* iterateOperations(document: TJson) {
@@ -633,7 +638,7 @@ export function readOperation(
         requestBody: reader.readRequestBody(operation.requestBody),
         responses: reader.readResponses(operation.responses),
       },
-      schemas: reader.schemas,
+      schemas: reader.getSchemas(),
     };
   }
 
@@ -778,7 +783,7 @@ export function buildExample(
   }
 
   if (resolved.properties) {
-    return Object.fromEntries(
+    const shared = Object.fromEntries(
       resolved.properties
         .map((field) => ({
           ...field,
@@ -793,6 +798,11 @@ export function buildExample(
           buildExample(field.schema, schemas, direction, nextParents),
         ])
     );
+    const [variant] = resolved.variants ?? [];
+    const variantExample =
+      variant && buildExample(variant, schemas, direction, nextParents);
+
+    return isObject(variantExample) ? { ...shared, ...variantExample } : shared;
   }
 
   if (resolved.variants) {

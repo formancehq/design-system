@@ -37,10 +37,16 @@ type TFact = { label: string; value: string };
 
 const MAX_ENUM_VALUES = 8;
 
+/** Quotes a string when its spaces would not be visible. */
 function formatValue(value: unknown): string {
-  return typeof value === 'string' && value !== ''
-    ? value.trimEnd()
-    : JSON.stringify(value);
+  if (typeof value !== 'string') {
+    return JSON.stringify(value);
+  }
+
+  // A YAML block ends with a line break that is not part of the value.
+  const text = value.replace(/\n+$/, '');
+
+  return text === '' || text !== text.trim() ? JSON.stringify(value) : text;
 }
 
 function formatRange(min?: number, max?: number): string | undefined {
@@ -186,7 +192,9 @@ function SchemaEnum({ values }: { values: unknown[] }) {
     <div className="flex flex-wrap items-baseline gap-1.5 text-xs">
       <span className="text-muted-foreground">Values</span>
       {shown.map((value) => (
-        <SchemaCode key={formatValue(value)}>{formatValue(value)}</SchemaCode>
+        <SchemaCode key={JSON.stringify(value)}>
+          {formatValue(value)}
+        </SchemaCode>
       ))}
       {hiddenCount > 0 && (
         <Button
