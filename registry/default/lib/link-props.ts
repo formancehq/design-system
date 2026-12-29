@@ -5,7 +5,7 @@ type TLinkProps = {
 };
 
 function isExternalUrl(href: string): boolean {
-  return /^https?:\/\//i.test(href);
+  return /^(?:https?:)?\/\//i.test(href);
 }
 
 function getLinkProps(href: string): TLinkProps {
