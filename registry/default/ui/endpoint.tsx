@@ -4,7 +4,6 @@ export type TEndpointProps = {
   method?: string;
   statusCode?: number | string;
   path?: string;
-  colorMethod?: boolean;
   className?: string;
 };
 
@@ -59,7 +58,7 @@ function getStatusColor(
       return {
         text: 'text-muted-foreground',
         bg: 'bg-muted',
-        border: 'border-emerald-400',
+        border: 'border-muted-foreground/30',
       };
     case '4':
     case 'warning':
@@ -85,13 +84,7 @@ function getStatusColor(
   }
 }
 
-function Endpoint({
-  method,
-  statusCode,
-  path,
-  colorMethod = false,
-  className,
-}: TEndpointProps) {
+function Endpoint({ method, statusCode, path, className }: TEndpointProps) {
   const colors = getStatusColor(statusCode, method);
   const hasStatus = statusCode !== undefined;
   const hasPath = path !== undefined && path !== '';
@@ -112,8 +105,9 @@ function Endpoint({
         <span
           className={cn(
             'inline-flex items-center select-text leading-none py-1 px-2 rounded-l-xs bg-background text-foreground border uppercase tracking-wide',
-            methodIsLast ? 'rounded-r-xs' : 'border-r-0',
-            colorMethod &&
+            methodIsLast && 'rounded-r-xs',
+            hasStatus && 'border-r-0',
+            !hasStatus &&
               (METHOD_COLORS[method.toUpperCase()] ?? NEUTRAL_METHOD_COLOR)
           )}
         >
@@ -138,11 +132,7 @@ function Endpoint({
         <span
           className={cn(
             'inline-flex items-center select-text leading-none py-1 px-2 rounded-r-xs bg-muted/40 text-foreground border truncate',
-            hasStatus && 'border-l-0',
-            hasMethod &&
-              !hasStatus &&
-              'border-l-emerald-400 dark:border-l-border',
-            !hasMethod && !hasStatus && 'rounded-l-xs'
+            hasMethod || hasStatus ? 'border-l-0' : 'rounded-l-xs'
           )}
         >
           {path}

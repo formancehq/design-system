@@ -55,6 +55,6 @@ import { Endpoint } from '@/components/ui/endpoint'
 
 ### Method Colors
 
-Set `colorMethod` to color the method. The light theme also colors the background. Use it in a list of operations, where the color helps a person find a method. The color does not show a status: `statusCode` has its own colors.
+Without a `statusCode`, the method has a color, which helps a person find it in a list of operations. With a `statusCode`, the method is neutral and only the status has a color, so a red `DELETE` does not look like an error.
 
 <ComponentPreview name="endpoint-method-colors" />

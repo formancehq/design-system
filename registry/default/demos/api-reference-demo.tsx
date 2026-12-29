@@ -101,7 +101,7 @@ function OperationNav({
               className="flex w-full items-center gap-3 px-4 py-1.5 text-left text-sm outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-[current=page]:bg-muted"
             >
               <span className="w-14 shrink-0">
-                <Endpoint method={operation.method} colorMethod />
+                <Endpoint method={operation.method} />
               </span>
               <span className="truncate">{operation.summary}</span>
             </button>
