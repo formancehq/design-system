@@ -8,6 +8,7 @@ type TStepsProps = ComponentProps<'ol'>;
 function Steps({ className, ...props }: TStepsProps) {
   return (
     <ol
+      role="list"
       data-slot="steps"
       className={cn(
         'flex min-w-0 list-none flex-col [counter-reset:step]',
