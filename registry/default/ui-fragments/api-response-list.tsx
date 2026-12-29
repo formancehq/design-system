@@ -32,8 +32,7 @@ import {
 
 const STATUS_ORDER = '21345';
 
-// The description sits in a button, which cannot contain a link or a block.
-const INLINE_ELEMENTS = ['code', 'em', 'strong'];
+const ELEMENTS_ALLOWED_IN_BUTTON = ['code', 'em', 'strong'];
 
 function getStatusRank({ status }: TApiResponse): number {
   const rank = STATUS_ORDER.indexOf(status.charAt(0));
@@ -133,7 +132,10 @@ function ResponseHeading({
       <Endpoint statusCode={status} />
       {description && (
         <span className="min-w-0 wrap-anywhere [&_code]:rounded-sm [&_code]:bg-muted [&_code]:px-1 [&_code]:font-mono [&_code]:text-[0.875em]">
-          <ReactMarkdown allowedElements={INLINE_ELEMENTS} unwrapDisallowed>
+          <ReactMarkdown
+            allowedElements={ELEMENTS_ALLOWED_IN_BUTTON}
+            unwrapDisallowed
+          >
             {description}
           </ReactMarkdown>
         </span>
