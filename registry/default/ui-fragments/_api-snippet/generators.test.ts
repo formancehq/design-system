@@ -300,6 +300,14 @@ describe('values that need care', () => {
     );
   });
 
+  it('does not run a command that the base URL holds', () => {
+    const baseUrl = 'https://x"$(echo run)"`echo run`\\';
+    const operation = { ...request, baseUrl, path: '/v2' };
+
+    expect(shellWords(generateCurl(operation))).toContain(`${baseUrl}/v2`);
+    expect(shellWords(generateHttpie(operation))).toContain(`${baseUrl}/v2`);
+  });
+
   it('uses --head for a HEAD request without a body only', () => {
     const head = { ...request, method: 'HEAD' };
 

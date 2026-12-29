@@ -123,7 +123,9 @@ export function generateCurl(op: TResolvedOperation): string {
   const verb =
     op.method === 'HEAD' && !hasBody(op) ? '--head' : `-X ${op.method}`;
   const contentTypeHeader = `  -H ${shellDoubleQuote(`Content-Type: ${op.contentType ?? JSON_CONTENT_TYPE}`)}`;
-  const parts = [`curl ${usesDataUrlencode ? '-G' : verb} "${url}"`];
+  const parts = [
+    `curl ${usesDataUrlencode ? '-G' : verb} ${shellDoubleQuote(url)}`,
+  ];
   if (usesDataUrlencode)
     for (const [k, v] of op.query)
       parts.push(
@@ -146,7 +148,7 @@ export function generateCurl(op: TResolvedOperation): string {
 export function generateHttpie(op: TResolvedOperation): string {
   // HTTPie sends a request with a body as a POST when it has no verb.
   const verb = op.method === 'GET' && !hasBody(op) ? '' : `${op.method} `;
-  const parts = [`http ${verb}"${op.baseUrl}${op.path}"`];
+  const parts = [`http ${verb}${shellDoubleQuote(`${op.baseUrl}${op.path}`)}`];
   for (const [k, v] of op.query)
     parts.push(`  ${shellSingleQuote(formatValue(`${k}==`, v))}`);
   for (const [k, v] of Object.entries(op.headers))

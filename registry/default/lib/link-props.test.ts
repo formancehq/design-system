@@ -16,6 +16,16 @@ describe('getLinkProps', () => {
     });
   });
 
+  it.each([
+    'javascript:alert(1)',
+    'JavaScript:alert(1)',
+    ' java\nscript:alert(1)',
+    'data:text/html,<script>alert(1)</script>',
+    'vbscript:msgbox(1)',
+  ])('does not follow %j', (href) => {
+    expect(getLinkProps(href)).toEqual({ href: '#' });
+  });
+
   it.each(['/ledger', '#setup', './https://page', 'mailto:a@example.com'])(
     'keeps %s in the same tab',
     (href) => {

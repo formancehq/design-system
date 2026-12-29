@@ -198,6 +198,30 @@ function getSchemaKey({ $ref: ref }: TJson): string | undefined {
   return segment.includes('/') ? undefined : decodePointer(segment);
 }
 
+function hasContent(value: unknown): boolean {
+  return Object.keys(toObject(value)).length > 0;
+}
+
+/** Whether a schema adds fields of its own to the schema that it points to. */
+function hasOwnStructure(node: TJson): boolean {
+  return (
+    hasContent(node.properties) ||
+    hasContent(node.items) ||
+    hasContent(node.additionalProperties) ||
+    getVariants(node).length > 0
+  );
+}
+
+/** Reads a `$ref` with a structure next to it as an `allOf` of the two. */
+function splitReference(node: TJson): TJson {
+  const { $ref: ref, allOf, ...siblings } = node;
+  const parts = toObjects(allOf);
+
+  return typeof ref === 'string' && (hasOwnStructure(node) || parts.length > 0)
+    ? { ...siblings, allOf: [{ $ref: ref }, ...parts] }
+    : node;
+}
+
 function getComponentName(document: TJson, node: TJson): string | undefined {
   const key = getSchemaKey(node);
 
@@ -275,7 +299,8 @@ function spreadPartExamples(merged: TJson, parts: TJson[], own: TJson): TJson {
 }
 
 /** Merges the parts of an `allOf`, at any depth, into one schema. */
-function mergeAllOf(document: TJson, node: TJson, seen: string[] = []): TJson {
+function mergeAllOf(document: TJson, raw: TJson, seen: string[] = []): TJson {
+  const node = splitReference(raw);
   const ref = typeof node.$ref === 'string' ? node.$ref : undefined;
 
   if (ref && seen.includes(ref)) {
@@ -423,7 +448,8 @@ function createReader(document: TJson) {
     };
   }
 
-  function readSchema(node: TJson): TApiSchema {
+  function readSchema(raw: TJson): TApiSchema {
+    const node = splitReference(raw);
     const key = getSchemaKey(node);
 
     if (key !== undefined) {
@@ -431,10 +457,13 @@ function createReader(document: TJson) {
     }
 
     const parts = toObjects(node.allOf);
-    const onlyKey = parts.length === 1 && getSchemaKey(parts[0]!);
+    const onlyKey =
+      parts.length === 1 &&
+      splitReference(parts[0]!) === parts[0] &&
+      getSchemaKey(parts[0]!);
 
     // The usual way to add a description to a `$ref` in OpenAPI 3.0.
-    if (onlyKey && !node.properties) {
+    if (onlyKey && !hasOwnStructure(node)) {
       return readReference(onlyKey, node);
     }
 
