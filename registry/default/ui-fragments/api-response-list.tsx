@@ -1,5 +1,7 @@
 'use client';
 
+import ReactMarkdown from 'react-markdown';
+
 import { cn } from '@/lib/utils';
 import { isJsonMediaType, toBodyText } from '@/registry/default/lib/json-text';
 import {
@@ -29,6 +31,9 @@ import {
 } from '@/registry/default/ui/tabs';
 
 const STATUS_ORDER = '21345';
+
+// The description sits in a button, which cannot contain a link or a block.
+const INLINE_ELEMENTS = ['code', 'em', 'strong'];
 
 function getStatusRank({ status }: TApiResponse): number {
   const rank = STATUS_ORDER.indexOf(status.charAt(0));
@@ -127,7 +132,11 @@ function ResponseHeading({
     <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-1 text-sm font-normal [font-variation-settings:normal]">
       <Endpoint statusCode={status} />
       {description && (
-        <span className="min-w-0 wrap-anywhere">{description}</span>
+        <span className="min-w-0 wrap-anywhere [&_code]:rounded-sm [&_code]:bg-muted [&_code]:px-1 [&_code]:font-mono [&_code]:text-[0.875em]">
+          <ReactMarkdown allowedElements={INLINE_ELEMENTS} unwrapDisallowed>
+            {description}
+          </ReactMarkdown>
+        </span>
       )}
       <span className="text-xs wrap-anywhere text-muted-foreground sm:ml-auto">
         {mediaTypes || 'No content'}

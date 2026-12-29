@@ -269,6 +269,62 @@ describe('a GET with a body', () => {
   });
 });
 
+describe('values that need care', () => {
+  const request: TResolvedOperation = { ...listAccounts, query: [] };
+
+  it('encodes a path value and keeps the colons of an account', () => {
+    const { path } = resolveOperation(
+      { method: 'GET', path: '/accounts/{address}', pathParams: ['address'] },
+      { params: { address: 'users:a/b $& "c"' } }
+    );
+
+    expect(path).toBe('/accounts/users:a%2Fb%20%24%26%20%22c%22');
+  });
+
+  it('keeps the special characters of a header value, but reads a variable', () => {
+    const headers = {
+      'Idempotency-Key': 'a"b`date`$(date)$c\\d',
+      Authorization: 'Bearer $FORMANCE_API_URL ${FORMANCE_API_URL}',
+    };
+
+    expect(shellWords(generateCurl({ ...request, headers }))).toEqual([
+      '-G',
+      '$FORMANCE_API_URL/api/ledger/v2/main/accounts',
+      '-H',
+      `Idempotency-Key: ${headers['Idempotency-Key']}`,
+      '-H',
+      'Authorization: Bearer $FORMANCE_API_URL $FORMANCE_API_URL',
+    ]);
+    expect(shellWords(generateHttpie({ ...request, headers }))).toContain(
+      `Idempotency-Key:${headers['Idempotency-Key']}`
+    );
+  });
+
+  it('uses --head for a HEAD request without a body only', () => {
+    const head = { ...request, method: 'HEAD' };
+
+    expect(generateCurl(head)).toContain('curl --head "');
+    expect(generateCurl({ ...head, body: {} })).toContain('curl -X HEAD "');
+  });
+
+  it('sends the media type of the body', () => {
+    const upload: TResolvedOperation = {
+      ...createTransaction,
+      headers: {},
+      body: 'text',
+      contentType: 'application/octet-stream',
+    };
+
+    expect(generateCurl(upload)).toContain(
+      `  -H "Content-Type: application/octet-stream"`
+    );
+    expect(generateCurl(upload)).not.toContain('application/json');
+    expect(generateHttpie(upload)).toContain(
+      `  "Content-Type:application/octet-stream"`
+    );
+  });
+});
+
 describe('a body that is JSON text', () => {
   const request: TResolvedOperation = {
     ...createTransaction,

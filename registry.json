@@ -2062,6 +2062,7 @@
       "type": "registry:component",
       "title": "API Response List",
       "description": "The documented responses of an API operation by status code, with their headers, body schema and example.",
+      "dependencies": ["react-markdown"],
       "registryDependencies": [
         "https://ds.formance.com/r/openapi.json",
         "https://ds.formance.com/r/json-text.json",
@@ -2216,7 +2217,10 @@
       "title": "Doc Page Nav",
       "description": "The links to the previous and next pages, at the bottom of a page.",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["https://ds.formance.com/r/item.json"],
+      "registryDependencies": [
+        "https://ds.formance.com/r/item.json",
+        "https://ds.formance.com/r/link-props.json"
+      ],
       "files": [
         {
           "path": "registry/default/ui-fragments/doc-page-nav.tsx",

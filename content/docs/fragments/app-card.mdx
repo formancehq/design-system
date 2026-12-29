@@ -39,6 +39,14 @@ For empty states, see [`Empty`](/docs/components/empty) and its `muted` variant.
   <ComponentPreview name="app-card-link" />
 </Section>
 
+In a Next.js app, set `linkComponent` to `Link`, so that an internal link does not reload the page:
+
+```tsx
+import Link from 'next/link';
+
+<AppCard title="Ledger" href="/modules/ledger" linkComponent={Link} />;
+```
+
 ## API reference
 
 ### AppCard
@@ -47,9 +55,11 @@ For empty states, see [`Empty`](/docs/components/empty) and its `muted` variant.
 | --------------- | ---------------------- | --------- | --------------------------------------------------------------------------- |
 | `title`         | `string`               | -         | The card title. It is required with `href`, because it names the link.      |
 | `href`          | `string`               | -         | Makes the whole card a link.                                                |
+| `linkComponent` | `ElementType`          | `"a"`     | The component of the link, for example the `Link` of Next.js. It gets `href`, `target` and `rel`. |
 | `description`   | `string`               | -         | The text below the title.                                                   |
 | `appIcon`       | `LucideIcon`           | -         | The icon before the title.                                                  |
-| `iconVariant`   | `TButtonProps['variant']` | -      | The colour of the icon.                                                     |
+| `iconVariant`   | `TButtonProps['variant']` | -      | The colour of `appIcon`.                                                    |
+| `icon`          | `ReactNode`            | -         | Your own icon before the title, as it is. Use it instead of `appIcon`.      |
 | `headerAction`  | `ReactNode`            | -         | The action at the right of the header. It is hidden when `isEmpty` is set.  |
 | `headerContent` | `ReactNode`            | -         | More content next to the title, for example a badge.                        |
 | `footer`        | `ReactNode`            | -         | The content below the card content, for example a `CardFooter`.             |

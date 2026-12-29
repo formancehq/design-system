@@ -24,7 +24,7 @@ npx shadcn@latest add @formance/doc-page-nav
 <Step>Install the components that it uses:</Step>
 
 ```bash
-npx shadcn@latest add @formance/item
+npx shadcn@latest add @formance/item @formance/link-props
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -52,6 +52,8 @@ import { DocPageNav } from '@/components/ui-fragments/doc-page-nav';
 />
 ```
 
+In a Next.js app, set `linkComponent` to the `Link` of `next/link`, so that a link does not reload the page.
+
 The links stack when the container is narrow. Without `previous` and `next`, the component renders nothing.
 
 ## Examples
@@ -74,5 +76,6 @@ It also accepts the props of a `nav`.
 | ------------ | --------------------------------- | --------------------------- | ---------------------------------- |
 | `previous`   | `{ title: string; href: string }` | -                           | The link to the previous page.     |
 | `next`       | `{ title: string; href: string }` | -                           | The link to the next page.         |
+| `linkComponent` | `ElementType`                  | `"a"`                       | The component of the links. It gets `href` and `rel`. |
 | `aria-label` | `string`                          | `"Previous and next pages"` | The label of the navigation.       |
 | `className`  | `string`                          | -                           | More classes for the navigation.   |

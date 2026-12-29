@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { ComponentProps } from 'react';
 
 import { cn } from '@/lib/utils';
+import type { TLinkComponent } from '@/registry/default/lib/link-props';
 import {
   Item,
   ItemContent,
@@ -18,9 +19,16 @@ type TDocPageNavLink = {
 type TDocPageNavProps = Omit<ComponentProps<'nav'>, 'children'> & {
   previous?: TDocPageNavLink;
   next?: TDocPageNavLink;
+  linkComponent?: TLinkComponent;
 };
 
-function DocPageNav({ previous, next, className, ...props }: TDocPageNavProps) {
+function DocPageNav({
+  previous,
+  next,
+  linkComponent: LinkComponent = 'a',
+  className,
+  ...props
+}: TDocPageNavProps) {
   if (!previous && !next) {
     return null;
   }
@@ -38,7 +46,7 @@ function DocPageNav({ previous, next, className, ...props }: TDocPageNavProps) {
             variant="outline"
             size="sm"
             className="flex-nowrap"
-            render={<a href={previous.href} rel="prev" />}
+            render={<LinkComponent href={previous.href} rel="prev" />}
           >
             <ItemMedia className="text-muted-foreground">
               <ArrowLeft aria-hidden className="size-4" />
@@ -56,7 +64,7 @@ function DocPageNav({ previous, next, className, ...props }: TDocPageNavProps) {
             variant="outline"
             size="sm"
             className="flex-nowrap @md:col-start-2"
-            render={<a href={next.href} rel="next" />}
+            render={<LinkComponent href={next.href} rel="next" />}
           >
             <ItemContent className="min-w-0 items-end text-right">
               <ItemDescription>Next</ItemDescription>

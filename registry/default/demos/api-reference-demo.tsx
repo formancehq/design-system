@@ -40,7 +40,7 @@ const BASE_URL = '$FORMANCE_API_URL';
 
 function toRequest(
   { operation }: TApiOperationEntry,
-  { parameters, body }: TApiRequestFormValue
+  { parameters, body, mediaType }: TApiRequestFormValue
 ): TResolvedOperation {
   const valuesIn = (location: string) =>
     operation.parameters
@@ -61,6 +61,7 @@ function toRequest(
     query: valuesIn('query'),
     headers: Object.fromEntries(valuesIn('header')),
     body: body.trim() || undefined,
+    contentType: mediaType,
   };
 }
 

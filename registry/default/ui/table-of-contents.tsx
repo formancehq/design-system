@@ -97,6 +97,7 @@ function SidebarTableOfContents({
                 // "you are here" mark, quiet enough to sit beside prose.
                 'block border-l-2 pl-3 text-sm no-underline transition-colors',
                 heading.level > 2 && 'pl-6',
+                heading.level > 3 && 'pl-9',
                 activeId === heading.id
                   ? 'border-primary font-medium text-foreground'
                   : 'border-transparent text-muted-foreground hover:text-foreground'

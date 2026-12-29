@@ -20,6 +20,8 @@ export type TResolvedOperation = {
   headers: Record<string, string>;
   body?: unknown;
   bodyFile?: string;
+  /** The media type of the body. It is JSON by default. */
+  contentType?: string;
   rawArgs?: string;
   pathParams?: Record<string, string>;
   sdk?: { module: string; method: string };
@@ -30,12 +32,14 @@ export type TResolveOperationInput = {
   query?: [string, unknown][];
   body?: unknown;
   bodyFile?: string;
+  contentType?: string;
   rawArgs?: string;
   baseUrl?: string;
   headers?: Record<string, string>;
 };
 
 const MAX_COMPACT_LENGTH = 80;
+const JSON_CONTENT_TYPE = 'application/json';
 
 export function resolvePathParams(
   path: string,
@@ -44,7 +48,10 @@ export function resolvePathParams(
   if (!params) return path;
   let resolved = path;
   for (const [k, v] of Object.entries(params))
-    resolved = resolved.replace(`{${k}}`, v);
+    resolved = resolved.replace(`{${k}}`, () =>
+      // `:` is valid in a path and separates the parts of an account.
+      encodeURIComponent(v).replaceAll('%3A', ':')
+    );
 
   return resolved;
 }
@@ -56,6 +63,7 @@ export function resolveOperation(
     query = [],
     body,
     bodyFile,
+    contentType,
     rawArgs,
     baseUrl = '$FORMANCE_API_URL',
     headers = {},
@@ -69,6 +77,7 @@ export function resolveOperation(
     headers,
     body,
     bodyFile,
+    contentType,
     rawArgs,
     pathParams: params,
     sdk: operation.sdk,
@@ -77,6 +86,11 @@ export function resolveOperation(
 
 function shellSingleQuote(value: string): string {
   return `'${value.replace(/'/g, `'\\''`)}'`;
+}
+
+/** Escapes what the shell reads in double quotes, except `$NAME` and `${NAME}`. */
+function shellDoubleQuote(value: string): string {
+  return `"${value.replace(/[\\"`]|\$(?![A-Z]|\{[A-Z][A-Z0-9_]*\})/g, '\\$&')}"`;
 }
 
 function formatValue(label: string, value: unknown): string {
@@ -104,21 +118,24 @@ export function generateCurl(op: TResolvedOperation): string {
     usesDataUrlencode || !queryString
       ? `${op.baseUrl}${op.path}`
       : `${op.baseUrl}${op.path}${op.path.includes('?') ? '&' : '?'}${queryString}`;
-  const parts = [
-    usesDataUrlencode ? `curl -G "${url}"` : `curl -X ${op.method} "${url}"`,
-  ];
+  // With `-X HEAD`, curl waits for a body that never comes. It refuses `--head`
+  // with a body.
+  const verb =
+    op.method === 'HEAD' && !hasBody(op) ? '--head' : `-X ${op.method}`;
+  const contentTypeHeader = `  -H ${shellDoubleQuote(`Content-Type: ${op.contentType ?? JSON_CONTENT_TYPE}`)}`;
+  const parts = [`curl ${usesDataUrlencode ? '-G' : verb} "${url}"`];
   if (usesDataUrlencode)
     for (const [k, v] of op.query)
       parts.push(
         `  --data-urlencode ${shellSingleQuote(formatValue(`${k}=`, v))}`
       );
   for (const [k, v] of Object.entries(op.headers))
-    parts.push(`  -H "${k}: ${v}"`);
+    parts.push(`  -H ${shellDoubleQuote(`${k}: ${v}`)}`);
   if (op.bodyFile) {
-    parts.push(`  -H "Content-Type: application/json"`);
+    parts.push(contentTypeHeader);
     parts.push(`  -d @${shellSingleQuote(op.bodyFile)}`);
   } else if (op.body !== undefined) {
-    parts.push(`  -H "Content-Type: application/json"`);
+    parts.push(contentTypeHeader);
     parts.push(`  -d ${shellSingleQuote(formatValue('', op.body))}`);
   }
   if (op.rawArgs) parts.push(`  ${op.rawArgs}`);
@@ -132,7 +149,10 @@ export function generateHttpie(op: TResolvedOperation): string {
   const parts = [`http ${verb}"${op.baseUrl}${op.path}"`];
   for (const [k, v] of op.query)
     parts.push(`  ${shellSingleQuote(formatValue(`${k}==`, v))}`);
-  for (const [k, v] of Object.entries(op.headers)) parts.push(`  "${k}:${v}"`);
+  for (const [k, v] of Object.entries(op.headers))
+    parts.push(`  ${shellDoubleQuote(`${k}:${v}`)}`);
+  if (hasBody(op) && op.contentType && op.contentType !== JSON_CONTENT_TYPE)
+    parts.push(`  ${shellDoubleQuote(`Content-Type:${op.contentType}`)}`);
   if (op.bodyFile) parts.push(`  < ${shellSingleQuote(op.bodyFile)}`);
   else if (
     typeof op.body === 'object' &&

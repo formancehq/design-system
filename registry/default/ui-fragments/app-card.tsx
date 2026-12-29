@@ -1,9 +1,13 @@
-import { ExternalLink, LucideIcon } from 'lucide-react';
+import { ExternalLink, type LucideIcon } from 'lucide-react';
 import { Children } from 'react';
 
 import { cn } from '@/lib/utils';
-import { getLinkProps, isExternalUrl } from '@/registry/default/lib/link-props';
-import { Button, TButtonProps } from '@/registry/default/ui/button';
+import {
+  getLinkProps,
+  isExternalUrl,
+  type TLinkComponent,
+} from '@/registry/default/lib/link-props';
+import { Button, type TButtonProps } from '@/registry/default/ui/button';
 import {
   Card,
   CardAction,
@@ -21,9 +25,11 @@ type TAppCardLink =
   | { href?: undefined; title?: string };
 
 export type TAppCardProps = {
+  linkComponent?: TLinkComponent;
   description?: string;
   iconVariant?: TButtonProps['variant'];
   appIcon?: LucideIcon;
+  icon?: React.ReactNode;
   footer?: React.ReactNode;
   headerAction?: React.ReactNode;
   headerContent?: React.ReactNode;
@@ -36,7 +42,9 @@ export function AppCard({
   title,
   description,
   href,
+  linkComponent: LinkComponent = 'a',
   appIcon,
+  icon,
   iconVariant,
   children,
   footer,
@@ -49,7 +57,7 @@ export function AppCard({
 }: TAppCardProps) {
   const Icon = appIcon;
   const hasHeader =
-    title || description || appIcon || headerAction || headerContent;
+    title || description || appIcon || icon || headerAction || headerContent;
   const hasContent = Children.toArray(children).length > 0;
   const isExternal = href !== undefined && isExternalUrl(href);
 
@@ -66,7 +74,7 @@ export function AppCard({
       {...cardProps}
     >
       {href !== undefined && (
-        <a
+        <LinkComponent
           {...getLinkProps(href)}
           data-slot="app-card-link"
           aria-label={isExternal ? `${title} (opens in a new tab)` : title}
@@ -81,6 +89,7 @@ export function AppCard({
           )}
         >
           <div className="flex items-center gap-2">
+            {icon}
             {Icon && (
               <Button variant={iconVariant} size="icon-md" notClickable>
                 <Icon />
@@ -97,7 +106,7 @@ export function AppCard({
               />
             )}
           </div>
-          <CardDescription>{description}</CardDescription>
+          {description && <CardDescription>{description}</CardDescription>}
           {headerAction && !isEmpty && <CardAction>{headerAction}</CardAction>}
         </CardHeader>
       )}
