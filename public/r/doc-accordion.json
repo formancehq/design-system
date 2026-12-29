@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "doc-accordion",
+  "title": "Doc Accordion",
+  "description": "One framed section of a documentation page that opens and closes.",
+  "registryDependencies": [
+    "https://ds.formance.com/r/doc-body.json",
+    "https://ds.formance.com/r/accordion.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui-fragments/doc-accordion.tsx",
+      "content": "import type { ComponentProps } from 'react';\n\nimport { cn } from '@/lib/utils';\nimport { DocBody } from '@/registry/default/ui-fragments/doc-body';\nimport {\n  Accordion,\n  AccordionContent,\n  AccordionItem,\n  AccordionTrigger,\n} from '@/registry/default/ui/accordion';\n\nconst ITEM = 'item';\n\ntype TDocAccordionProps = Omit<\n  ComponentProps<typeof Accordion>,\n  'title' | 'value' | 'defaultValue' | 'multiple'\n> & {\n  title: string;\n  defaultOpen?: boolean;\n};\n\nfunction DocAccordion({\n  title,\n  defaultOpen = false,\n  className,\n  children,\n  ...props\n}: TDocAccordionProps) {\n  return (\n    <Accordion\n      hiddenUntilFound\n      defaultValue={defaultOpen ? [ITEM] : []}\n      data-slot=\"doc-accordion\"\n      className={cn(\n        'min-w-0 border bg-card [[data-slot=doc-accordion]+&]:-mt-px',\n        className\n      )}\n      {...props}\n    >\n      <AccordionItem value={ITEM}>\n        <AccordionTrigger className=\"not-typeset cursor-pointer px-4 py-3 text-foreground hover:bg-muted/40 hover:no-underline focus-visible:ring-inset\">\n          <span className=\"min-w-0 wrap-anywhere\">{title}</span>\n        </AccordionTrigger>\n        <AccordionContent className=\"px-4 pt-1 leading-relaxed text-muted-foreground\">\n          <DocBody>{children}</DocBody>\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n\nexport { DocAccordion, type TDocAccordionProps };\n",
+      "type": "registry:component",
+      "target": "components/ui-fragments/doc-accordion.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

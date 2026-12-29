@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "doc-banner",
+  "title": "Doc Banner",
+  "description": "A full-width notice for a documentation page, which the reader can dismiss.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://ds.formance.com/r/doc-body.json",
+    "https://ds.formance.com/r/alert.json",
+    "https://ds.formance.com/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui-fragments/doc-banner.tsx",
+      "content": "'use client';\n\nimport { Info, TriangleAlert, X } from 'lucide-react';\nimport { type ComponentProps, useSyncExternalStore } from 'react';\n\nimport { cn } from '@/lib/utils';\nimport {\n  dismiss,\n  isDismissed,\n  subscribe,\n} from '@/registry/default/ui-fragments/_doc-banner/dismissal';\nimport { DocBody } from '@/registry/default/ui-fragments/doc-body';\nimport { Alert, AlertAction } from '@/registry/default/ui/alert';\nimport { Button } from '@/registry/default/ui/button';\n\ntype TDocBannerProps = ComponentProps<'div'> & {\n  type?: 'info' | 'warning';\n  /** Makes the banner dismissible. The browser remembers the dismissal by this id. */\n  id?: string;\n};\n\nfunction DocBanner({\n  type = 'info',\n  id,\n  className,\n  children,\n  ...props\n}: TDocBannerProps) {\n  const isHidden = useSyncExternalStore(\n    subscribe,\n    () => (id ? isDismissed(id) : false),\n    () => false\n  );\n\n  if (isHidden) {\n    return null;\n  }\n\n  const Icon = type === 'warning' ? TriangleAlert : Info;\n\n  return (\n    <Alert\n      banner\n      variant={type}\n      role=\"note\"\n      aria-label={type === 'warning' ? 'Warning' : 'Info'}\n      data-slot=\"doc-banner\"\n      className={cn(\n        'leading-relaxed [&>svg]:translate-y-[calc((1lh-100%)/2)]',\n        id && 'pr-12',\n        className\n      )}\n      {...props}\n    >\n      <Icon />\n      <DocBody className=\"col-start-2\">{children}</DocBody>\n      {id && (\n        <AlertAction className=\"not-typeset\">\n          <Button\n            variant=\"ghost\"\n            size=\"icon-sm\"\n            aria-label=\"Dismiss\"\n            onClick={() => dismiss(id)}\n          >\n            <X />\n          </Button>\n        </AlertAction>\n      )}\n    </Alert>\n  );\n}\n\nexport { DocBanner, type TDocBannerProps };\n",
+      "type": "registry:component",
+      "target": "components/ui-fragments/doc-banner.tsx"
+    },
+    {
+      "path": "registry/default/ui-fragments/_doc-banner/dismissal.ts",
+      "content": "const STORAGE_PREFIX = 'docs-banner-dismissed:';\n\nconst dismissedIds = new Set<string>();\nconst listeners = new Set<() => void>();\n\nfunction subscribe(listener: () => void) {\n  listeners.add(listener);\n  window.addEventListener('storage', listener);\n\n  return () => {\n    listeners.delete(listener);\n    window.removeEventListener('storage', listener);\n  };\n}\n\nfunction isDismissed(id: string): boolean {\n  if (dismissedIds.has(id)) {\n    return true;\n  }\n\n  try {\n    return localStorage.getItem(STORAGE_PREFIX + id) === '1';\n  } catch {\n    return false;\n  }\n}\n\nfunction dismiss(id: string) {\n  dismissedIds.add(id);\n\n  try {\n    localStorage.setItem(STORAGE_PREFIX + id, '1');\n  } catch {\n    // Storage can be blocked or full: the banner stays hidden for this visit.\n  }\n\n  listeners.forEach((listener) => listener());\n}\n\nexport { dismiss, isDismissed, subscribe };\n",
+      "type": "registry:component",
+      "target": "components/ui-fragments/_doc-banner/dismissal.ts"
+    }
+  ],
+  "type": "registry:component"
+}

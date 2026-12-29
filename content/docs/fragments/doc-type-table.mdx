@@ -1,0 +1,100 @@
+<ComponentPreview name="doc-type-table" peekCode />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @formance/doc-type-table
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the components that it uses:</Step>
+
+```bash
+npx shadcn@latest add @formance/badge @formance/table
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="doc-type-table" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { DocTypeTable } from '@/components/ui-fragments/doc-type-table';
+```
+
+```tsx
+<DocTypeTable
+  properties={{
+    source: {
+      type: 'string',
+      required: true,
+      description: 'The account that sends the funds.',
+    },
+    pageSize: { type: 'number', defaultValue: '15' },
+  }}
+/>
+```
+
+The table scrolls in its frame when it is wider than the page. For the schema of an API, use [`ApiSchemaTree`](/docs/fragments/api-schema-tree).
+
+## Examples
+
+<Section
+  title="Types"
+  level={3}
+  description="Link a type to its page, or add a short note below it."
+>
+  <ComponentPreview name="doc-type-table-types" />
+</Section>
+
+<Section
+  title="Deprecated"
+  level={3}
+  description="A deprecated property has a line through its name and a badge."
+>
+  <ComponentPreview name="doc-type-table-deprecated" />
+</Section>
+
+## API reference
+
+### DocTypeTable
+
+| Prop         | Type                               | Default | Description                                       |
+| ------------ | ---------------------------------- | ------- | ------------------------------------------------- |
+| `properties` | `Record<string, TDocTypeProperty>` | -       | The properties by name, in the order of the rows. |
+| `className`  | `string`                           | -       | More classes for the root.                        |
+
+### TDocTypeProperty
+
+| Prop              | Type        | Default | Description                                |
+| ----------------- | ----------- | ------- | ------------------------------------------ |
+| `type`            | `string`    | -       | The type of the property.                  |
+| `typeHref`        | `string`    | -       | The page that documents the type.          |
+| `typeDescription` | `string`    | -       | A short note below the type.               |
+| `defaultValue`    | `string`    | -       | The default value.                         |
+| `description`     | `ReactNode` | -       | What the property does.                    |
+| `required`        | `boolean`   | `false` | Shows the word "required" after the name.  |
+| `deprecated`      | `boolean`   | `false` | Shows a "deprecated" badge after the name. |

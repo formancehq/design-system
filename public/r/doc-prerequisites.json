@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "doc-prerequisites",
+  "title": "Doc Prerequisites",
+  "description": "A framed list of what the reader needs before a guide.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://ds.formance.com/r/link-props.json",
+    "https://ds.formance.com/r/doc-body.json",
+    "https://ds.formance.com/r/item.json",
+    "https://ds.formance.com/r/section-label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui-fragments/doc-prerequisites.tsx",
+      "content": "import { ChevronRight, Dot, ExternalLink, type LucideIcon } from 'lucide-react';\nimport type { ComponentProps } from 'react';\n\nimport { cn } from '@/lib/utils';\nimport { getLinkProps, isExternalUrl } from '@/registry/default/lib/link-props';\nimport { DocBody } from '@/registry/default/ui-fragments/doc-body';\nimport {\n  Item,\n  ItemActions,\n  ItemContent,\n  ItemMedia,\n} from '@/registry/default/ui/item';\nimport { SectionLabel } from '@/registry/default/ui/section-label';\n\ntype TDocPrerequisitesProps = Omit<ComponentProps<'div'>, 'title'> & {\n  title?: string;\n};\n\nfunction DocPrerequisites({\n  title = 'Prerequisites',\n  className,\n  children,\n  ...props\n}: TDocPrerequisitesProps) {\n  return (\n    <div\n      data-slot=\"doc-prerequisites\"\n      className={cn(\n        'overflow-hidden rounded-lg border bg-card text-card-foreground',\n        className\n      )}\n      {...props}\n    >\n      <SectionLabel className=\"not-typeset border-b bg-muted/50 px-4 py-2\">\n        {title}\n      </SectionLabel>\n      <ul aria-label={title} className=\"divide-y\">\n        {children}\n      </ul>\n    </div>\n  );\n}\n\ntype TDocPrerequisiteProps = ComponentProps<'li'> & {\n  /** A dot shows when there is no icon. */\n  icon?: LucideIcon;\n  /** Makes the row a link. An `http(s)` URL opens in a new tab. */\n  href?: string;\n};\n\nfunction DocPrerequisite({\n  icon: Icon = Dot,\n  href,\n  children,\n  ...props\n}: TDocPrerequisiteProps) {\n  const isExternal = href !== undefined && isExternalUrl(href);\n  const LinkIcon = isExternal ? ExternalLink : ChevronRight;\n\n  return (\n    <li data-slot=\"doc-prerequisite\" {...props}>\n      <Item\n        size=\"sm\"\n        className=\"flex-nowrap rounded-none focus-visible:ring-inset\"\n        render={href ? <a {...getLinkProps(href)} /> : undefined}\n      >\n        <ItemMedia variant=\"icon\" className=\"not-typeset text-muted-foreground\">\n          <Icon aria-hidden />\n        </ItemMedia>\n        <ItemContent className=\"min-w-0\">\n          <DocBody>{children}</DocBody>\n        </ItemContent>\n        {href && (\n          <ItemActions className=\"not-typeset text-muted-foreground\">\n            <LinkIcon aria-hidden className=\"size-4\" />\n            {isExternal && (\n              <span className=\"sr-only\">(opens in a new tab)</span>\n            )}\n          </ItemActions>\n        )}\n      </Item>\n    </li>\n  );\n}\n\nexport {\n  DocPrerequisite,\n  DocPrerequisites,\n  type TDocPrerequisiteProps,\n  type TDocPrerequisitesProps,\n};\n",
+      "type": "registry:component",
+      "target": "components/ui-fragments/doc-prerequisites.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

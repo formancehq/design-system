@@ -1,0 +1,91 @@
+<ComponentPreview name="doc-config" peekCode />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @formance/doc-config
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the components that it uses:</Step>
+
+```bash
+npx shadcn@latest add @formance/doc-body @formance/card
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="doc-config" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { DocConfig } from '@/components/ui-fragments/doc-config';
+```
+
+```tsx
+<DocConfig
+  setting="ledger.schema-enforcement-mode"
+  type="string"
+  defaultValue="audit"
+  description="Sets what the ledger does with a transaction that does not match the schema."
+>
+  <CodeSnippet code={manifest} language="yaml" bordered={false} />
+</DocConfig>
+```
+
+The children show how to change the setting. A `CodeSnippet` that is the only child fills the frame: set `bordered={false}` on it, because the frame has a border.
+
+## Examples
+
+<Section
+  title="Note"
+  level={3}
+  description="Pass text when there is no code to show."
+>
+  <ComponentPreview name="doc-config-note" />
+</Section>
+
+<Section
+  title="Header Only"
+  level={3}
+  description="Without children, only the header shows."
+>
+  <ComponentPreview name="doc-config-header-only" />
+</Section>
+
+## API reference
+
+### DocConfig
+
+| Prop           | Type        | Default | Description                 |
+| -------------- | ----------- | ------- | --------------------------- |
+| `setting`      | `string`    | -       | The key of the setting.     |
+| `type`         | `string`    | -       | The type of the value.      |
+| `defaultValue` | `string`    | -       | The default value.          |
+| `example`      | `string`    | -       | An example value.           |
+| `description`  | `string`    | -       | What the setting does.      |
+| `children`     | `ReactNode` | -       | A code block or a note.     |
+| `className`    | `string`    | -       | More classes for the frame. |

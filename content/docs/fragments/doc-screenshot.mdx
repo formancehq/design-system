@@ -1,0 +1,83 @@
+<ComponentPreview name="doc-screenshot" peekCode />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @formance/doc-screenshot
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="doc-screenshot" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { DocScreenshot } from '@/components/ui-fragments/doc-screenshot';
+```
+
+```tsx
+<DocScreenshot
+  src="/images/ledger-transactions.svg"
+  alt="A table of three ledger transactions"
+  width={1280}
+  height={480}
+  caption="The transactions of a ledger."
+  product="ledger"
+  version="v2.3"
+  date="2026-01"
+/>
+```
+
+The image loads when the reader comes near it. Set `width` and `height` to the size of the file: the browser then keeps the space, and the page does not move.
+
+## Examples
+
+<Section
+  title="Caption only"
+  level={3}
+  description="The metadata is optional."
+>
+  <ComponentPreview name="doc-screenshot-caption" />
+</Section>
+
+## API reference
+
+### DocScreenshot
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `src` | `string` | - | The address of the image. |
+| `alt` | `string` | - | A text that describes the image. |
+| `width` | `number \| string` | - | The width of the image file, in pixels. |
+| `height` | `number \| string` | - | The height of the image file, in pixels. |
+| `caption` | `string` | - | A text below the image. |
+| `product` | `string` | - | The product in the screenshot. |
+| `version` | `string` | - | The version of the product. |
+| `date` | `string` | - | The date of the screenshot. |
+| `className` | `string` | - | More classes for the figure. |
+
+The other props go to a `figure`.

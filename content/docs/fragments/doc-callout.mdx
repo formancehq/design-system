@@ -1,0 +1,85 @@
+<ComponentPreview name="doc-callout" peekCode />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @formance/doc-callout
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the components that it uses:</Step>
+
+```bash
+npx shadcn@latest add @formance/doc-body @formance/alert
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="doc-callout" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { DocCallout } from '@/components/ui-fragments/doc-callout';
+```
+
+```tsx
+<DocCallout type="warning">
+  <p>A ledger never deletes a transaction.</p>
+</DocCallout>
+```
+
+A callout is static content: it has the `note` role, and a screen reader does not announce it when the page loads. The type also gives the callout its accessible name.
+
+## Examples
+
+<Section
+  title="Types"
+  level={3}
+  description="The icon and the border show the type. The text keeps a neutral colour, so it stays easy to read."
+>
+  <ComponentPreview name="doc-callout-types" />
+</Section>
+
+<Section
+  title="Title and content"
+  level={3}
+  description="A long title wraps. The content can have paragraphs, lists, links and inline code."
+>
+  <ComponentPreview name="doc-callout-content" />
+</Section>
+
+## API reference
+
+### DocCallout
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `type` | `"note" \| "info" \| "tip" \| "warning" \| "error" \| "success"` | `"info"` | The meaning of the callout. It sets the icon and the colour. |
+| `title` | `string` | - | A title above the content. |
+| `children` | `ReactNode` | - | The content. |
+| `className` | `string` | - | More classes for the callout. |
+
+The other props go to a `div`.

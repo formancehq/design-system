@@ -963,6 +963,101 @@ export const componentMeta: Record<string, TComponentMeta> = {
     sourceFile: 'registry/default/ui-fragments/key-value-input.tsx',
     source: 'custom',
   },
+  'fragments/doc-accordion': {
+    registryName: 'doc-accordion',
+    description:
+      'One framed section of a documentation page that opens and closes.',
+    sourceFile: 'registry/default/ui-fragments/doc-accordion.tsx',
+    source: 'custom',
+  },
+  'fragments/doc-banner': {
+    registryName: 'doc-banner',
+    description:
+      'A full-width notice for a documentation page, which the reader can dismiss.',
+    sourceFile: 'registry/default/ui-fragments/doc-banner.tsx',
+    source: 'custom',
+  },
+  'fragments/doc-callout': {
+    registryName: 'doc-callout',
+    description:
+      'A short note, tip or warning in the text of a documentation page.',
+    sourceFile: 'registry/default/ui-fragments/doc-callout.tsx',
+    source: 'custom',
+  },
+  'fragments/doc-card': {
+    registryName: 'doc-card',
+    description:
+      'A card for a documentation page, with an optional icon and link, and a responsive group of cards.',
+    sourceFile: 'registry/default/ui-fragments/doc-card.tsx',
+    source: 'custom',
+  },
+  'fragments/doc-code-group': {
+    registryName: 'doc-code-group',
+    description:
+      'Several code files in one frame, with a tab for each file and a copy button.',
+    sourceFile: 'registry/default/ui-fragments/doc-code-group.tsx',
+    source: 'custom',
+  },
+  'fragments/doc-config': {
+    registryName: 'doc-config',
+    description:
+      'One configuration setting: its key, type, default value and description, with a code block or a note.',
+    sourceFile: 'registry/default/ui-fragments/doc-config.tsx',
+    source: 'custom',
+  },
+  'fragments/doc-files': {
+    registryName: 'doc-files',
+    description: 'A tree of files and folders. Each folder opens and closes.',
+    sourceFile: 'registry/default/ui-fragments/doc-files.tsx',
+    source: 'custom',
+  },
+  'fragments/doc-inline-toc': {
+    registryName: 'doc-inline-toc',
+    description:
+      'A collapsible table of contents inside the content of a page.',
+    sourceFile: 'registry/default/ui-fragments/doc-inline-toc.tsx',
+    source: 'custom',
+  },
+  'fragments/doc-page-nav': {
+    registryName: 'doc-page-nav',
+    description:
+      'The links to the previous and next pages, at the bottom of a page.',
+    sourceFile: 'registry/default/ui-fragments/doc-page-nav.tsx',
+    source: 'custom',
+  },
+  'fragments/doc-prerequisites': {
+    registryName: 'doc-prerequisites',
+    description: 'A framed list of what the reader needs before a guide.',
+    sourceFile: 'registry/default/ui-fragments/doc-prerequisites.tsx',
+    source: 'custom',
+  },
+  'fragments/doc-screenshot': {
+    registryName: 'doc-screenshot',
+    description:
+      'A screenshot with a caption, and the product version and date that it shows.',
+    sourceFile: 'registry/default/ui-fragments/doc-screenshot.tsx',
+    source: 'custom',
+  },
+  'fragments/doc-steps': {
+    registryName: 'doc-steps',
+    description: 'Numbered steps for a guide, joined by a line.',
+    sourceFile: 'registry/default/ui-fragments/doc-steps.tsx',
+    source: 'custom',
+  },
+  'fragments/doc-tabs': {
+    registryName: 'doc-tabs',
+    description:
+      'Tabbed content for a documentation page, written as a list of labelled tabs.',
+    sourceFile: 'registry/default/ui-fragments/doc-tabs.tsx',
+    source: 'custom',
+  },
+  'fragments/doc-type-table': {
+    registryName: 'doc-type-table',
+    description:
+      'A table of properties with their type, default value and description.',
+    sourceFile: 'registry/default/ui-fragments/doc-type-table.tsx',
+    source: 'custom',
+  },
   'fragments/app-card': {
     registryName: 'app-card',
     description:
@@ -1401,6 +1496,23 @@ export const docsConfig: TDocsConfig = {
         { title: 'Copy Button', href: '/docs/fragments/copy-button' },
         { title: 'Copy Page', href: '/docs/fragments/copy-page' },
         { title: 'Data Table', href: '/docs/fragments/data-table' },
+        { title: 'Doc Accordion', href: '/docs/fragments/doc-accordion' },
+        { title: 'Doc Banner', href: '/docs/fragments/doc-banner' },
+        { title: 'Doc Callout', href: '/docs/fragments/doc-callout' },
+        { title: 'Doc Card', href: '/docs/fragments/doc-card' },
+        { title: 'Doc Code Group', href: '/docs/fragments/doc-code-group' },
+        { title: 'Doc Config', href: '/docs/fragments/doc-config' },
+        { title: 'Doc Files', href: '/docs/fragments/doc-files' },
+        { title: 'Doc Inline TOC', href: '/docs/fragments/doc-inline-toc' },
+        { title: 'Doc Page Nav', href: '/docs/fragments/doc-page-nav' },
+        {
+          title: 'Doc Prerequisites',
+          href: '/docs/fragments/doc-prerequisites',
+        },
+        { title: 'Doc Screenshot', href: '/docs/fragments/doc-screenshot' },
+        { title: 'Doc Steps', href: '/docs/fragments/doc-steps' },
+        { title: 'Doc Tabs', href: '/docs/fragments/doc-tabs' },
+        { title: 'Doc Type Table', href: '/docs/fragments/doc-type-table' },
         { title: 'Filter Builder', href: '/docs/fragments/filter-builder' },
         { title: 'Markdown', href: '/docs/fragments/markdown' },
         { title: 'Mode Toggle', href: '/docs/fragments/mode-toggle' },

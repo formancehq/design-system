@@ -1,0 +1,80 @@
+<ComponentPreview name="doc-inline-toc" peekCode />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @formance/doc-inline-toc
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the components that it uses:</Step>
+
+```bash
+npx shadcn@latest add @formance/collapsible
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="doc-inline-toc" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { DocInlineToc } from '@/components/ui-fragments/doc-inline-toc';
+```
+
+```tsx
+<DocInlineToc
+  items={[
+    { id: 'accounts', text: 'Accounts', depth: 2 },
+    { id: 'account-names', text: 'Account names', depth: 3 },
+  ]}
+/>
+```
+
+The indent starts from the smallest depth of the items. Without items, the component renders nothing.
+
+## Examples
+
+<Section
+  title="Closed"
+  level={3}
+  description="Set defaultOpen to false to start with the list closed. Set title to change the label."
+>
+  <ComponentPreview name="doc-inline-toc-closed" />
+</Section>
+
+## API reference
+
+### DocInlineToc
+
+It also accepts the props of a `nav`.
+
+| Prop          | Type                                            | Default          | Description                                                             |
+| ------------- | ----------------------------------------------- | ---------------- | ----------------------------------------------------------------------- |
+| `items`       | `{ id: string; text: string; depth: number }[]` | -                | The headings, in page order. `id` is the anchor of the heading. Required. |
+| `title`       | `string`                                        | `"On this page"` | The text of the trigger and the label of the navigation.                |
+| `defaultOpen` | `boolean`                                       | `true`           | If the list is open at the start.                                       |
+| `className`   | `string`                                        | -                | More classes for the navigation.                                        |

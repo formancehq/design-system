@@ -1,0 +1,77 @@
+<ComponentPreview name="doc-accordion" peekCode />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @formance/doc-accordion
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the components that it uses:</Step>
+
+```bash
+npx shadcn@latest add @formance/doc-body @formance/accordion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="doc-accordion" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { DocAccordion } from '@/components/ui-fragments/doc-accordion';
+```
+
+```tsx
+<DocAccordion title="What is an account?">
+  <p>An account holds the balances of one or more assets.</p>
+</DocAccordion>
+```
+
+The closed content stays in the page. The page search of the browser can find it and open the section, when the browser supports `hidden="until-found"`.
+
+## Examples
+
+<Section
+  title="Several in a row"
+  level={3}
+  description="Sections that follow each other join into one list. Each section opens and closes on its own."
+>
+  <ComponentPreview name="doc-accordion-group" />
+</Section>
+
+## API reference
+
+### DocAccordion
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `title` | `string` | - | The text of the button that opens the section. |
+| `defaultOpen` | `boolean` | `false` | Opens the section when the page loads. |
+| `children` | `ReactNode` | - | The content. |
+| `className` | `string` | - | More classes for the frame. |
+
+The other props go to the `Accordion` root.

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "doc-inline-toc",
+  "title": "Doc Inline TOC",
+  "description": "A collapsible table of contents inside the content of a page.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://ds.formance.com/r/collapsible.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui-fragments/doc-inline-toc.tsx",
+      "content": "import { ChevronDown } from 'lucide-react';\nimport type { ComponentProps } from 'react';\n\nimport { cn } from '@/lib/utils';\nimport {\n  Collapsible,\n  CollapsibleContent,\n  CollapsibleTrigger,\n} from '@/registry/default/ui/collapsible';\n\nconst INDENT_REM = 0.75;\n\ntype TDocInlineTocItem = {\n  id: string;\n  text: string;\n  depth: number;\n};\n\ntype TDocInlineTocProps = Omit<ComponentProps<'nav'>, 'title' | 'children'> & {\n  items: TDocInlineTocItem[];\n  title?: string;\n  defaultOpen?: boolean;\n};\n\nfunction DocInlineToc({\n  items,\n  title = 'On this page',\n  defaultOpen = true,\n  className,\n  ...props\n}: TDocInlineTocProps) {\n  if (items.length === 0) {\n    return null;\n  }\n\n  const minDepth = Math.min(...items.map((item) => item.depth));\n\n  return (\n    <nav\n      data-slot=\"doc-inline-toc\"\n      aria-label={title}\n      className={cn(\n        'rounded-lg border bg-card text-sm text-card-foreground',\n        className\n      )}\n      {...props}\n    >\n      <Collapsible defaultOpen={defaultOpen} className=\"not-typeset\">\n        <CollapsibleTrigger className=\"group flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-4 py-2.5 text-left font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring\">\n          {title}\n          <ChevronDown\n            aria-hidden\n            className=\"size-4 shrink-0 -rotate-90 text-muted-foreground transition-transform group-data-panel-open:rotate-0\"\n          />\n        </CollapsibleTrigger>\n        <CollapsibleContent className=\"px-4 pb-4\">\n          <ul className=\"border-l pl-3\">\n            {items.map(({ id, text, depth }) => (\n              <li\n                key={id}\n                style={{\n                  paddingInlineStart: `${(depth - minDepth) * INDENT_REM}rem`,\n                }}\n              >\n                <a\n                  href={`#${id}`}\n                  className=\"block rounded-sm py-1 wrap-anywhere text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring\"\n                >\n                  {text}\n                </a>\n              </li>\n            ))}\n          </ul>\n        </CollapsibleContent>\n      </Collapsible>\n    </nav>\n  );\n}\n\nexport { DocInlineToc, type TDocInlineTocItem, type TDocInlineTocProps };\n",
+      "type": "registry:component",
+      "target": "components/ui-fragments/doc-inline-toc.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

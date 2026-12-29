@@ -1,0 +1,84 @@
+<ComponentPreview name="doc-banner" peekCode />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @formance/doc-banner
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the components that it uses:</Step>
+
+```bash
+npx shadcn@latest add @formance/doc-body @formance/alert @formance/button
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="doc-banner" />
+
+<Step>
+  Copy `_doc-banner/dismissal.ts` next to it. It keeps the dismissal in
+  `localStorage`.
+</Step>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { DocBanner } from '@/components/ui-fragments/doc-banner';
+```
+
+```tsx
+<DocBanner type="warning" id="ledger-v1-end-of-support">
+  <p>Ledger v1 has no more updates.</p>
+</DocBanner>
+```
+
+Without an `id`, the banner always shows. With an `id`, the reader can dismiss it, and the browser remembers the choice in `localStorage`. When the storage is blocked, the banner stays hidden until the page reloads.
+
+The server always renders the banner. A dismissed banner disappears when the page becomes interactive.
+
+## Examples
+
+<Section
+  title="Dismissible"
+  level={3}
+  description="Dismiss the banner, then reload the page: it does not come back. Use a new id for a new message."
+>
+  <ComponentPreview name="doc-banner-dismissible" />
+</Section>
+
+## API reference
+
+### DocBanner
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `type` | `"info" \| "warning"` | `"info"` | The meaning of the banner. It sets the icon and the colour. |
+| `id` | `string` | - | Makes the banner dismissible. It is the key of the dismissal, and it is not set on the element. |
+| `children` | `ReactNode` | - | The message. |
+| `className` | `string` | - | More classes for the banner. |
+
+The other props go to a `div`.

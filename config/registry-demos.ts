@@ -2874,6 +2874,242 @@ const registryDemos: Record<string, TRegistryDemo> = {
       },
     ],
   },
+  'doc-accordion': {
+    component: lazy(
+      () => import('@/registry/default/demos/doc-accordion-demo')
+    ),
+    sourceFile: 'registry/default/demos/doc-accordion-demo.tsx',
+    examples: [
+      {
+        title: 'Several in a row',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-accordion-group')
+        ),
+        sourceFile: 'registry/default/examples/doc-accordion-group.tsx',
+      },
+    ],
+  },
+  'doc-banner': {
+    component: lazy(() => import('@/registry/default/demos/doc-banner-demo')),
+    sourceFile: 'registry/default/demos/doc-banner-demo.tsx',
+    examples: [
+      {
+        title: 'Dismissible',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-banner-dismissible')
+        ),
+        sourceFile: 'registry/default/examples/doc-banner-dismissible.tsx',
+      },
+    ],
+  },
+  'doc-callout': {
+    component: lazy(() => import('@/registry/default/demos/doc-callout-demo')),
+    sourceFile: 'registry/default/demos/doc-callout-demo.tsx',
+    examples: [
+      {
+        title: 'Types',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-callout-types')
+        ),
+        sourceFile: 'registry/default/examples/doc-callout-types.tsx',
+      },
+      {
+        title: 'Title and content',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-callout-content')
+        ),
+        sourceFile: 'registry/default/examples/doc-callout-content.tsx',
+      },
+    ],
+  },
+  'doc-card': {
+    component: lazy(() => import('@/registry/default/demos/doc-card-demo')),
+    sourceFile: 'registry/default/demos/doc-card-demo.tsx',
+    examples: [
+      {
+        title: 'With Content',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-card-content')
+        ),
+        sourceFile: 'registry/default/examples/doc-card-content.tsx',
+      },
+      {
+        title: 'External Link',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-card-external')
+        ),
+        sourceFile: 'registry/default/examples/doc-card-external.tsx',
+      },
+      {
+        title: 'Columns',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-card-columns')
+        ),
+        sourceFile: 'registry/default/examples/doc-card-columns.tsx',
+      },
+    ],
+  },
+  'doc-code-group': {
+    component: lazy(
+      () => import('@/registry/default/demos/doc-code-group-demo')
+    ),
+    sourceFile: 'registry/default/demos/doc-code-group-demo.tsx',
+    examples: [
+      {
+        title: 'Many Files',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-code-group-scroll')
+        ),
+        sourceFile: 'registry/default/examples/doc-code-group-scroll.tsx',
+      },
+    ],
+  },
+  'doc-config': {
+    component: lazy(() => import('@/registry/default/demos/doc-config-demo')),
+    sourceFile: 'registry/default/demos/doc-config-demo.tsx',
+    examples: [
+      {
+        title: 'Note',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-config-note')
+        ),
+        sourceFile: 'registry/default/examples/doc-config-note.tsx',
+      },
+      {
+        title: 'Header Only',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-config-header-only')
+        ),
+        sourceFile: 'registry/default/examples/doc-config-header-only.tsx',
+      },
+    ],
+  },
+  'doc-files': {
+    component: lazy(() => import('@/registry/default/demos/doc-files-demo')),
+    sourceFile: 'registry/default/demos/doc-files-demo.tsx',
+    examples: [
+      {
+        title: 'Icons',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-files-icons')
+        ),
+        sourceFile: 'registry/default/examples/doc-files-icons.tsx',
+      },
+    ],
+  },
+  'doc-inline-toc': {
+    component: lazy(
+      () => import('@/registry/default/demos/doc-inline-toc-demo')
+    ),
+    sourceFile: 'registry/default/demos/doc-inline-toc-demo.tsx',
+    examples: [
+      {
+        title: 'Closed',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-inline-toc-closed')
+        ),
+        sourceFile: 'registry/default/examples/doc-inline-toc-closed.tsx',
+      },
+    ],
+  },
+  'doc-page-nav': {
+    component: lazy(() => import('@/registry/default/demos/doc-page-nav-demo')),
+    sourceFile: 'registry/default/demos/doc-page-nav-demo.tsx',
+    examples: [
+      {
+        title: 'Next Only',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-page-nav-next-only')
+        ),
+        sourceFile: 'registry/default/examples/doc-page-nav-next-only.tsx',
+      },
+    ],
+  },
+  'doc-prerequisites': {
+    component: lazy(
+      () => import('@/registry/default/demos/doc-prerequisites-demo')
+    ),
+    sourceFile: 'registry/default/demos/doc-prerequisites-demo.tsx',
+    examples: [
+      {
+        title: 'Custom Title',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-prerequisites-title')
+        ),
+        sourceFile: 'registry/default/examples/doc-prerequisites-title.tsx',
+      },
+    ],
+  },
+  'doc-screenshot': {
+    component: lazy(
+      () => import('@/registry/default/demos/doc-screenshot-demo')
+    ),
+    sourceFile: 'registry/default/demos/doc-screenshot-demo.tsx',
+    examples: [
+      {
+        title: 'Caption only',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-screenshot-caption')
+        ),
+        sourceFile: 'registry/default/examples/doc-screenshot-caption.tsx',
+      },
+    ],
+  },
+  'doc-steps': {
+    component: lazy(() => import('@/registry/default/demos/doc-steps-demo')),
+    sourceFile: 'registry/default/demos/doc-steps-demo.tsx',
+    examples: [
+      {
+        title: 'Rich content',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-steps-content')
+        ),
+        sourceFile: 'registry/default/examples/doc-steps-content.tsx',
+      },
+    ],
+  },
+  'doc-tabs': {
+    component: lazy(() => import('@/registry/default/demos/doc-tabs-demo')),
+    sourceFile: 'registry/default/demos/doc-tabs-demo.tsx',
+    examples: [
+      {
+        title: 'Default Tab',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-tabs-default')
+        ),
+        sourceFile: 'registry/default/examples/doc-tabs-default.tsx',
+      },
+      {
+        title: 'Many Tabs',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-tabs-scroll')
+        ),
+        sourceFile: 'registry/default/examples/doc-tabs-scroll.tsx',
+      },
+    ],
+  },
+  'doc-type-table': {
+    component: lazy(
+      () => import('@/registry/default/demos/doc-type-table-demo')
+    ),
+    sourceFile: 'registry/default/demos/doc-type-table-demo.tsx',
+    examples: [
+      {
+        title: 'Types',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-type-table-types')
+        ),
+        sourceFile: 'registry/default/examples/doc-type-table-types.tsx',
+      },
+      {
+        title: 'Deprecated',
+        component: lazy(
+          () => import('@/registry/default/examples/doc-type-table-deprecated')
+        ),
+        sourceFile: 'registry/default/examples/doc-type-table-deprecated.tsx',
+      },
+    ],
+  },
   'app-card': {
     component: lazy(() => import('@/registry/default/demos/app-card-demo')),
     sourceFile: 'registry/default/demos/app-card-demo.tsx',
