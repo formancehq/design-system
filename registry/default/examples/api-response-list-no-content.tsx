@@ -1,14 +1,8 @@
 import { ApiResponseList } from '@/components/ui-fragments/api-response-list';
-import {
-  type TApiOperation,
-  type TApiSchemas,
-} from '@/registry/default/lib/openapi';
+import { type TApiOperationEntry } from '@/registry/default/lib/openapi';
 import operations from '@/registry/default/demos/_data/api-operations.json';
 
-const { operation, schemas } = operations.v2InsertSchema as {
-  operation: TApiOperation;
-  schemas: TApiSchemas;
-};
+const { operation, schemas } = operations.v2InsertSchema as TApiOperationEntry;
 
 export default function ApiResponseListNoContent() {
   return (

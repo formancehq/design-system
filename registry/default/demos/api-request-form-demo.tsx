@@ -8,10 +8,7 @@ import {
 } from '@/components/ui-fragments/_api-request-form/value';
 import { ApiRequestForm } from '@/components/ui-fragments/api-request-form';
 import operations from '@/registry/default/demos/_data/api-operations.json';
-import type {
-  TApiOperation,
-  TApiSchemas,
-} from '@/registry/default/lib/openapi';
+import type { TApiOperationEntry } from '@/registry/default/lib/openapi';
 import { CodeSnippet } from '@/registry/default/ui/code/code-snippet';
 import { SectionLabel } from '@/registry/default/ui/section-label';
 

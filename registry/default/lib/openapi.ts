@@ -94,6 +94,11 @@ export type TApiOperation = TApiOperationSummary & {
   responses: TApiResponse[];
 };
 
+export type TApiOperationEntry = {
+  operation: TApiOperation;
+  schemas: TApiSchemas;
+};
+
 const METHODS = [
   'get',
   'put',
@@ -131,6 +136,9 @@ const COPIED_KEYS = [
 
 const SCHEMA_REF_PREFIX = '#/components/schemas/';
 
+/** Marks a schema that the reader makes from the variants of two unions. */
+const COMBINED_NAME_KEY = 'x-combined-name';
+
 function isObject(value: unknown): value is TJson {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -154,7 +162,10 @@ function toText(value: unknown): string | undefined {
 }
 
 function decodePointer(segment: string): string {
-  return segment.replace(/~1/g, '/').replace(/~0/g, '~');
+  return segment
+    .replace(/(?:%[\da-f]{2})+/gi, decodeURIComponent)
+    .replace(/~1/g, '/')
+    .replace(/~0/g, '~');
 }
 
 /** Follows the `$ref` of a node. The fields next to the `$ref` win. */
@@ -177,11 +188,56 @@ function dereference(document: TJson, node: TJson, seen: string[] = []): TJson {
   };
 }
 
-function getSchemaKey(node: TJson): string | undefined {
-  return typeof node.$ref === 'string' &&
-    node.$ref.startsWith(SCHEMA_REF_PREFIX)
-    ? decodePointer(node.$ref.slice(SCHEMA_REF_PREFIX.length))
-    : undefined;
+function getSchemaKey({ $ref: ref }: TJson): string | undefined {
+  if (typeof ref !== 'string' || !ref.startsWith(SCHEMA_REF_PREFIX)) {
+    return undefined;
+  }
+
+  const segment = ref.slice(SCHEMA_REF_PREFIX.length);
+
+  return segment.includes('/') ? undefined : decodePointer(segment);
+}
+
+function getComponentName(document: TJson, node: TJson): string | undefined {
+  const key = getSchemaKey(node);
+
+  return key === undefined
+    ? undefined
+    : (toText(dereference(document, node)['x-speakeasy-name-override']) ?? key);
+}
+
+function getVariants({ oneOf, anyOf }: TJson): TJson[] {
+  return toObjects(oneOf ?? anyOf);
+}
+
+/** A value must follow both unions, so each variant is a pair. */
+function combineUnions(document: TJson, first: TJson, second: TJson): TJson {
+  const variants = getVariants(first);
+  const others = getVariants(second);
+  const hasOneUnion =
+    variants.length === 0 ||
+    others.length === 0 ||
+    JSON.stringify(variants) === JSON.stringify(others);
+
+  if (hasOneUnion) {
+    return {};
+  }
+
+  return {
+    anyOf: undefined,
+    oneOf: variants.flatMap((variant) =>
+      others.map((other) => {
+        const names = [variant, other].map((node) =>
+          getComponentName(document, node)
+        );
+
+        return {
+          [COMBINED_NAME_KEY]: names.every(Boolean) ? names.join(' & ') : '',
+          allOf: [variant, other],
+        };
+      })
+    ),
+  };
 }
 
 function readExample({ example, examples }: TJson): unknown {
@@ -228,6 +284,8 @@ function mergeAllOf(document: TJson, node: TJson, seen: string[] = []): TJson {
 
   const nextSeen = ref ? [...seen, ref] : seen;
   const { allOf, ...own } = dereference(document, node);
+  // A pair does not make new pairs, so recursive unions stay finite.
+  const isPair = COMBINED_NAME_KEY in node;
   const parts = toObjects(allOf).map((part) =>
     mergeAllOf(document, part, nextSeen)
   );
@@ -235,6 +293,7 @@ function mergeAllOf(document: TJson, node: TJson, seen: string[] = []): TJson {
     (merged, part) => ({
       ...merged,
       ...part,
+      ...(isPair ? {} : combineUnions(document, merged, part)),
       ...(merged.properties || part.properties
         ? {
             properties: {
@@ -313,6 +372,38 @@ function readType(node: TJson): Pick<TApiSchema, 'type' | 'nullable'> {
 function createReader(document: TJson) {
   const schemas: TApiSchemas = {};
   const components = toObject(toObject(document.components).schemas);
+  const openKeys = new Map<string, string>();
+  const recursiveKeys = new Set<string>();
+  let inlineCount = 0;
+
+  /** Reads a schema without a name. When it contains itself, it gets a `ref`. */
+  function readUnnamed(node: TJson): TApiSchema {
+    // The merges make new objects, so the content identifies a schema.
+    const content = JSON.stringify(node);
+    const name =
+      toText(node[COMBINED_NAME_KEY]) ?? toText(node.title) ?? 'recursive';
+    const openKey = openKeys.get(content);
+
+    if (openKey !== undefined) {
+      recursiveKeys.add(openKey);
+
+      return { ref: openKey, name };
+    }
+
+    const key = `inline:${inlineCount}`;
+    inlineCount += 1;
+    openKeys.set(content, key);
+    const schema = readInline(node);
+    openKeys.delete(content);
+
+    if (!recursiveKeys.has(key)) {
+      return schema;
+    }
+
+    schemas[key] = schema;
+
+    return { ref: key, name };
+  }
 
   function readReference(key: string, siblings: TJson): TApiSchema {
     const target = toObject(components[key]);
@@ -347,7 +438,7 @@ function createReader(document: TJson) {
       return readReference(onlyKey, node);
     }
 
-    return readInline(node);
+    return readUnnamed(node);
   }
 
   function readFields(node: TJson): TApiField[] {
@@ -363,10 +454,12 @@ function createReader(document: TJson) {
   function readInline(raw: TJson): TApiSchema {
     const node = mergeAllOf(document, raw);
     const properties = readFields(node);
-    const variants = toObjects(node.oneOf ?? node.anyOf);
+    const variants = getVariants(node);
     const values = node.additionalProperties;
+    const name = toText(raw[COMBINED_NAME_KEY]);
 
     return {
+      ...(name && { name }),
       ...copyFacts(node),
       ...readType(node),
       ...(properties.length > 0 && { properties }),
@@ -377,39 +470,47 @@ function createReader(document: TJson) {
     };
   }
 
+  function readExamples(node: TJson): TApiExample[] {
+    // An example with only an `externalValue` has no value to show.
+    const examples = Object.entries(toObject(node.examples))
+      .map(([name, example]) => ({
+        name: toText(toObject(example).summary) ?? name,
+        value: dereference(document, toObject(example)).value,
+      }))
+      .filter(({ value }) => value !== undefined);
+
+    return node.example === undefined
+      ? examples
+      : [{ name: 'Example', value: node.example }, ...examples];
+  }
+
   function readContents(value: unknown): TApiContent[] {
     return Object.entries(toObject(value)).map(([mediaType, raw]) => {
       const content = toObject(raw);
-      // An example with only an `externalValue` has no value to show.
-      const examples = Object.entries(toObject(content.examples))
-        .map(([name, example]) => ({
-          name: toText(toObject(example).summary) ?? name,
-          value: dereference(document, toObject(example)).value,
-        }))
-        .filter(({ value }) => value !== undefined);
 
       return {
         mediaType,
         ...(isObject(content.schema) && { schema: readSchema(content.schema) }),
-        examples:
-          content.example === undefined
-            ? examples
-            : [{ name: 'Example', value: content.example }, ...examples],
+        examples: readExamples(content),
       };
     });
   }
 
   /** Reads a parameter or a header: its own facts win over its schema. */
   function readField(name: string, node: TJson): TApiField {
+    // A parameter has a `schema`, or a `content` with one media type.
+    const [content] = readContents(node.content);
+    const [example] = [...readExamples(node), ...(content?.examples ?? [])];
+
     return {
       name,
       ...(node.required === true && { required: true }),
       schema: {
-        ...readSchema(toObject(node.schema)),
+        ...(content?.schema ?? readSchema(toObject(node.schema))),
         ...copyFacts({
           description: node.description,
           deprecated: node.deprecated,
-          example: node.example,
+          example: example?.value,
         }),
       },
     };
@@ -506,7 +607,7 @@ export function listOperations(document: object): TApiOperationSummary[] {
 export function readOperation(
   document: object,
   operationId: string
-): { operation: TApiOperation; schemas: TApiSchemas } | null {
+): TApiOperationEntry | null {
   const root = document as TJson;
 
   for (const { summary, operation, pathItem } of iterateOperations(root)) {
@@ -627,6 +728,17 @@ function buildScalarExample({
     default:
       return null;
   }
+}
+
+/** Gives the documented examples, or one that is built from the schema. */
+export function getContentExamples(
+  { schema, examples }: TApiContent,
+  schemas: TApiSchemas,
+  direction: TApiDirection
+): TApiExample[] {
+  return examples.length > 0 || !schema
+    ? examples
+    : [{ name: 'Example', value: buildExample(schema, schemas, direction) }];
 }
 
 /**

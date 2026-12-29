@@ -1,9 +1,9 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { isJsonMediaType } from '@/registry/default/lib/json-text';
+import { isJsonMediaType, toBodyText } from '@/registry/default/lib/json-text';
 import {
-  buildExample,
+  getContentExamples,
   type TApiContent,
   type TApiExample,
   type TApiResponse,
@@ -43,19 +43,6 @@ function sortResponses(responses: TApiResponse[]): TApiResponse[] {
   );
 }
 
-function getExamples(
-  { schema, examples }: TApiContent,
-  schemas: TApiSchemas
-): TApiExample[] {
-  if (examples.length > 0 || !schema) {
-    return examples;
-  }
-
-  return [
-    { name: 'Example', value: buildExample(schema, schemas, 'response') },
-  ];
-}
-
 function ResponseExample({
   example,
   mediaType,
@@ -70,9 +57,7 @@ function ResponseExample({
 
   return (
     <CodeSnippet
-      code={
-        isText ? String(example.value) : JSON.stringify(example.value, null, 2)
-      }
+      code={toBodyText(example.value, mediaType)}
       language={isText ? 'plaintext' : 'json'}
       showHeader={hasTitle}
       title={hasTitle ? example.name : undefined}
@@ -90,7 +75,7 @@ function ResponseContent({
   hasTitle: boolean;
 }) {
   const { mediaType, schema } = content;
-  const examples = getExamples(content, schemas);
+  const examples = getContentExamples(content, schemas, 'response');
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
@@ -162,7 +147,7 @@ function ResponseItem({
 
   if (headers.length === 0 && contents.length === 0) {
     return (
-      <AccordionItem value={status} className="flex py-3 pr-11 pl-3">
+      <AccordionItem value={status} className="flex py-3 pr-12 pl-4">
         <ResponseHeading response={response} />
       </AccordionItem>
     );
@@ -170,10 +155,10 @@ function ResponseItem({
 
   return (
     <AccordionItem value={status}>
-      <AccordionTrigger className="cursor-pointer px-3 py-3 hover:bg-muted/40 hover:no-underline">
+      <AccordionTrigger className="cursor-pointer">
         <ResponseHeading response={response} />
       </AccordionTrigger>
-      <AccordionContent className="flex min-w-0 flex-col gap-5 px-3 pt-1">
+      <AccordionContent className="flex min-w-0 flex-col gap-5">
         {headers.length > 0 && (
           <ApiSchemaFieldGroup
             title="Headers"
@@ -214,10 +199,11 @@ function ApiResponseList({
 
   return (
     <Accordion
+      variant="outline"
       multiple
       defaultValue={[sorted[0]!.status]}
       data-slot="api-response-list"
-      className={cn('min-w-0 rounded-md border bg-background', className)}
+      className={cn('min-w-0', className)}
     >
       {sorted.map((response) => (
         <ResponseItem

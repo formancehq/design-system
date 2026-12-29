@@ -29,19 +29,17 @@ import operationsData from '@/registry/default/demos/_data/api-operations.json';
 import {
   buildExample,
   type TApiOperation,
-  type TApiSchemas,
+  type TApiOperationEntry,
 } from '@/registry/default/lib/openapi';
 import { Badge } from '@/registry/default/ui/badge';
 import { Endpoint } from '@/registry/default/ui/endpoint';
 import { SectionLabel } from '@/registry/default/ui/section-label';
 
-type TOperationEntry = { operation: TApiOperation; schemas: TApiSchemas };
-
-const ENTRIES = operationsData as Record<string, TOperationEntry>;
+const ENTRIES = operationsData as Record<string, TApiOperationEntry>;
 const BASE_URL = '$FORMANCE_API_URL';
 
 function toRequest(
-  { operation }: TOperationEntry,
+  { operation }: TApiOperationEntry,
   { parameters, body }: TApiRequestFormValue
 ): TResolvedOperation {
   const valuesIn = (location: string) =>
@@ -131,7 +129,7 @@ function OperationHeader({ operation }: { operation: TApiOperation }) {
   );
 }
 
-function OperationDocs({ operation, schemas }: TOperationEntry) {
+function OperationDocs({ operation, schemas }: TApiOperationEntry) {
   const bodySchema = operation.requestBody?.contents[0]?.schema;
 
   return (
@@ -155,7 +153,7 @@ function OperationDocs({ operation, schemas }: TOperationEntry) {
   );
 }
 
-function OperationPlayground({ entry }: { entry: TOperationEntry }) {
+function OperationPlayground({ entry }: { entry: TApiOperationEntry }) {
   const [value, setValue] = useState(() =>
     getInitialApiRequestFormValue(entry.operation, entry.schemas)
   );

@@ -5,10 +5,7 @@ import { useState } from 'react';
 import { getInitialApiRequestFormValue } from '@/components/ui-fragments/_api-request-form/value';
 import { ApiRequestForm } from '@/components/ui-fragments/api-request-form';
 import operations from '@/registry/default/demos/_data/api-operations.json';
-import type {
-  TApiOperation,
-  TApiSchemas,
-} from '@/registry/default/lib/openapi';
+import type { TApiOperationEntry } from '@/registry/default/lib/openapi';
 
 const { operation, schemas } = operations.v2ListTransactions as {
   operation: TApiOperation;

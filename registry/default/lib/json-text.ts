@@ -4,6 +4,13 @@ export function isJsonMediaType(mediaType: string): boolean {
   return /[/+]json$/i.test(type.trim());
 }
 
+/** Writes the value of a body: text stays as it is, unless the body is JSON. */
+export function toBodyText(value: unknown, mediaType: string): string {
+  return typeof value === 'string' && !isJsonMediaType(mediaType)
+    ? value
+    : JSON.stringify(value, null, 2);
+}
+
 const JSON_TOKENS = /"(?:\\.|[^"\\])*"|[{}[\],:]|[^\s{}[\],:"]+/g;
 
 /**

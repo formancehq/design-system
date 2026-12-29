@@ -1,8 +1,5 @@
 import { ApiSchemaTree } from '@/components/ui-fragments/api-schema-tree';
-import {
-  type TApiOperation,
-  type TApiSchemas,
-} from '@/registry/default/lib/openapi';
+import { type TApiOperationEntry } from '@/registry/default/lib/openapi';
 import operations from '@/registry/default/demos/_data/api-operations.json';
 
 const { operation, schemas } = operations.v2CreateTransaction as {

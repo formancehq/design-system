@@ -343,6 +343,154 @@ describe('an allOf', () => {
   });
 });
 
+describe('two unions in an allOf', () => {
+  const union = (...names: string[]) => ({
+    oneOf: names.map((name) => ({ $ref: `#/components/schemas/${name}` })),
+  });
+  const withProperty = (name: string) => ({
+    type: 'object',
+    properties: { [name]: { type: 'string' } },
+  });
+
+  it('gives each pair of variants', () => {
+    const { schema, schemas } = readBody(
+      { allOf: [union('Card', 'Bank'), union('Once', 'Monthly')] },
+      {
+        Card: withProperty('card'),
+        Bank: withProperty('bank'),
+        Once: withProperty('once'),
+        Monthly: withProperty('monthly'),
+      }
+    );
+
+    expect(
+      schema.variants?.map((variant) => getSchemaLabel(variant, schemas))
+    ).toEqual([
+      'Card & Once',
+      'Card & Monthly',
+      'Bank & Once',
+      'Bank & Monthly',
+    ]);
+    expect(buildExample(schema, schemas)).toEqual({
+      card: 'string',
+      once: 'string',
+    });
+  });
+
+  it('keeps a union that two parts share', () => {
+    const { schema } = readBody(
+      { allOf: [union('Card', 'Bank'), union('Card', 'Bank')] },
+      { Card: withProperty('card'), Bank: withProperty('bank') }
+    );
+
+    expect(schema.variants).toHaveLength(2);
+  });
+
+  it('stops when the variants contain the unions', () => {
+    const ref = (name: string) => ({ $ref: `#/components/schemas/${name}` });
+    const { schema, schemas } = readBody(ref('Both'), {
+      Both: { allOf: [ref('Left'), ref('Right')] },
+      Left: union('Both', 'Right'),
+      Right: union('Both', 'Left'),
+    });
+
+    expect(resolveSchema(schema, schemas).variants).toHaveLength(4);
+    expect(() => buildExample(schema, schemas)).not.toThrow();
+  });
+});
+
+describe('a schema that contains itself', () => {
+  it('stops at a reference outside the components', () => {
+    const { schema, schemas } = readBody({
+      type: 'object',
+      properties: {
+        name: { type: 'string' },
+        child: {
+          $ref: '#/paths/~1entries/post/requestBody/content/application~1json/schema',
+        },
+      },
+    });
+
+    expect(buildExample(schema, schemas)).toMatchObject({
+      name: 'string',
+      child: { name: 'string' },
+    });
+    expect(JSON.stringify(schemas).length).toBeLessThan(1000);
+  });
+
+  it('stops at an allOf that adds properties', () => {
+    const { schema, schemas } = readBody(
+      { $ref: '#/components/schemas/Node' },
+      {
+        Node: {
+          type: 'object',
+          properties: {
+            id: { type: 'string' },
+            parent: {
+              title: 'Parent',
+              allOf: [{ $ref: '#/components/schemas/Node' }],
+              properties: { depth: { type: 'integer' } },
+            },
+          },
+        },
+      }
+    );
+    const parent = resolveSchema(schema, schemas).properties?.[1]?.schema;
+
+    expect(parent).toMatchObject({ name: 'Parent' });
+    expect(
+      resolveSchema(parent!, schemas).properties?.map(({ name }) => name)
+    ).toEqual(['id', 'parent', 'depth']);
+    expect(buildExample(schema, schemas)).toMatchObject({
+      id: 'string',
+      parent: { id: 'string', depth: 0 },
+    });
+  });
+
+  it('reads a reference to a part of a component', () => {
+    const { schema } = readBody(
+      { $ref: '#/components/schemas/My%20Entry/properties/id' },
+      { 'My Entry': { properties: { id: { type: 'integer' } } } }
+    );
+
+    expect(schema).toEqual({ type: 'integer' });
+  });
+});
+
+describe('a parameter with a content', () => {
+  it('has the schema and the example of its content', () => {
+    const { operation } = readOperation(
+      {
+        paths: {
+          '/entries': {
+            get: {
+              operationId: 'list',
+              parameters: [
+                {
+                  name: 'filter',
+                  in: 'query',
+                  content: {
+                    'application/json': {
+                      schema: { type: 'object' },
+                      examples: { byId: { value: { id: 1 } } },
+                    },
+                  },
+                },
+              ],
+            },
+          },
+        },
+      },
+      'list'
+    )!;
+
+    expect(operation.parameters[0]?.schema).toEqual({
+      type: 'object',
+      example: { id: 1 },
+    });
+  });
+});
+
 describe('the constraints of a schema', () => {
   it('uses a constant as the example, even a false one', () => {
     const { schema, schemas } = readBody({

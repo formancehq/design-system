@@ -1,6 +1,6 @@
-import { isJsonMediaType } from '@/registry/default/lib/json-text';
+import { isJsonMediaType, toBodyText } from '@/registry/default/lib/json-text';
 import {
-  buildExample,
+  getContentExamples,
   resolveSchema,
   type TApiContent,
   type TApiOperation,
@@ -41,19 +41,9 @@ export function getBodyExample(
   content: TApiContent,
   schemas: TApiSchemas
 ): string {
-  const [documented] = content.examples;
+  const [example] = getContentExamples(content, schemas, 'request');
 
-  if (!documented && !content.schema) {
-    return '';
-  }
-
-  const example = documented
-    ? documented.value
-    : buildExample(content.schema!, schemas);
-
-  return typeof example === 'string' && !isJsonMediaType(content.mediaType)
-    ? example
-    : JSON.stringify(example, null, 2);
+  return example ? toBodyText(example.value, content.mediaType) : '';
 }
 
 export function getInitialApiRequestFormValue(
