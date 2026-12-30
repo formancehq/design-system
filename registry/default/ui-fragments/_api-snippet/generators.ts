@@ -101,6 +101,11 @@ function formatValue(label: string, value: unknown): string {
   return `${label}${JSON.stringify(value, null, 2).replace(/\n/g, '\n  ')}`;
 }
 
+/** HTTPie reads a file when a value starts with `@`. */
+function escapeHttpieFile(value: unknown): unknown {
+  return typeof value === 'string' ? value.replace(/^@/, '\\@') : value;
+}
+
 function hasBody(op: TResolvedOperation): boolean {
   return op.body !== undefined || op.bodyFile !== undefined;
 }
@@ -138,7 +143,8 @@ export function generateCurl(op: TResolvedOperation): string {
     parts.push(`  -d @${shellSingleQuote(op.bodyFile)}`);
   } else if (op.body !== undefined) {
     parts.push(contentTypeHeader);
-    parts.push(`  -d ${shellSingleQuote(formatValue('', op.body))}`);
+    // `-d` reads a file when the body starts with `@`.
+    parts.push(`  --data-raw ${shellSingleQuote(formatValue('', op.body))}`);
   }
   if (op.rawArgs) parts.push(`  ${op.rawArgs}`);
 
@@ -150,9 +156,11 @@ export function generateHttpie(op: TResolvedOperation): string {
   const verb = op.method === 'GET' && !hasBody(op) ? '' : `${op.method} `;
   const parts = [`http ${verb}${shellDoubleQuote(`${op.baseUrl}${op.path}`)}`];
   for (const [k, v] of op.query)
-    parts.push(`  ${shellSingleQuote(formatValue(`${k}==`, v))}`);
+    parts.push(
+      `  ${shellSingleQuote(formatValue(`${k}==`, escapeHttpieFile(v)))}`
+    );
   for (const [k, v] of Object.entries(op.headers))
-    parts.push(`  ${shellDoubleQuote(`${k}:${v}`)}`);
+    parts.push(`  ${shellDoubleQuote(`${k}:${escapeHttpieFile(v)}`)}`);
   if (hasBody(op) && op.contentType && op.contentType !== JSON_CONTENT_TYPE)
     parts.push(`  ${shellDoubleQuote(`Content-Type:${op.contentType}`)}`);
   if (op.bodyFile) parts.push(`  < ${shellSingleQuote(op.bodyFile)}`);
@@ -164,7 +172,7 @@ export function generateHttpie(op: TResolvedOperation): string {
   )
     for (const [k, v] of Object.entries(op.body))
       parts.push(
-        `  ${shellSingleQuote(typeof v === 'string' ? `${k}=${v}` : formatValue(`${k}:=`, v))}`
+        `  ${shellSingleQuote(typeof v === 'string' ? `${k}=${escapeHttpieFile(v)}` : formatValue(`${k}:=`, v))}`
       );
   else if (op.body !== undefined)
     parts.push(`  --raw ${shellSingleQuote(formatValue('', op.body))}`);

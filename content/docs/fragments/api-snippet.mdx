@@ -30,7 +30,7 @@ generateSdk(request); // await sdk.ledger.v2.listAccounts({ … }), or '' withou
 - A single quote in a value is escaped for a POSIX shell (`'\''`).
 - A header value is escaped too, but the shell still reads a variable with an uppercase name, such as `$AUTH_TOKEN`.
 - A HEAD without a body uses `curl --head`, because `curl -X HEAD` waits for a body.
-- A body gives `-H "Content-Type: application/json"` and `-d '<json>'` (curl). `contentType` changes the media type in both commands. In HTTPie, each top-level field of an object body is a request item: `'name=value'` for a string, `'name:=<json>'` for anything else; a body that is not an object falls back to `--raw '<json>'`. `bodyFile` gives `-d @file` or `< file`. `rawArgs` is appended as is.
+- A body gives `-H "Content-Type: application/json"` and `--data-raw '<json>'` (curl), so a body that starts with `@` is not read as a file. `contentType` changes the media type in both commands. In HTTPie, each top-level field of an object body is a request item: `'name=value'` for a string, `'name:=<json>'` for anything else; a body that is not an object falls back to `--raw '<json>'`. `bodyFile` gives `-d @file` or `< file`. `rawArgs` is appended as is.
 - The SDK snippet uses the public `@formance/formance-sdk` shape: `sdk.<module>.<version>.<method>`.
 
 ## Operations index

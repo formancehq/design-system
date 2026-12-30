@@ -104,12 +104,12 @@ describe('generateCurl', () => {
     );
   });
 
-  it('sends a body with -d and the JSON content type', () => {
+  it('sends a body with --data-raw and the JSON content type', () => {
     expect(generateCurl(createTransaction)).toBe(
       [
         `curl -X POST "$FORMANCE_API_URL/api/ledger/v2/main/transactions" \\`,
         `  -H "Content-Type: application/json" \\`,
-        `  -d '{"metadata":{"note":"Alice'\\''s payment"}}'`,
+        `  --data-raw '{"metadata":{"note":"Alice'\\''s payment"}}'`,
       ].join('\n')
     );
   });
@@ -247,7 +247,7 @@ describe('a GET with a body', () => {
       [
         `curl -X GET "$FORMANCE_API_URL/api/ledger/v2/main/accounts?pageSize=15" \\`,
         `  -H "Content-Type: application/json" \\`,
-        `  -d '{"$match":{"address":"users:"}}'`,
+        `  --data-raw '{"$match":{"address":"users:"}}'`,
       ].join('\n')
     );
   });
@@ -308,6 +308,29 @@ describe('values that need care', () => {
     expect(shellWords(generateHttpie(operation))).toContain(`${baseUrl}/v2`);
   });
 
+  it('does not read a file for a value that starts with @', () => {
+    const text = { ...createTransaction, body: '@notes.txt' };
+
+    expect(shellWords(generateCurl(text)).slice(-2)).toEqual([
+      '--data-raw',
+      '@notes.txt',
+    ]);
+    expect(shellWords(generateHttpie(text)).slice(-2)).toEqual([
+      '--raw',
+      '@notes.txt',
+    ]);
+    expect(
+      shellWords(
+        generateHttpie({
+          ...createTransaction,
+          query: [['q', '@notes.txt']],
+          headers: { 'X-Note': '@notes.txt' },
+          body: { note: '@notes.txt' },
+        })
+      ).slice(-3)
+    ).toEqual(['q==\\@notes.txt', 'X-Note:\\@notes.txt', 'note=\\@notes.txt']);
+  });
+
   it('uses --head for a HEAD request without a body only', () => {
     const head = { ...request, method: 'HEAD' };
 
@@ -341,7 +364,7 @@ describe('a body that is JSON text', () => {
 
   it('keeps the digits of a 64-bit integer', () => {
     expect(generateCurl(request)).toContain(
-      `  -d '{"amount": 9007199254740993}'`
+      `  --data-raw '{"amount": 9007199254740993}'`
     );
     expect(generateHttpie(request)).toContain(
       `  --raw '{"amount": 9007199254740993}'`

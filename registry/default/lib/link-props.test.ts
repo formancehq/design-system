@@ -22,6 +22,8 @@ describe('getLinkProps', () => {
     ' java\nscript:alert(1)',
     'data:text/html,<script>alert(1)</script>',
     'vbscript:msgbox(1)',
+    'javascript://[/%0aalert(1)',
+    'https://[',
   ])('does not follow %j', (href) => {
     expect(getLinkProps(href)).toEqual({ href: '#' });
   });

@@ -18,7 +18,7 @@ const RELATIVE_BASE = 'https://relative.invalid';
 // The URL parser drops the control characters of `java\nscript:`, as a browser does.
 function hasSafeProtocol(href: string): boolean {
   return (
-    !URL.canParse(href, RELATIVE_BASE) ||
+    URL.canParse(href, RELATIVE_BASE) &&
     SAFE_PROTOCOLS.includes(new URL(href, RELATIVE_BASE).protocol)
   );
 }
