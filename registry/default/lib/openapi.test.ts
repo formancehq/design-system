@@ -647,6 +647,22 @@ describe('the constraints of a schema', () => {
     expect(buildExample(schema, schemas)).toBe(6);
   });
 
+  it.each([
+    [{ type: 'integer' }, 0],
+    [{ type: 'integer', minimum: 1, maximum: 10 }, 1],
+    [{ type: 'integer', maximum: -1 }, -1],
+    [{ type: 'integer', exclusiveMaximum: 0 }, -1],
+    [{ type: 'integer', minimum: 0.5, maximum: 1.5 }, 1],
+    [{ type: 'integer', minimum: 5, multipleOf: 10 }, 10],
+    [{ type: 'number', maximum: -0.5 }, -0.5],
+    [{ type: 'number', exclusiveMinimum: 0, maximum: 0.5 }, 0.5],
+    [{ type: 'number', exclusiveMinimum: 0, exclusiveMaximum: 0.5 }, 0.25],
+  ])('builds a number in the bounds of %j', (body, example) => {
+    const { schema, schemas } = readBody(body);
+
+    expect(buildExample(schema, schemas)).toBe(example);
+  });
+
   it('keeps multipleOf and uniqueItems', () => {
     expect(
       readBody({

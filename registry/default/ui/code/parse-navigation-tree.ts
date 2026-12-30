@@ -3,7 +3,7 @@ import { type TCodeLanguage } from '@/registry/default/ui/code/code-themes';
 /**
  * A node in the navigation tree.
  * Each node represents a navigable section in the code (a key that contains
- * nested structure). Leaf scalars (e.g. `name: "foo"`) are excluded — only
+ * nested structure). Leaf values (e.g. `name: "foo"`) are excluded — only
  * keys that open objects, arrays, or blocks appear in the tree.
  */
 export type TNavigationNode = {
@@ -25,7 +25,7 @@ export type TNavigationNode = {
  * - Line-by-line scan using indentation to determine parent→child relationships
  * - A stack tracks the current nesting path; when a line has shallower indent
  *   than the stack top, the stack pops back to the correct parent
- * - Leaf values (scalars) are skipped — they aren't useful navigation targets
+ * - Leaf values are skipped — they aren't useful navigation targets
  * - Array items (`- name: foo` in YAML, standalone `{` in JSON) are identified
  *   by looking for `name`, `id`, or `slug` fields
  *
@@ -57,7 +57,7 @@ const IDENTIFIER_KEYS = new Set(['name', 'id', 'slug']);
 //
 // Skipped lines:
 //   - Empty / comments
-//   - Leaf scalars: `key: value` where value is non-empty
+//   - Leaf values: `key: value` where value is non-empty
 //   - Multiline blocks: `key: |` or `key: >` and their indented body
 
 function parseYaml(content: string): TNavigationNode[] {
@@ -93,13 +93,13 @@ function parseYaml(content: string): TNavigationNode[] {
     const value = match[2]!.trim();
     if (!key) continue;
 
-    // Multiline scalar block — not navigable
+    // Multiline text block — not navigable
     if (value === '|' || value === '>') {
       skipUntilIndent = indent;
       continue;
     }
 
-    // Leaf scalar (has inline value) — not navigable
+    // Leaf (has inline value) — not navigable
     const isLeaf = value !== '';
 
     // Pop stack back to the parent at a shallower indent
