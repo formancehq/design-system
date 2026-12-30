@@ -663,6 +663,22 @@ describe('the constraints of a schema', () => {
     expect(buildExample(schema, schemas)).toBe(example);
   });
 
+  it.each([
+    [{}, ['string']],
+    [{ minItems: 0 }, ['string']],
+    [{ minItems: 2 }, ['string', 'string']],
+    [{ minItems: 2, maxItems: 3 }, ['string', 'string']],
+    [{ maxItems: 0 }, []],
+  ])('builds an array with the number of items of %j', (bounds, example) => {
+    const { schema, schemas } = readBody({
+      type: 'array',
+      items: { type: 'string' },
+      ...bounds,
+    });
+
+    expect(buildExample(schema, schemas)).toEqual(example);
+  });
+
   it('keeps multipleOf and uniqueItems', () => {
     expect(
       readBody({
