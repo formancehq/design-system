@@ -52,7 +52,7 @@ const roots: { title: string; schema: TApiSchema }[] = [
     schema: { type: 'string', enum: ['asc', 'desc'], default: 'asc' },
   },
   {
-    title: 'Scalar',
+    title: 'Integer',
     schema: { type: 'integer', format: 'int64', minimum: 0, nullable: true },
   },
 ];

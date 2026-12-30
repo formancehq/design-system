@@ -739,18 +739,52 @@ export function getSchemaLabel(
   return format ? `${type} (${format})` : (type ?? 'any');
 }
 
-function buildScalarExample({
+function buildNumberExample({
   type,
-  format,
-  minimum,
-  exclusiveMinimum,
-}: TApiSchema): unknown {
-  switch (type) {
+  minimum = -Infinity,
+  exclusiveMinimum = -Infinity,
+  maximum = Infinity,
+  exclusiveMaximum = Infinity,
+  multipleOf,
+}: TApiSchema): number {
+  const step = multipleOf ?? (type === 'integer' ? 1 : undefined);
+  const lower = Math.max(minimum, exclusiveMinimum);
+  const upper = Math.min(maximum, exclusiveMaximum);
+  const candidates =
+    step === undefined
+      ? [
+          minimum,
+          exclusiveMinimum + 1,
+          0,
+          maximum,
+          exclusiveMaximum - 1,
+          (lower + upper) / 2,
+        ]
+      : [
+          Math.ceil(minimum / step),
+          Math.floor(exclusiveMinimum / step) + 1,
+          0,
+          Math.floor(maximum / step),
+          Math.ceil(exclusiveMaximum / step) - 1,
+        ].map((count) => count * step);
+
+  // An absent bound is infinite, and the strict comparisons refuse it.
+  return (
+    candidates.find(
+      (value) =>
+        value >= minimum &&
+        value > exclusiveMinimum &&
+        value <= maximum &&
+        value < exclusiveMaximum
+    ) ?? 0
+  );
+}
+
+function buildPrimitiveExample(schema: TApiSchema): unknown {
+  switch (schema.type) {
     case 'integer':
     case 'number':
-      return (
-        minimum ?? (exclusiveMinimum === undefined ? 0 : exclusiveMinimum + 1)
-      );
+      return buildNumberExample(schema);
     case 'boolean':
       return false;
     case 'object':
@@ -758,7 +792,7 @@ function buildScalarExample({
     case 'array':
       return [];
     case 'string':
-      return format === 'date-time' ? '2026-01-01T00:00:00Z' : 'string';
+      return schema.format === 'date-time' ? '2026-01-01T00:00:00Z' : 'string';
     default:
       return null;
   }
@@ -808,7 +842,7 @@ export function buildExample(
   }
 
   if (isCycle) {
-    return buildScalarExample(resolved);
+    return buildPrimitiveExample(resolved);
   }
 
   if (resolved.properties) {
@@ -848,5 +882,5 @@ export function buildExample(
       : [buildExample(resolved.items, schemas, direction, nextParents)];
   }
 
-  return buildScalarExample(resolved);
+  return buildPrimitiveExample(resolved);
 }

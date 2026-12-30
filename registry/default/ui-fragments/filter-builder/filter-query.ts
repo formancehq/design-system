@@ -542,7 +542,7 @@ function toNumber(raw: string): unknown {
 }
 
 /** One text value written in the field's type, or in its own format. */
-function scalarOf(
+function typedValueOf(
   text: string,
   field: TFilterField | undefined,
   operator: TFilterOperator,
@@ -651,7 +651,7 @@ function conditionQuery(
       : { $or: items.map((one) => ({ $match: { [path]: one } })) };
   }
 
-  const scalar = scalarOf(
+  const typedValue = typedValueOf(
     value.text,
     field,
     operator,
@@ -660,16 +660,16 @@ function conditionQuery(
 
   switch (operator) {
     case 'ne':
-      return { $not: { $match: { [path]: scalar } } };
+      return { $not: { $match: { [path]: typedValue } } };
     case 'like':
-      return { $like: { [path]: scalar } };
+      return { $like: { [path]: typedValue } };
     case 'lt':
     case 'lte':
     case 'gt':
     case 'gte':
-      return { [`$${operator}`]: { [path]: scalar } };
+      return { [`$${operator}`]: { [path]: typedValue } };
     default:
-      return { $match: { [path]: scalar } };
+      return { $match: { [path]: typedValue } };
   }
 }
 
@@ -1021,7 +1021,7 @@ function conditionMatches(
     return cleanItems(text.split(',')).includes(String(actual));
   }
 
-  const expected = scalarOf(
+  const expected = typedValueOf(
     text,
     field,
     operator,
