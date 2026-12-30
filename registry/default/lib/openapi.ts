@@ -873,13 +873,14 @@ export function buildExample(
   }
 
   if (resolved.items) {
+    const { items, minItems = 1, maxItems = Infinity } = resolved;
     const isItemCycle =
-      resolved.items.ref !== undefined &&
-      nextParents.includes(resolved.items.ref);
+      items.ref !== undefined && nextParents.includes(items.ref);
+    const length = isItemCycle ? 0 : Math.min(Math.max(minItems, 1), maxItems);
 
-    return isItemCycle
-      ? []
-      : [buildExample(resolved.items, schemas, direction, nextParents)];
+    return Array.from({ length }, () =>
+      buildExample(items, schemas, direction, nextParents)
+    );
   }
 
   return buildPrimitiveExample(resolved);

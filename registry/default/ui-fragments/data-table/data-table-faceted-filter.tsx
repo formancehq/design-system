@@ -108,6 +108,8 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
                 return (
                   <CommandItem
                     key={option.value}
+                    value={option.value}
+                    keywords={[option.label]}
                     data-testid={`datatable-filters-${option.label.toLowerCase()}`}
                     onSelect={() => {
                       if (isSelected) {
